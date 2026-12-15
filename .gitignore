@@ -28,8 +28,12 @@ desktop.ini
 preview-*.png
 
 # Private/confidential documents
-CV/
+/CV/
 public/assets/cv/*.pdf
+
+# Sanitized CV PDFs approved for publication
+!public/assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf
+!public/assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf
 
 # Conception / design files
 markdown/

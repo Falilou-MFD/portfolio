@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { site } from "../content/site.mjs";
+import { href, routeFor, routes } from "../src/routes.mjs";
+
+test("routes build localized paths", () => {
+  assert.equal(routes.home("fr"), "fr/index.html");
+  assert.equal(routes.cv("en"), "en/cv/index.html");
+  assert.equal(routes.contact("fr"), "fr/contact/index.html");
+});
+
+test("routeFor maps entry types", () => {
+  const project = site.entries.find((e) => e.type === "project");
+  const experience = site.entries.find((e) => e.type === "experience");
+  const research = site.entries.find((e) => e.type === "research");
+  assert.equal(routeFor("fr", project), `fr/projects/${project.slug}/index.html`);
+  assert.equal(routeFor("en", experience), `en/experience/${experience.slug}/index.html`);
+  assert.equal(routeFor("fr", research), "fr/research/index.html");
+});
+
+test("href produces relative links", () => {
+  assert.equal(href("fr/index.html", "fr/projects/index.html"), "./projects/index.html");
+  assert.equal(href("fr/projects/index.html", "fr/index.html"), "../index.html");
+  assert.equal(href("fr/projects/index.html", "en/projects/index.html"), "../../en/projects/index.html");
+  assert.equal(href("fr/index.html", "fr/index.html"), "./index.html");
+});
+
+test("content source has required structure", () => {
+  assert.equal(site.entries.length, 8);
+  assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
+  assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
+  assert.ok(site.lastUpdated);
+  for (const entry of site.entries) {
+    for (const lang of ["fr", "en"]) {
+      assert.ok(entry[lang]?.title?.trim(), `${entry.slug} missing ${lang} title`);
+      assert.ok(entry[lang]?.summary?.trim(), `${entry.slug} missing ${lang} summary`);
+    }
+    if (entry.period) {
+      assert.ok(entry.period.fr?.trim(), `${entry.slug} missing fr period`);
+      assert.ok(entry.period.en?.trim(), `${entry.slug} missing en period`);
+    }
+  }
+});
+
+test("confidential experience stays anonymized in source", () => {
+  const confidential = site.entries.find((e) => e.confidential);
+  assert.ok(confidential, "confidential entry exists");
+  const text = JSON.stringify(confidential).toLowerCase();
+  for (const forbidden of ["modelsis", "dgid", "+221", "78 122"]) {
+    assert.equal(text.includes(forbidden), false, `forbidden term in source: ${forbidden}`);
+  }
+  assert.equal(confidential.slug, "professional-experience");
+});
+
+test("UI dictionaries expose required CV labels", () => {
+  for (const lang of ["fr", "en"]) {
+    const ui = site.ui[lang];
+    assert.ok(ui.downloadCv);
+    assert.ok(ui.printCv);
+    assert.ok(ui.contactCta);
+    assert.equal("cvNote" in ui, true);
+  }
+});

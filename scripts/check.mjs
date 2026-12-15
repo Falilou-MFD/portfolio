@@ -43,6 +43,14 @@ if (site.entries.length !== 8) errors.push(`Expected 8 entries, found ${site.ent
 
 for (const entry of site.entries) {
   if (!localizedKeys(entry)) errors.push(`${entry.slug}: FR/EN block keys differ`);
+  if (
+    entry.period &&
+    (typeof entry.period !== "object" ||
+      !entry.period.fr?.trim() ||
+      !entry.period.en?.trim())
+  ) {
+    errors.push(`${entry.slug}: period must provide FR and EN text`);
+  }
   for (const lang of ["fr", "en"]) {
     for (const field of ["title", "tagline", "summary"]) {
       if (!entry[lang]?.[field]?.trim()) errors.push(`${entry.slug}/${lang}: missing ${field}`);
@@ -74,13 +82,34 @@ const sensitiveStrings = [
   "Système de Gestion Foncière",
   "Système de Gestion Fonciere",
   "CV_Mouhamadou_Falilou_DIAGNE_Dec2026",
-  "assets/cv/",
 ];
+
+const publicCvFiles = new Set(
+  Object.entries(site.cvPdf || {}).map(([lang, file]) => {
+    if (!/^assets\/cv\/[A-Za-z0-9._-]+\.pdf$/.test(file || "")) {
+      errors.push(`site.cvPdf.${lang}: invalid public PDF path`);
+    }
+    return path.posix.basename(file || "");
+  }),
+);
+if (!site.cvPdf?.fr || !site.cvPdf?.en) errors.push("site.cvPdf must define fr and en PDFs");
 
 const cvDir = path.join(dist, "assets", "cv");
 const cvFiles = await readdir(cvDir).catch(() => []);
-if (cvFiles.length) {
-  errors.push(`dist/assets/cv must stay empty; found ${cvFiles.length} file(s)`);
+for (const name of cvFiles) {
+  if (!publicCvFiles.has(name)) {
+    errors.push(`dist/assets/cv contains an unauthorized file: ${name}`);
+  }
+}
+for (const name of publicCvFiles) {
+  if (!cvFiles.includes(name)) {
+    errors.push(`dist/assets/cv is missing the public CV PDF: ${name}`);
+  } else {
+    const pdf = await readFile(path.join(cvDir, name));
+    if (pdf.subarray(0, 5).toString() !== "%PDF-") {
+      errors.push(`dist/assets/cv/${name}: not a valid PDF file`);
+    }
+  }
 }
 
 for (const file of files) {
@@ -109,7 +138,25 @@ for (const file of files) {
   for (const term of sensitiveStrings) {
     if (html.includes(term)) errors.push(`${relative}: sensitive string "${term}" leaked into output`);
   }
-  if (/href="[^"]*\.pdf"/i.test(html)) errors.push(`${relative}: PDF link leaked into output`);
+  for (const match of html.matchAll(/<a\b[^>]*href="([^"]*\.pdf)"[^>]*>/gi)) {
+    const [tag, link] = match;
+    const name = path.posix.basename(link);
+    if (!publicCvFiles.has(name)) {
+      errors.push(`${relative}: unauthorized PDF link ${link}`);
+    }
+    if (!/\bdownload(?:\s|=|>)/i.test(tag)) {
+      errors.push(`${relative}: PDF link is missing the download attribute: ${link}`);
+    }
+    if (relative !== "fr/cv/index.html" && relative !== "en/cv/index.html") {
+      errors.push(`${relative}: PDF link is only allowed on the CV pages`);
+    }
+  }
+  if (relative === "fr/cv/index.html" && !html.includes("CV_Mouhamadou_Falilou_DIAGNE_FR.pdf")) {
+    errors.push("fr/cv/index.html: missing the French public CV PDF link");
+  }
+  if (relative === "en/cv/index.html" && !html.includes("CV_Mouhamadou_Falilou_DIAGNE_EN.pdf")) {
+    errors.push("en/cv/index.html: missing the English public CV PDF link");
+  }
 
   const hrefs = [...html.matchAll(/href="(\.[^"#?]+)"/g)].map((match) => match[1]);
   for (const href of hrefs) {

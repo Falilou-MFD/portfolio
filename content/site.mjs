@@ -17,7 +17,11 @@ export const site = {
     huggingface: "https://huggingface.co/Falilou-MFD",
     linkedin: "https://linkedin.com/in/faliloumfd",
   },
-  lastUpdated: "2026-12-08",
+  cvPdf: {
+    fr: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf",
+    en: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf",
+  },
+  lastUpdated: "2026-12-13",
 
   positioning: {
     fr: "Je conçois des solutions de données et des applications utiles, à la croisée de la data, de l'IA, de l'ingénierie et de la santé.",
@@ -195,9 +199,9 @@ export const site = {
       contactIntro:
         "Vous pouvez m'écrire directement par e-mail ou utiliser le formulaire ci-dessous. Mon profil LinkedIn reste disponible pour un premier échange.",
       cvIntro:
-        "Parcours, expériences, compétences et projets sélectionnés. La version en ligne est volontairement anonymisée pour l'expérience 2026.",
-      cvNote:
-        "Le PDF original n'est pas publié : il contient des informations couvertes par la confidentialité. L'impression du navigateur permet d'enregistrer cette page en PDF.",
+        "Parcours, expériences, compétences et projets sélectionnés.",
+      cvNote: null,
+      downloadCv: "Télécharger le CV PDF",
       myContribution: "Ma contribution",
       projectStack: "Stack du projet",
       verifiedStack: "Technologies vérifiées",
@@ -299,9 +303,9 @@ export const site = {
       contactIntro:
         "You can email me directly or use the form below. My LinkedIn profile is also available for a first conversation.",
       cvIntro:
-        "Background, experience, skills and selected projects. This online version is intentionally anonymized for the 2026 experience.",
-      cvNote:
-        "The original PDF is not published because it contains confidential information. Use your browser's print dialog to save this page as a PDF.",
+        "Background, experience, skills and selected projects.",
+      cvNote: null,
+      downloadCv: "Download CV PDF",
       myContribution: "My contribution",
       projectStack: "Project stack",
       verifiedStack: "Verified stack",
@@ -657,7 +661,10 @@ export const site = {
       order: 1,
       featured: false,
       status: ["confidential"],
-      period: "24 mars – 31 décembre 2026 (fin prévue)",
+      period: {
+        fr: "24 mars – 31 décembre 2026 (fin prévue)",
+        en: "March 24 – December 31, 2026 (expected end)",
+      },
       domain: "Data Processing, Reporting & Digital Solutions",
       tags: ["PostgreSQL", "DuckDB", "Airflow", "Reflex", "Docker", "Keycloak"],
       filters: [],
@@ -722,7 +729,10 @@ export const site = {
       order: 2,
       featured: true,
       status: ["professional"],
-      period: "4 – 29 août 2025 · 1 mois",
+      period: {
+        fr: "4 – 29 août 2025 · 1 mois",
+        en: "August 4–29, 2025 · 1 month",
+      },
       domain: "Business Intelligence — Oil & Gas",
       tags: ["Power BI", "SAP Analytics Cloud", "BI"],
       filters: [],

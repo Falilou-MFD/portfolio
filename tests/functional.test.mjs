@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+
+async function html(rel) {
+  return readFile(path.join(dist, rel), "utf8");
+}
+
+test("CV pages contain download links and no removed CV note", async () => {
+  const fr = await html("fr/cv/index.html");
+  const en = await html("en/cv/index.html");
+
+  assert.match(fr, /href="[^"]*CV_Mouhamadou_Falilou_DIAGNE_FR\.pdf"[^>]*download/);
+  assert.match(en, /href="[^"]*CV_Mouhamadou_Falilou_DIAGNE_EN\.pdf"[^>]*download/);
+  assert.match(fr, /<p class="kicker">CV<\/p>/);
+  assert.match(en, /<p class="kicker">CV<\/p>/);
+  assert.doesNotMatch(fr, /version assainie/);
+  assert.doesNotMatch(en, /sanitized version/);
+  assert.doesNotMatch(fr, /class="notice notice-strict cv-note"/);
+  assert.doesNotMatch(en, /class="notice notice-strict cv-note"/);
+});
+
+test("confidential experience is anonymized in rendered HTML", async () => {
+  for (const file of ["fr/experience/professional-experience/index.html", "en/experience/professional-experience/index.html"]) {
+    const page = await html(file);
+    assert.match(page, /confidential|confidentiel/i);
+    for (const forbidden of ["ModelSis", "DGID", "78 122 24 46", "+221"]) {
+      assert.equal(page.includes(forbidden), false, `${file} leaks ${forbidden}`);
+    }
+  }
+});
+
+test("home pages expose main navigation and CTAs", async () => {
+  const fr = await html("fr/index.html");
+  const en = await html("en/index.html");
+  for (const page of [fr, en]) {
+    assert.match(page, /class="nav-list"/);
+    assert.match(page, /class="site-footer"/);
+    assert.match(page, /id="main"/);
+  }
+  assert.match(fr, /Voir tous les projets/);
+  assert.match(en, /View all projects/);
+});
+
+test("contact pages use mailto form and expose email", async () => {
+  const fr = await html("fr/contact/index.html");
+  const en = await html("en/contact/index.html");
+  for (const page of [fr, en]) {
+    assert.match(page, /action="mailto:falilou1999@gmail.com"/);
+    assert.match(page, /name="subject"/);
+    assert.match(page, /name="message"/);
+    assert.match(page, /data-contact-form/);
+  }
+});
+
+test("project filter UI is present and research is not a project card", async () => {
+  const fr = await html("fr/projects/index.html");
+  assert.match(fr, /data-filter="all"/);
+  assert.match(fr, /data-filter="academic"/);
+  assert.doesNotMatch(fr, /data-project-card[^>]*data-kind="research"/);
+});
+
+test("no original CV PDF name leaks into HTML", async () => {
+  const files = ["fr/index.html", "en/index.html", "fr/cv/index.html", "en/cv/index.html", "fr/about/index.html"];
+  for (const file of files) {
+    const page = await html(file);
+    assert.equal(page.includes("CV_Mouhamadou_Falilou_DIAGNE_Dec2026"), false, file);
+  }
+});

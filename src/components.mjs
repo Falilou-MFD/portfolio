@@ -2,6 +2,11 @@ import { createElement as h, Fragment } from "react";
 import { site } from "../content/site.mjs";
 import { routes, routeFor, href, asset } from "./routes.mjs";
 
+const previewMeta = () =>
+  process.env.PREVIEW === "1"
+    ? h("meta", { name: "robots", content: "noindex, nofollow" })
+    : null;
+
 function asText(value) {
   if (!value) return "";
   return Array.isArray(value) ? value.join(" ") : value;
@@ -190,6 +195,7 @@ export function Layout({
       h("title", null, title),
       h("meta", { name: "description", content: description }),
       h("meta", { name: "theme-color", content: "#FAFAF7" }),
+      previewMeta(),
       h("link", { rel: "alternate", hrefLang: "fr", href: sameLangHref }),
       h("link", { rel: "alternate", hrefLang: "en", href: alternateHref }),
       h("link", {
@@ -383,7 +389,7 @@ function ExperienceRow({ current, lang, entry, index }) {
     h(
       "div",
       { className: "experience-main" },
-      h("p", { className: "work-meta" }, entry.period),
+      h("p", { className: "work-meta" }, entry.period[lang]),
       h("h3", null, h("a", { href: href(current, routeFor(lang, entry)) }, data.title)),
       h("p", { className: "work-tagline" }, data.tagline),
     ),
@@ -683,7 +689,7 @@ function ExperienceRecord({ current, lang, entry }) {
       h(
         "div",
         null,
-        h("p", { className: "record-kicker" }, `${entry.period} · ${entry.domain}`),
+        h("p", { className: "record-kicker" }, `${entry.period[lang]} · ${entry.domain}`),
         h("h2", null, h("a", { href: href(current, routeFor(lang, entry)) }, data.title)),
       ),
       h(Badges, { entry, ui }),
@@ -943,9 +949,9 @@ export function ContactPage({ current, lang }) {
   );
 }
 
-function EntryMeta({ entry, ui }) {
+function EntryMeta({ entry, lang, ui }) {
   const rows = [];
-  if (entry.period) rows.push([ui.period, entry.period]);
+  if (entry.period) rows.push([ui.period, entry.period[lang]]);
   if (entry.domain) rows.push([ui.domain, entry.domain]);
   if (entry.year) rows.push([ui.year, entry.year]);
   if (!rows.length) return null;
@@ -1027,7 +1033,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         "aside",
         { className: "entry-side" },
         h(Badges, { entry, ui }),
-        h(EntryMeta, { entry, ui }),
+        h(EntryMeta, { entry, lang, ui }),
       ),
     ),
     h(
@@ -1060,7 +1066,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
             )
           : null,
         entry.period
-          ? h("p", { className: "entry-aside-value" }, entry.period)
+          ? h("p", { className: "entry-aside-value" }, entry.period[lang])
           : null,
       ),
     ),
@@ -1130,7 +1136,7 @@ function CvExperience({ entry, ui, lang }) {
       "div",
       { className: "cv-entry-head" },
       h("h3", null, data.title),
-      h("span", null, entry.period),
+      h("span", null, entry.period[lang]),
     ),
     h("p", { className: "cv-entry-meta" }, entry.confidential ? ui.confidentialityNotice : entry.domain),
     h("p", null, data.summary),
@@ -1163,7 +1169,7 @@ export function CvPage({ current, lang }) {
         h(
           "div",
           null,
-          h("p", { className: "kicker" }, `CV · ${ui.updated} ${site.lastUpdated}`),
+          h("p", { className: "kicker" }, "CV"),
           h("h1", null, site.name),
           h("p", { className: "cv-title" }, ui.heroKicker),
           h("p", { className: "cv-intro" }, ui.cvIntro),
@@ -1171,7 +1177,12 @@ export function CvPage({ current, lang }) {
         h(
           "div",
           { className: "cv-actions" },
-          h("button", { type: "button", className: "button", "data-print": "" }, ui.printCv),
+          h(
+            "a",
+            { className: "button", href: href(current, site.cvPdf[lang]), download: "" },
+            ui.downloadCv,
+          ),
+          h("button", { type: "button", className: "button button-secondary", "data-print": "" }, ui.printCv),
           h(
             "a",
             { className: "button button-secondary", href: href(current, routes.contact(lang)) },
@@ -1276,7 +1287,9 @@ export function CvPage({ current, lang }) {
           ...site.languages[lang].map((item) => h("li", { key: item }, item)),
         ),
       ),
-      h("aside", { className: "notice notice-strict cv-note" }, h("p", null, ui.cvNote)),
+      ui.cvNote
+        ? h("aside", { className: "notice notice-strict cv-note" }, h("p", null, ui.cvNote))
+        : null,
       h("p", { className: "cv-print-hint" }, ui.printHint),
     ),
   );
@@ -1292,6 +1305,7 @@ export function RootRedirect() {
       h("meta", { charSet: "utf-8" }),
       h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
       h("title", null, site.name),
+      previewMeta(),
       h("link", { rel: "icon", href: "./assets/favicon.svg", type: "image/svg+xml" }),
       h("meta", { httpEquiv: "refresh", content: "0; url=./fr/index.html" }),
       h("link", { rel: "alternate", hrefLang: "fr", href: "./fr/index.html" }),

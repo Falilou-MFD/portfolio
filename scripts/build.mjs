@@ -18,6 +18,8 @@ import {
   RootRedirect,
 } from "../src/components.mjs";
 
+if (process.argv.includes("--preview")) process.env.PREVIEW = "1";
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, "..");
 const dist = path.join(root, "dist");

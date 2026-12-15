@@ -1838,8 +1838,15 @@ textarea:focus-visible {
   .cv-entry,
   .cv-project,
   .timeline-item,
+  .skill-group,
   .notice {
     break-inside: avoid;
+  }
+
+  .cv-section h2,
+  .cv-entry-head,
+  .skill-group h3 {
+    break-after: avoid;
   }
 
   a {

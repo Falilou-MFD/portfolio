@@ -18,7 +18,18 @@ Ouvrir ensuite <http://localhost:8080>. Le dossier publié est `dist/`.
 npm run check
 ```
 
-Le contrôle vérifie la parité FR/EN, les liens locaux, les titres, les alternates `hreflang`, l’absence de fuites sensibles et le nombre de pages générées.
+Le contrôle vérifie la parité FR/EN, les liens locaux, les titres, les alternates `hreflang`, l’absence de fuites sensibles, la liste blanche des PDF publics et le nombre de pages générées.
+
+### Tests
+
+```powershell
+npm run test         # unitaires + intégration + fonctionnels (16 tests)
+npm run test:preview # build temporaire avec noindex
+npm run test:load    # 10 s de charge, 25 clients concurrents
+npm run test:all     # tout
+```
+
+Les tests vérifient notamment les routes, la source bilingue, la génération complète, les pages CV/contact/projets, l’anonymisation et la disponibilité des PDF. Le test de charge urine le serveur local sur les routes principales avec des seuils d’erreur et de débit.
 
 ## Structure
 
@@ -30,10 +41,12 @@ Le contrôle vérifie la parité FR/EN, les liens locaux, les titres, les altern
 | `scripts/build.mjs` | Générateur statique → `dist/` |
 | `scripts/serve.mjs` | Serveur local de prévisualisation |
 | `scripts/check.mjs` | Contrôles FR/EN, liens et contenu sensible |
+| `tests/` | Tests unitaires, intégration, fonctionnels et de charge |
 | `public/assets/styles.css` | Design system éditorial, thèmes clair/sombre, impression |
 | `public/assets/app.js` | Thème, filtres projets, formulaire `mailto`, impression du CV |
 | `design/` | Références visuelles fournies par le propriétaire |
 | `CV/` | PDF sources privés — **non publiés** |
+| `public/assets/cv/` | PDF publics assainis, générés depuis les pages CV |
 | `dist/` | Site généré (à publier) |
 
 ## Routes générées
@@ -49,7 +62,7 @@ Le contrôle vérifie la parité FR/EN, les liens locaux, les titres, les altern
 - Aucune métrique ou résultat non vérifié.
 - Contribution personnelle explicite ; les blocs non confirmés sont omis, pas inventés.
 - Entrée professionnelle Mar–Déc 2026 strictement anonymisée : aucun nom d’organisation, client, projet, donnée ou identifiant.
-- Les PDF du dossier `CV/` contiennent des informations confidentielles et ne sont pas copiés dans `dist/`. Le CV public est la page HTML `/fr/cv/` ou `/en/cv/`, imprimable en PDF.
+- Les PDF du dossier `CV/` contiennent des informations confidentielles et ne sont pas copiés dans `dist/`. Le CV public est la page HTML `/fr/cv/` ou `/en/cv/`. Les deux PDF téléchargeables sont des versions assainies générées depuis ces pages : `CV_Mouhamadou_Falilou_DIAGNE_FR.pdf` et `CV_Mouhamadou_Falilou_DIAGNE_EN.pdf`.
 - SAR : immersion d’un mois, août 2025 ; aucun tableau de bord opérationnel revendiqué.
 - Woyofal Xam Xam : logique conditionnelle, pas un modèle entraîné ; non affilié à la SENELEC.
 - SangConnect : première place au DIT Hackathon 2026 ; contribution à toutes les étapes, sans paternité exclusive du code.
