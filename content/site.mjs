@@ -21,7 +21,6 @@ export const site = {
     fr: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf",
     en: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf",
   },
-  lastUpdated: "2026-12-13",
 
   positioning: {
     fr: "Je conçois des solutions de données et des applications utiles, à la croisée de la data, de l'IA, de l'ingénierie et de la santé.",
@@ -213,7 +212,6 @@ export const site = {
       links: "Liens",
       status: "Statut",
       year: "Année",
-      updated: "Mis à jour le",
       period: "Période",
       domain: "Domaine",
       formation: "Formation",
@@ -317,7 +315,6 @@ export const site = {
       links: "Links",
       status: "Status",
       year: "Year",
-      updated: "Updated",
       period: "Period",
       domain: "Domain",
       formation: "Education",

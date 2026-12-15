@@ -29,7 +29,8 @@ test("content source has required structure", () => {
   assert.equal(site.entries.length, 8);
   assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
   assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
-  assert.ok(site.lastUpdated);
+  assert.equal(site.location.fr, "Dakar, Sénégal");
+  assert.equal(site.location.en, "Dakar, Senegal");
   for (const entry of site.entries) {
     for (const lang of ["fr", "en"]) {
       assert.ok(entry[lang]?.title?.trim(), `${entry.slug} missing ${lang} title`);

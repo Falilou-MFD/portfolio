@@ -23,7 +23,7 @@ Le contrôle vérifie la parité FR/EN, les liens locaux, les titres, les altern
 ### Tests
 
 ```powershell
-npm run test         # unitaires + intégration + fonctionnels (16 tests)
+npm run test         # build + unitaires + intégration + fonctionnels (16 tests)
 npm run test:preview # build temporaire avec noindex
 npm run test:load    # 10 s de charge, 25 clients concurrents
 npm run test:all     # tout

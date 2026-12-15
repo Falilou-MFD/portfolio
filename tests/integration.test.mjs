@@ -19,14 +19,6 @@ async function walk(dir) {
   return files;
 }
 
-test("build generates the static site", () => {
-  const out = execFileSync(process.execPath, ["scripts/build.mjs"], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  assert.match(out, /Built 29 pages/);
-});
-
 test("dist contains expected pages and assets", async () => {
   const files = (await walk(dist)).map((f) => path.relative(dist, f).split(path.sep).join("/"));
   assert.ok(files.includes("index.html"));

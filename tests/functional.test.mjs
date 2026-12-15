@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +9,17 @@ const dist = path.join(root, "dist");
 
 async function html(rel) {
   return readFile(path.join(dist, rel), "utf8");
+}
+
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(full)));
+    else files.push(full);
+  }
+  return files;
 }
 
 test("CV pages contain download links and no removed CV note", async () => {
@@ -23,6 +34,19 @@ test("CV pages contain download links and no removed CV note", async () => {
   assert.doesNotMatch(en, /sanitized version/);
   assert.doesNotMatch(fr, /class="notice notice-strict cv-note"/);
   assert.doesNotMatch(en, /class="notice notice-strict cv-note"/);
+});
+
+test("no update date is rendered anywhere but location remains", async () => {
+  const pages = (await walk(dist)).filter((file) => file.endsWith(".html"));
+  assert.equal(pages.length, 29);
+  for (const file of pages) {
+    const page = await readFile(file, "utf8");
+    assert.doesNotMatch(page, /Mis à jour le/, file);
+    assert.doesNotMatch(page, /Updated 20\d{2}/, file);
+    assert.doesNotMatch(page, /2026-12-13/, file);
+  }
+  assert.match(await html("fr/index.html"), /Dakar, Sénégal/);
+  assert.match(await html("en/index.html"), /Dakar, Senegal/);
 });
 
 test("confidential experience is anonymized in rendered HTML", async () => {
