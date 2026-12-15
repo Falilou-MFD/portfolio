@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build && npm run check"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Any deploy that is not from the production branch (master) is a review build.
+# scripts/build.mjs --preview adds noindex, nofollow to every generated page.
+[context.branch-deploy]
+  command = "npm run build:preview && npm run check"
+  publish = "dist"
+
+# Pull/merge request previews use the same protected, non-indexable build.
+[context.deploy-preview]
+  command = "npm run build:preview && npm run check"
+  publish = "dist"
