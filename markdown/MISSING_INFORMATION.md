@@ -1,0 +1,279 @@
+# MISSING INFORMATION — Consolidated TODOs and Blocking Questions
+
+| Field | Value |
+|---|---|
+| Status | **Owner answers integrated — final review and deployment approval pending** |
+| Last updated | 2026-12-08 (v0.3 — implementation state) |
+| Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
+
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages, but the original PDFs contain confidential information; the public implementation therefore uses sanitized online CVs at `/fr/cv/` and `/en/cv/`, and does not publish the original PDFs. A downloadable sanitized PDF remains an owner decision.
+
+---
+
+## 1. How to use this file
+
+- Answer inline in the "Owner response" column, or reply in the review thread.
+- An unanswered P0 item means the related project is **not publishable**.
+- If an item cannot be answered, the corresponding sentence must be removed from the catalog.
+- No answer should include confidential employer, client, or internal project names.
+
+---
+
+## 2. Resolved by the owner update (2026-12-07)
+
+These points are no longer open; they are recorded here for traceability.
+
+| Previous gap | Confirmed information | Applies to |
+|---|---|---|
+| Professional experience dates | March – December 2026 | Anonymized experience |
+| Professional experience domain | Data Processing, Reporting & Digital Solutions | Anonymized experience |
+| Production status | Must not be presented as deployed in production | Anonymized experience |
+| Internal project name | Must never be published (name withheld in these documents) | Anonymized experience |
+| SAR period | August 2025, 1 month | SAR |
+| SAR domain | Business Intelligence — Oil & Gas | SAR |
+| SAR technologies | Microsoft Power BI, SAP Analytics Cloud | SAR |
+| SAR activities | BI environment discovery, concepts/terminology/uses, platform exploration, comparative study, industrial context | SAR |
+| SAR positioning | First professional immersion; no production BI, no operational dashboards, no full mastery | SAR |
+
+---
+
+## 3. Global decisions (answered and implemented)
+
+| ID | Priority | Question | Needed for | Owner response |
+|---|---|---|---|---|
+| G-01 | **P0** | Which frontend stack do you want? (Astro, Next.js, Vite+React, plain HTML/CSS/JS) | Implementation | React |
+| G-02 | **P0** | Do you approve the site structure (Home, Projects, Experience, About, Research, Contact)? | Navigation | Yes, but Right now i don't have any research work or paper. Maybe I can have a maintenance page with something like "building.." or soon  |
+| G-03 | **P0** | Contact method: `mailto:` link, contact form, or LinkedIn only? | Contact page | All them, Mailto, contact form that will send the message to my mail, LinkedIn i don't think it is usefull in our case ? If you think it's gonna be pertinent and usefull, you can add it |
+| G-04 | **P0** | Do you want a downloadable CV? If yes, FR only, EN only, or both? | About / header |Yes ! BOTH |
+| G-05 | **P0** | Do you own a domain name, or should hosting use a free subdomain? | Deployment |First I want to use a free subdomain, but maybe in some years or months i can use my own domain name |
+| G-06 | **P1** | Visual direction: sober editorial, technical, or minimal academic? | Design system | Sober & minimal academic |
+| G-07 | **P1** | Is dark mode required? | Design system |Yes |
+| G-08 | **P1** | English variety: British or American spelling? | Translation | American |
+| G-09 | **P1** | Source language: French-first or English-first? | Translation workflow |French first |
+| G-10 | **P2** | Should project filters (Health / Data / Web / Mobile) exist? | Projects index |Yes but just a choice from the user not a default option, I can add a theme further while adding another project  |
+| G-11 | **P2** | Is a blog / notes section planned later? | Architecture |Yes later |
+
+---
+
+## 4. SangConnect
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| SC-01 | **P0** | Exact award: rank (1st, 2nd, special prize?), date, organizer (DIT Hackathon 2026 confirmed) | Cannot state the award precisely | 1rst , August 2026, Dakar Institute of Technology|
+| SC-02 | **P0** | Can the award be publicly documented (certificate, announcement, article)? | Claim stays owner-stated only | I'll check later|
+| SC-03 | **P0** | Exact personal contribution: ideation only? conceptualization? mockups? technical design? code? pitch? | Contribution block is generic | Every part of the work |
+| SC-04 | **P0** | Team size and roles; are teammates OK with being mentioned? | Cannot credit the team correctly | A team of 4, I'll not mention them|
+| SC-05 | **P1** | Year / hackathon edition — **Resolved: DIT Hackathon 2026** | Timeline |
+| SC-06 | **P1** | Is the public repository link approved for the portfolio? | Link decision | Yes |
+| SC-07 | **P2** | One approved visual (screenshot, certificate with permission, or abstract illustration) | Empty media area | Later I'll share some screenshots of our solutions |
+
+**Current safe wording:** "Project awarded at a hackathon (details to be confirmed)." — should not ship without SC-01.
+
+---
+
+## 5. COVID-19 Monitoring Dashboard
+
+| ID | Priority | Missing information | Impact if unresolved |  Owner response |
+|---|---|---|---|---|
+| CV-01 | **P0** | Was it individual or team work? Exact role? | No contribution statement | Individual, was an academic class project |
+| CV-02 | **P0** | What did the dashboard actually show? (indicators, charts, filters, maps) | Cannot write the "Approach" section | I'll check and give you the exhaustive list later|
+| CV-03 | **P0** | Data source and period (official dataset? course dataset? simulated?) | Cannot claim real monitoring | Official dataset I assume because it was send by the teacher|
+| CV-04 | **P0** | Academic year, course, institution | Context | Licence 1, First academic year, class project, R langage exam
+| CV-05 | **P1** | R packages used (ggplot2, dplyr, leaflet, plotly, shinydashboard…) | Stack accuracy | Yes all them and other
+| CV-06 | **P1** | 1–2 screenshots (no sensitive data) | Media | I'll see if I can still have them
+| CV-07 | **P1** | Is a cleaned repository publishable? | Link | I have a app.r fille, i'll try to share it on my github and on shinyapp again so i'll have a link to share | 
+| CV-08 | **P2** | Any documented result (grade, report, presentation)? | Credibility (optional) | Nope |
+
+
+I must deploy the project again so i'll have a shareable link 
+
+---
+
+## 6. Woyofal Xam Xam
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| WX-01 | **P0** | Exact personal scope: backend, frontend, infrastructure, tariff model? Solo or team? | Contribution precision | Tariff model and project management, was a academic project, we had to work in a team of 5 to 6 and I was the scrum Master of our team 
+| WX-02 | **P0** | Source of the tariff grids (official SENELEC document, course material, approximation)? | Accuracy and legal caution | SENELEC Communication|
+| WX-03 | **P0** | Approval of the non-affiliation disclaimer wording | Legal safety | I don' understand but just to clarify we didn't have any affiliation with SENELEC or the Ministery|
+| WX-04 | **P1** | Are the tariff values still current? | Avoid outdated figures | Tariff are now outdated, SENELC applied one update since|
+| WX-05 | **P1** | Confirm that the "recommendation" must be described as rule-based (not ML) | Honesty | YES i confirm |
+| WX-06 | **P1** | 1–2 screenshots (simulation screen, history, admin) | Media | I'll try to provide them |
+| WX-07 | **P1** | Display name: "Woyofal Xam Xam" or another name? | Title | Wyofal Xam xam|
+| WX-08 | **P2** | Add a root README to the repository (owner action) | Public repo quality |
+
+The main objectif this project was project mangament, Kubernetes, devOPS, Startup formation, team working
+
+---
+
+## 7. Hifz
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| HZ-01 | **P0** | What is the application's purpose? (Do not assume from the name.) | No description possible | To help me to learn, revise and recite Quran!
+| HZ-02 | **P0** | Current progress: what works today? | Cannot calibrate "in progress" | I can read and listen to the Quran |
+| HZ-03 | **P0** | Should the project appear publicly before a usable demo exists? | Include / defer decision | If I can add in progess yes ! |
+| HZ-04 | **P1** | Flutter/Dart versions, packages, target platforms | Stack accuracy | I don't remember exactly
+| HZ-05 | **P1** | Start date and roadmap | Timeline | Two months ago, not a specific roadmap was defined
+| HZ-06 | **P2** | 1–2 screenshots with mock data | Media | I'll provide them |
+
+---
+
+## 8. Professional experiences (two entries)
+
+### 8.1 Anonymized Data & Reporting (March – December 2026)
+
+**Confirmed by the owner (2026-12-07):** period (March-December 2026 I think I can say April-December cause i started on March 24th barely the end of the month), domain (Data Processing, Reporting & Digital Solutions), and the prohibition on presenting it as deployed in production. The internal project name must never appear anywhere; it is intentionally withheld from these documents too.
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| PE-01 | **P0** | Sanitized descriptive title (e.g. "Data & Reporting Analyst") | Page title | I was an intern |
+| PE-02 | **P0** | Which of these candidate activities are confirmed: relational database work, data preparation, tracking indicators, reporting, participation in the design of an internal solution? | Core content | All them and more |
+| PE-03 | **P0** | Tools/technologies that are safe to name (if any) | Stack block or "not disclosed" | PstgreSQL, DuckDB, Reflex, Airflow, Docker, Keycloak
+| PE-04 | **P0** | Exact start/end months within March–December 2026 | Timeline precision — *period confirmed, months to confirm* | Started on March 24th and projected end December 31th |
+| PE-05 | **P0** | Explicit sign-off that no sentence can identify the organization or the internal project | Legal safety | ??? |
+| PE-06 | **P1** | Business domain wording — *confirmed: Data Processing, Reporting & Digital Solutions*; confirm publication | Context |
+| PE-07 | **P2** | Any non-identifying outcome (e.g. "reporting cycle reduced") — only if approved | Results block | Tools that helps to monitore, evaluate, take decision and do projection. Supervisor had to manually do the work every week but right night it's automatic and status can be seen within a batch of 12h (DAG airflow so can be modifier)
+| PE-08 | **P1** | Confirm the exact framing of the "not deployed in production" limitation | Avoid implying production | Yes |
+| PE-09 | **P1** | May the team context / role level be mentioned generically? | Credibility | Yes, Data Intern |
+
+**Hard rule:** if any doubt remains, publish only: role type + "internal data and reporting solution" + confidentiality notice.
+
+### 8.2 Société Africaine de Raffinage (SAR) — Business Intelligence (August 2025)
+
+**Confirmed by the owner (2026-12-07):** 1-month professional immersion in August 2025, BI / Oil & Gas, discovery of the BI environment, exploration of Microsoft Power BI and SAP Analytics Cloud, comparative study, discovery of the industrial Oil & Gas environment. No production BI solution, no operational dashboard, no full-mastery claim.
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| SAR-01 | **P0** | Exact start/end dates in August 2025 (duration: 1 month confirmed) | Timeline | August 4th - August 29th |
+| SAR-02 | **P0** | Approved descriptive title (immersion / intern / observer?) — no formal title confirmed | Page title | Intern |
+| SAR-03 | **P0** | Exact comparative-study criteria and deliverable (document, presentation, internal note) | Cannot describe the study precisely | Internal Document |
+| SAR-04 | **P0** | Formal approval to publish the organization name "Société Africaine de Raffinage (SAR)" | Naming | Yes |
+| SAR-05 | **P0** | Sign-off on the framing: no production BI, no operational dashboard, no full mastery | Prevent overstatement |No production
+| SAR-06 | **P1** | Confirm the wording "acteur du raffinage au Sénégal" / "major refining actor" | Context accuracy | acteur principal même 
+| SAR-07 | **P1** | Was any dashboard or prototype produced? If not, confirm "none" | Prevent invention | Yes on both tools I used |
+| SAR-08 | **P1** | May the comparative study's conclusions be summarized publicly? | Content depth | Nope |
+| SAR-09 | **P1** | Confirm "first professional immersion" wording | Narrative accuracy | Yes I like it, is tit correct |
+| SAR-10 | **P2** | Any approved visual (default: none) | Media | Maybe the Logo of SAR
+
+---
+
+## 9. Data Lab
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| DL-01 | **P0** | Dataset provenance and license for each experiment | Legal and scientific honesty | For some of them the teacher, Kaggle, Generated. No license |
+| DL-02 | **P0** | Were the experiments individual, guided, or team-based? | Contribution accuracy | Individual and Guided for the others |
+| DL-03 | **P0** | Confirm that no metric will be displayed (none is documented) | Prevent fabrication | ? 
+| DL-04 | **P1** | Should Space links be displayed (cold-start warning)? | UX | ?
+| DL-05 | **P1** | Should `projet_ecg` be a separate project instead of a Data Lab experiment? | Information architecture | Why not ? But this project was not complete, I failed to success it entierely |
+| DL-06 | **P2** | Should `scraper` and `my_data_app` be included? (currently excluded) | Completeness | I think they are complete, what remain to be complete ?
+| DL-07 | **P2** | Add READMEs/model cards to the Spaces (owner action) | Public artifact quality | Ok I'll try
+
+---
+
+## 10. Research Interests
+
+| ID | Priority | Missing information | Impact if unresolved | Owner response |
+|---|---|---|---|---|
+| RI-01 | **P0** | Separate page or single section on Home? | Navigation | Separate page 
+| RI-02 | **P0** | Any publication, thesis, research internship, or affiliation? (If none, confirm "none") | Avoid implying expertise | Not yet |
+| RI-03 | **P1** | Courses, readings, or academic work supporting this interest | Substance | None |
+| RI-04 | **P1** | Priority topics among: surveillance, access to care, data quality, equity, AI in healthcare, health data science | Specificity | Yes |
+| RI-05 | **P2** | Intended direction (Master's, research collaboration, self-study) | Narrative | Master, Research Collaboration, PhD |
+
+---
+
+## 11. Optional projects (not in the validated entries)
+
+| ID | Priority | Question | Impact |Owner response |
+|---|---|---|---|---|
+| OP-01 | **P1** | Add Pass'Tranquille as an 8th project? | Strong candidate |  Yes
+| OP-02 | **P1** | If yes: hackathon/course context, data provenance, team role | Content accuracy |Course, generated while observing |
+| OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | Yes, but i have to improve and finalize it  |
+| OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | Non
+| OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes
+| OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, its was my first year's final project
+
+---
+
+## 12. Repository hygiene and security (owner actions)
+
+> These are recommendations. **Nothing was modified.** They are not strictly blocking the portfolio, but they affect what can be linked safely.
+
+| ID | Priority | Action | Repository | Owner response |
+|---|---|---|---|---|
+| SEC-01 | **P0** | Rotate any credentials in the committed `.env`, then remove it from history | `twitter_bot` | Yes, anywhere it's necessary |
+| SEC-02 | **P0** | Remove `app.db` and `venv/` from the repository; check for personal data | `ges_abs_ret` | Yes |
+| SEC-03 | **P0** | Move `SECRET_KEY` to an environment variable; restrict CORS; remove demo credentials from code | `projet_fin` | Yes |
+| SEC-04 | **P1** | Restrict CORS; remove `.venv` from the repository | `Back` |
+| SEC-05 | **P1** | Verify `frontend/.env` contains no secret; keep only `.env.example` | `Projet_DevOPS_L3` | Yes |
+| SEC-06 | **P1** | Review the published CV PDF for personal data (phone, address) | `portfolio` | I think I will think go with these data
+| SEC-07 | **P2** | Add LICENSE files where reuse is intended | All |
+| SEC-08 | **P2** | Add descriptions, topics and screenshots to flagship repositories | SangConnect, Woyofal, ECG |
+| SEC-09 | **P2** | Remove `__pycache__`, `.pyc`, `venv` from git tracking | Multiple |
+| SEC-10 | **P2** | Verify scraping terms of service before publishing raw datasets | `scraper`, `my_data_app` |
+
+---
+
+## 13. GitHub profile improvements (optional, not blocking)
+
+| ID | Priority | Action |
+|---|---|---|
+| GH-01 | P1 | Set a display name and a short bio |
+| GH-02 | P1 | Pin 3–4 flagship repositories |
+| GH-03 | P2 | Align the profile README badges with demonstrated technologies |
+| GH-04 | P2 | Add descriptions and topics to flagship repositories |
+| GH-05 | P2 | Add a profile README section linking the portfolio (once online) |
+
+---
+
+## 14. Decisions explicitly deferred
+
+| Decision | Reason |
+|---|---|
+| Frontend framework | Must follow content validation |
+| Hosting provider | Depends on framework and domain |
+| CMS | Not needed for 8 static entries |
+| Analytics | Privacy decision, not requested |
+| Blog | Out of scope |
+| Dark mode | Design not chosen |
+
+---
+
+## 15. Review checklist for the owner
+
+### Blocking (must answer before implementation)
+
+- [ ] G-01, G-02, G-03, G-04, G-05
+- [ ] SC-01 → SC-04
+- [ ] CV-01 → CV-04
+- [ ] WX-01 → WX-03
+- [ ] HZ-01 → HZ-03
+- [ ] PE-01 → PE-05
+- [ ] SAR-01 → SAR-05
+- [ ] DL-01 → DL-03
+- [ ] RI-01, RI-02
+- [ ] Confirm no fabrication policy (ADR-003)
+
+### Before launch
+
+- [ ] P1 items answered or waived
+- [ ] Security actions completed for any repository that will be linked
+- [ ] Media approved with alt text
+- [ ] FR and EN final review
+- [ ] Link check
+- [ ] Confidentiality sign-off
+
+---
+
+## 16. What was deliberately not done
+
+- No repository was created, edited, archived, renamed, or deleted.
+- No public profile was modified.
+- No Space, model, or dataset was created.
+- No frontend code was written.
+- No metric, award, dataset, or technology was invented.
+- No confidential professional detail was requested beyond what the owner volunteers.
+- No professional experience was turned into an expertise claim.
+- No frontend code was written.

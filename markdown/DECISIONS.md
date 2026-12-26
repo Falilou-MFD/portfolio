@@ -1,0 +1,323 @@
+# DECISIONS — Architecture Decision Log
+
+| Field | Value |
+|---|---|
+| Format | Lightweight ADR (Context / Decision / Status / Consequences) |
+| Last updated | 2026-12-26 |
+
+Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code after owner authorized implementation; final content approval remains separate), `PROPOSED` (agent recommendation, pending), `PENDING` (not decided), `SUPERSEDED`.
+
+> Only the owner can move a decision from `PROPOSED` to `ACCEPTED`. `IMPLEMENTED` records what the code does, not a final content sign-off.
+
+---
+
+## ADR-001 — Content before implementation
+
+**Status:** SUPERSEDED (owner authorized implementation on 2026-12-07/08)
+
+**Context:** The portfolio had no validated content, and several projects carried unverifiable or confidential elements. Building UI first would have forced content to be invented or patched afterwards.
+
+**Decision (historical):** Freeze frontend development until the content catalog and audit were reviewed and owner answers were integrated.
+
+**Consequences:**
+- The content model and owner answers were established before implementation.
+- Implementation could proceed from `content/site.mjs` rather than invented copy.
+- Final content freeze and deployment approval remain separate owner decisions.
+
+---
+
+## ADR-002 — Bilingual FR/EN with a single content source
+
+**Status:** IMPLEMENTED
+
+**Context:** The owner works in French and targets international opportunities. Duplicating pages in two languages creates drift.
+
+**Decision:** Model each project as one record containing `fr` and `en` blocks; UI strings live in separate dictionaries.
+
+**Consequences:**
+- Translation parity is checkable.
+- The site can later be static or dynamic without rewriting content.
+- Source language and review workflow must be confirmed (see ADR-010).
+
+---
+
+## ADR-003 — No fabricated metrics or results
+
+**Status:** IMPLEMENTED (hard rule)
+
+**Context:** Several repositories describe *expected* performance (e.g. ECG accuracy "85–95%") rather than measured results. Hugging Face Spaces have no model cards.
+
+**Decision:** Any metric not documented in a verifiable artifact is omitted from the portfolio.
+
+**Consequences:**
+- Some projects will look less "impressive" but remain defensible in an interview.
+- The ECG project is described as an academic experiment, not a validated diagnostic tool.
+- The Woyofal "ML recommendation" is described as rule-based logic, not machine learning.
+
+---
+
+## ADR-004 — Confidential professional experience
+
+**Status:** IMPLEMENTED (owner instruction)
+
+**Context:** The owner has an internal data and reporting experience that cannot be disclosed.
+
+**Scope:** This ADR governs the **anonymized March–December 2026 experience**. The named Société Africaine de Raffinage (SAR) experience is governed by ADR-015.
+
+**Decision:** Publish only a role-level description: mission type, transferable skills, and a confidentiality notice. No company name, project name, screenshot, dataset, metric, or internal architecture.
+
+**Consequences:**
+- The entry stays credible without exposing the employer.
+- Exact wording requires owner approval.
+- Technology names are included only if the owner confirms they are non-identifying.
+
+---
+
+## ADR-005 — Verified technologies only
+
+**Status:** IMPLEMENTED
+
+**Context:** Profile README badges and repository topics overstate the stack (e.g. Hadoop, Kafka, Spark appear as badges with no corresponding project).
+
+**Decision:** A technology is listed for a project only if it is visible in that project's code/config or explicitly confirmed by the owner. Profile-level badges are not evidence.
+
+**Consequences:**
+- Skills section and project stacks may differ.
+- Each stack item should be traceable during review.
+
+---
+
+## ADR-006 — Curated project list, not an exhaustive repository list
+
+**Status:** IMPLEMENTED
+
+**Context:** 32 public repositories exist; most are course exercises, empty repositories, or prototypes. Publishing all of them dilutes the portfolio.
+
+**Decision:** Present the 8 owner-validated entries (6 projects/positioning + 2 professional experiences). Additional public projects (Pass'Tranquille, ECG, attendance app) are proposed as *optional* candidates pending owner decision.
+
+**Consequences:**
+- The repository audit remains internal documentation.
+- Old exercises are not linked from the portfolio.
+
+---
+
+## ADR-007 — Explicit status taxonomy
+
+**Status:** IMPLEMENTED
+
+**Context:** "Project" can mean an award-winning prototype, a course assignment, a confidential mission, or an interest area. Mixing them misleads visitors.
+
+**Decision:** Every entry carries at least one status from the taxonomy in `PROJECT_SPEC.md` §7, rendered as a text badge. `professional` (named experience) and `confidential` (withheld details) are distinct labels.
+
+**Consequences:**
+- Visitors can calibrate maturity instantly.
+- Research interests are clearly not presented as shipped products.
+
+---
+
+## ADR-008 — No repository modification in this phase
+
+**Status:** ACCEPTED (owner instruction)
+
+**Context:** The audit identified hygiene and security issues in public repositories.
+
+**Decision:** The audit only reports. No repository is edited, archived, renamed or deleted.
+
+**Consequences:**
+- Remediation is proposed in `MISSING_INFORMATION.md` and executed only on owner request.
+- Links to risky repositories are not published.
+
+---
+
+## ADR-009 — Media requires explicit approval
+
+**Status:** IMPLEMENTED (no media published)
+
+**Context:** Most projects have no usable screenshots; some artifacts may contain personal or third-party data.
+
+**Decision:** Every image is approved individually and stored with FR/EN alt text. Unapproved media is not rendered.
+
+**Consequences:**
+- Some pages launch with no screenshot; this is acceptable.
+- Third-party logos (SENELEC, Woyofal, hospitals) are avoided.
+
+---
+
+## ADR-010 — French as canonical source language
+
+**Status:** IMPLEMENTED
+
+**Context:** The owner writes in French; the task requires equivalent English content.
+
+**Decision (proposed):** Write FR first, derive EN, then have the owner review both.
+
+**Consequences:**
+- Translation status is tracked per project.
+- EN is adapted, not machine-translated verbatim.
+- Requires confirmation because the owner may prefer EN-first for international recruiters.
+
+---
+
+## ADR-011 — Frontend stack: React SSR to static HTML
+
+**Status:** IMPLEMENTED (owner authorized implementation; deployment approval remains separate)
+
+**Context:** The site has eight static entries, two languages and no runtime data. A client-side SPA would add routing complexity and weaken direct deep links; a heavy framework would add unnecessary operational weight.
+
+**Decision:** Build with React 18 and `react-dom/server`'s `renderToStaticMarkup`, generated by a Node script into plain HTML. Use no Vite, no client router and no CSS framework. Keep `content/site.mjs` as the source of truth.
+
+**Consequences:**
+- Every route is a real HTML file with correct metadata and `hreflang`.
+- JavaScript is only needed for theme, filters and the mailto form.
+- The build runs with `npm run build`; `dist/` is directly deployable.
+- The owner must approve the final stack before deployment.
+
+---
+
+## ADR-012 — Visual identity from the supplied design references
+
+**Status:** IMPLEMENTED (owner supplied `design/`; final visual sign-off pending)
+
+**Context:** The owner supplied `design/design-spec.html` and the portfolio UI artboards. The design copy and extra projects were not authoritative, but the visual system was usable.
+
+**Decision:** Adopt the editorial system: paper `#FAFAF7`, alt `#EEEEE8`, ink `#0F1B2D`, muted `#4A5568`, line `#CFCEC6`, accent `#1F4FD8`; dark equivalents; Inter/system typography; numbered sections, flat rules, editorial bands and a dark footer. Keep the previously validated content, not the design's invented copy.
+
+**Consequences:**
+- `public/assets/styles.css` implements the tokens and components.
+- Dark mode, filters, CV print and responsive layouts are part of the implementation.
+- The owner can still request visual adjustments before deployment.
+
+---
+
+## ADR-013 — Handling unverifiable project claims
+
+**Status:** IMPLEMENTED
+
+**Context:** SangConnect is described by the owner as award-winning, but the repository contains no award evidence. Conversely, the repository code exists but the owner's contribution is ideation/presentation.
+
+**Decision:** Separate *project outcome* from *personal contribution*. State the award as "owner-stated, pending evidence" internally; publish only after the owner supplies the award name/date/rank. Never imply code authorship.
+
+**Consequences:**
+- The SangConnect entry needs owner input before publication.
+- The portfolio distinguishes "what the project achieved" from "what I did".
+
+---
+
+## ADR-014 — Handling "expected" vs "measured" results in project pages
+
+**Status:** IMPLEMENTED
+
+**Context:** `projet_ecg` README lists expected accuracy ranges; Spaces have no documented metrics.
+
+**Decision:** Do not display expected ranges as achievements. If useful, mention the experimental protocol (transfer learning, 4 classes) without a performance claim.
+
+**Consequences:**
+- ECG content focuses on method and learning outcomes.
+- No dashboard-style "accuracy" widgets without evidence.
+
+---
+
+## ADR-015 — Two professional experiences, distinct and ordered
+
+**Status:** ACCEPTED (owner instruction, 2026-12-07) / IMPLEMENTED — final owner review of wording remains pending
+
+**Context:** The owner provided confirmed details for a first professional experience (Société Africaine de Raffinage, August 2025, BI/Oil & Gas) and clarified the period/domain of the existing anonymized professional experience (March–December 2026, Data Processing/Reporting/Digital Solutions).
+
+**Decision:**
+- Present **two separate professional experience entries**, in reverse chronological order: (1) anonymized Data & Reporting (Mar–Dec 2026), (2) SAR (Aug 2025).
+- SAR may be named (publicly known organization) with only owner-confirmed facts: 1-month BI immersion, Power BI/SAP Analytics Cloud discovery and comparative study, Oil & Gas context. No claim of production BI delivery, operational dashboard deployment, or full platform mastery.
+- The Mar-Dec 2026 experience remains strictly anonymized (ADR-004 applies fully). No company name, no internal project name (withheld), no internal data/screenshots/code/sensitive business info/identifiable architecture, not presented as deployed in production. Only confirmed contributions are publishable; doubtful items go to `MISSING_INFORMATION.md`.
+- This update **adds** SAR and **refines** the anonymized entry; it does not replace or weaken ADR-003, ADR-004, ADR-008, or ADR-013.
+
+**Consequences:**
+- The validated list grows from 7 to 8 portfolio entries (2 professional experiences + 6 existing entries).
+- `PROJECT_SPEC.md`, `PROJECT_CATALOG.md`, `CONTENT_PLAN.md`, `MISSING_INFORMATION.md`, `TRANSLATION_STATUS.md`, and `PROJECT_STATUS.md` must reflect the two experiences.
+- Any mission not explicitly confirmed for the anonymized experience remains a TODO, not content.
+
+---
+
+## ADR-016 — Withhold original CV PDFs; publish only a sanitized online CV
+
+**Status:** ACCEPTED (owner security requirement) / IMPLEMENTED / SUPERSEDED IN PART BY ADR-018
+
+**Context:** The original CV PDFs contain a confidential employer name, an internal project and 2026 tool details that must not be published. They were copied into `public/assets/cv/` during an earlier draft.
+
+**Decision:** Remove the PDFs from `public/` and from `dist/`. Do not expose `download` links to them. Publish a bilingual HTML CV at `/fr/cv/` and `/en/cv/`, with the 2026 experience anonymized, and offer browser printing to PDF.
+
+**Consequences:**
+- No original PDF is copied into `public/` or `dist/`.
+- The check script fails on any CV PDF or `download` link that is not explicitly allowlisted.
+- A downloadable sanitized PDF requires a separate owner-approved artifact (see ADR-018).
+
+---
+
+## ADR-018 — Publish sanitized downloadable CV PDFs
+
+**Status:** ACCEPTED (owner decision, 2026-12-13) / IMPLEMENTED
+
+**Context:** The owner requested downloadable CV PDFs. The original files in `CV/` remain confidential, but the online CV pages are already sanitized and print-ready.
+
+**Decision:** Generate one FR and one EN PDF from `/fr/cv/` and `/en/cv/` using Chromium print-to-PDF. Publish only these two artifacts in `public/assets/cv/`, link them with the `download` attribute, and add `.gitignore` exceptions for their exact filenames.
+
+**Consequences:**
+- The original `CV/` directory remains ignored; only the two sanitized PDFs are tracked and deployed.
+- `scripts/check.mjs` enforces an allowlist: any other PDF in `dist/assets/cv` or any unauthorized PDF link fails the build check.
+- The PDFs must be regenerated from the HTML pages whenever CV content changes.
+- PDF text is audited for confidential strings after generation.
+
+---
+
+## ADR-017 — No client-side router
+
+**Status:** IMPLEMENTED
+
+**Context:** Deep links, language alternates and static hosting are required. A client router would add a dependency and require history fallback configuration.
+
+**Decision:** Generate one HTML file per route and use relative links. The only client-side navigation is the root language redirect.
+
+**Consequences:**
+- The site works on any static host and from a local file tree.
+- No route fallback rules are required.
+- Internal links are verified by `scripts/check.mjs`.
+
+---
+
+## ADR-019 — Interactive project demos without publishing source code
+
+**Status:** PROPOSED (owner request, 2026-12-15) — scope per project pending
+
+**Context:** The owner wants visitors to manipulate a project briefly: test app features, run charts, change values, and stay inside an immersive demo, without seeing the source code. Any JavaScript executed in a browser can still be inspected in devtools; absolute concealment is only possible when computation runs server-side.
+
+**Decision (proposed):**
+- Start with a locally compiled demo asset using synthetic/sanitized data, minified bundle, no source map, and an isolated iframe. Keep readable source out of the public repository.
+- Use an iframe of an already-public, already-authorized external app only when the owner confirms the URL.
+- Use Netlify/Vercel serverless functions when the logic or data must genuinely remain server-side.
+- Never add confidential employer/client data, code, identifiers or 2026 project details to a demo.
+- No GitHub or Hugging Face resource is created or modified without explicit owner approval (ADR-008).
+- Every demo is labelled FR/EN as "données fictives / synthetic data" and keeps the project outcome separate from personal contribution.
+
+**Consequences:**
+- Per-project scope and interaction list must be confirmed before implementation.
+- `content/site.mjs`, `src/components.mjs`, `scripts/check.mjs` and the test suite will need a `demo` field and leak checks.
+- A minified bundle raises effort but is not a security boundary.
+
+---
+
+## ADR-020 — Final deployment target: Vercel
+
+**Status:** PROPOSED (owner direction, 2026-12-15) — migration pending
+
+**Context:** A protected Netlify staging deployment is being used for reviewer feedback. The owner has stated that the final deployment should be on Vercel instead.
+
+**Decision (proposed):**
+- Keep Netlify only for the temporary staging test.
+- After feedback and content freeze, migrate to Vercel as the final Git-based static host.
+- Production build: `npm run build && npm run check`, publish directory `dist/`.
+- Vercel preview deploys must use the equivalent of `npm run build:preview && npm run check` so previews keep `noindex, nofollow`.
+- Replace `netlify.toml` with `vercel.json` only if configuration is actually needed; the site itself remains provider-agnostic static output.
+- Do not deploy to the final domain until the owner gives explicit authorization.
+
+**Consequences:**
+- Netlify stays configured for staging until the review is complete.
+- The build script should eventually recognize Vercel preview environments, not only the `--preview` flag.
+- Final domain and DNS remain owner decisions.
