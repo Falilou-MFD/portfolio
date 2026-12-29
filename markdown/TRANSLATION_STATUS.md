@@ -43,7 +43,7 @@ Status definitions:
 | Page | FR | EN | Notes |
 |---|---|---|---|
 | Home — hero | Built | Built | Positioning and facts panel |
-| Home — selected work | Built | Built | Three featured projects |
+| Home — Projets & réalisations / Projects & Work | Built | Built | Three featured projects; section label aligned across FR/EN |
 | Projects index — intro | Built | Built | Filters and empty state |
 | Experience | Built | Built | Two entries, reverse chronological |
 | About | Built | Built | Education, skills, languages, profiles |
@@ -152,6 +152,8 @@ Status definitions:
 | Journal d'audit | Audit log | TAM feature |
 | Préinscription | Pre-registration | TAM feature |
 | Riwāya (Hafs/Warsh) | Riwaya (Hafs/Warsh) | Hifz feature; diacritics may be simplified consistently |
+| Projets & réalisations | Projects & Work | Section title (home, projects index kicker, CV) |
+| Démo Shiny | Shiny demo | COVID-19 dashboard external demo link |
 | Capture d'écran | Screenshot | Gallery UI |
 | Données de démonstration synthétiques | Synthetic demo data | Gallery provenance note |
 
@@ -220,6 +222,7 @@ Implemented:
 3. **CV:** both FR and EN online pages.
 4. **Research page:** separate `/research/` page.
 5. **Professional titles:** “Stagiaire — Données & Reporting” / “Data & Reporting Intern”; SAR described as a one-month immersion.
+6. **Section naming:** “Projets sélectionnés” replaced by “Projets & réalisations” / “Projects & Work” in section titles and CV; external link labels support FR/EN variants (e.g. “Démo Shiny” / “Shiny demo”).
 
 Remaining owner review:
 

@@ -100,7 +100,7 @@ Each entry is shaped roughly as:
   tags: ["..."],
   filters: ["data", "ai", "health", "web", "mobile", "academic"],
   confidential: true | false,
-  links: [{ label: "...", url: "https://..." }],
+  links: [{ label: "..." | { fr: "...", en: "..." }, url: "https://..." }],
   notice: { fr: "...", en: "..." } | undefined,
   media: {
     layout: "landscape" | "portrait",
@@ -171,7 +171,7 @@ No silent fallback: a missing translation is treated as a build defect.
 - Dark mode follows `prefers-color-scheme` unless the visitor chooses a stored theme.
 - `prefers-reduced-motion` disables smooth scrolling.
 - Responsive breakpoints: 1080, 900, 720, 520 px.
-- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on 16 representative FR/EN routes; gallery layouts checked at mobile and desktop, including dark mode and lightbox.
+- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on all 32 localized HTML pages (128 combinations) after the palette update; gallery layouts, dark mode and lightbox remain covered.
 - Lighthouse accessibility, best practices and SEO: 100/100/100 on the FR home and FR CV.
 
 ---
@@ -180,7 +180,7 @@ No silent fallback: a missing translation is treated as a build defect.
 
 | Command | Scope |
 |---|---|
-| `npm run test` | Build followed by 18 unit, integration and functional tests (Node test runner, no extra dependency) |
+| `npm run test` | Build followed by 19 unit, integration and functional tests (Node test runner, no extra dependency) |
 | `npm run test:preview` | Verifies `--preview` adds `noindex, nofollow` and the normal build removes it |
 | `npm run test:load` | 10-second load test on the local server, 25 concurrent clients, thresholds on error rate and throughput |
 | `npm run test:all` | Runs unit/integration/functional, preview and load checks |

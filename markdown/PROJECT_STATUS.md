@@ -21,13 +21,13 @@
 | Generated HTML pages | 33 (16 localized pages per language + 1 root redirect) |
 | Featured projects | 3 (SangConnect, Woyofal Xam Xam, Data Lab) |
 | Project galleries | 4 (56 captures: SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15) |
-| Configured live demo URLs | 0 — click-to-load embed support implemented, no public deployment authorized |
+| Configured live demo iframes | 0 — click-to-load embed support implemented, no public deployment authorized; COVID-19 dashboard has an outbound Shiny demo link |
 | Professional experiences | 2 (anonymized Mar–Dec 2026; SAR Aug 2025) |
-| Public CV PDFs | 2 sanitized PDFs (FR/EN), generated from the online CV pages; unchanged by non-featured additions |
-| Automated tests | **Passing** — 18 unit/integration/functional + preview 1/1 + load |
+| Public CV PDFs | 2 sanitized PDFs (FR/EN), regenerated after the project-section label alignment |
+| Automated tests | **Passing** — 19 unit/integration/functional + preview 1/1 + load |
 | Build check | **Passing** — 10 entries, 33 pages, FR/EN parity, links, media and leaks valid |
 | Lighthouse | Previous 100/100/100 baseline on FR home and FR CV (before media additions); not rerun after media/new entries |
-| Responsive overflow | None on 16 representative routes at 320/390/768/1440 px (previous sweep); all 8 FR/EN expanded gallery pages rechecked at 320/390/768/1440 px (32 combinations, 0 overflow) |
+| Responsive overflow | None on 32 FR/EN HTML pages at 320/390/768/1440 px after the palette update (128 combinations, 0 overflow); all 8 FR/EN expanded gallery pages remain covered |
 | Deployment | Netlify staging test; Vercel final target (ADR-020 proposed) |
 
 ---
@@ -42,6 +42,8 @@
 - Applied ADR-003 (no fabricated metrics), ADR-004 (2026 confidentiality), ADR-008 (no repository changes), ADR-015 (two experiences), ADR-021 (screenshot galleries) and ADR-022 (new entries).
 - Updated Hifz to the current public MVP scope (library, reading, guided sessions, evaluation, tracking; audio/sync/group modes absent; local web build cannot save passages).
 - Changed the SangConnect link to `https://github.com/Falilou-MFD/SangConnect_bis`.
+- Added the owner-supplied public COVID-19 dashboard GitHub V2 repository (`Covid_dashboard`) and live Shiny demo link; updated matching deployed-demo wording.
+- Renamed the project section to FR “Projets & réalisations” / EN “Projects & Work” across home, projects index kicker and CV, and aligned the CV intro.
 - Named SAR only for the confirmed one-month August 2025 BI/Oil & Gas immersion, Power BI / SAP Analytics Cloud discovery and comparative study.
 - Kept the March–December 2026 experience anonymized: no organization, client, project, data, identifier, screenshot, code or architecture.
 - Kept the research page as interests and future directions, with no publication or expertise claim.
@@ -51,7 +53,7 @@
 
 - React 19 SSR (`renderToStaticMarkup`) generates every route; no client router.
 - `src/components.mjs` implements header, footer, home, project index, experience index, research page, about page, contact page, entry pages, project media/galleries, optional click-to-load demo frame, CV page and root redirect.
-- `public/assets/styles.css` implements the editorial design system from `design/design-spec.html`: paper/alt/ink/muted/line/accent palette, numbered sections, editorial bands, flat panels, dark footer, responsive breakpoints and print rules.
+- `public/assets/styles.css` implements the editorial design system from `design/design-spec.html`, softened per owner UX feedback (ADR-023): off-white/slate paper/alt/ink/muted/line palette, desaturated blue accent, numbered sections, editorial bands, flat panels, light slate footer, responsive breakpoints and print rules. Dark mode uses deep slate neutrals.
 - Dark mode follows system preference or a stored choice; `aria-pressed` is kept correct.
 - Project filters exclude the research entry and expose an empty state.
 - Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption. The four galleries now contain 56 locally captured screenshots with FR/EN captions and truthful demo/synthetic-data notes.
@@ -59,9 +61,9 @@
 - `public/assets/app.js` adds theme persistence, filters, gallery switching/lightbox, click-to-load demo, mailto composition and CV print.
 - Contact form composes a `mailto:` URL without a backend.
 - `/fr/cv/` and `/en/cv/` provide a printable online CV and a download link to a sanitized PDF. The original PDFs remain private in `CV/`.
-- `public/assets/cv/` contains only the two allowlisted sanitized PDFs, generated from the CV pages with Chromium print-to-PDF.
+- `public/assets/cv/` contains only the two allowlisted sanitized PDFs, generated from the CV pages with Chromium print-to-PDF; both were regenerated after the section-label alignment.
 - `scripts/check.mjs` verifies parity, local links, headings, alternates, sensitive strings and the public PDF allowlist.
-- `scripts/check.mjs` additionally validates 10 entries, 33 pages, media layout/notes/items, localized captions/alts, asset existence and HTTPS demo URLs.
+- `scripts/check.mjs` additionally validates 10 entries, 33 pages, media layout/notes/items, localized captions/alts, asset existence, localized link labels and HTTPS demo URLs.
 - README, architecture, design system, decision log and status documentation updated to the implemented state.
 
 ---
@@ -75,7 +77,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution; link updated to `SangConnect_bis`; 15-capture local demo gallery |
 | 2 | Woyofal Xam Xam | Academic prototype | Public repo + owner answers | Ready | Ready | Conditional: non-affiliation disclaimer retained |
 | 3 | Data Lab | Personal / academic | Hugging Face Spaces + repo | Ready | Ready | Conditional: no metrics or dataset licence claim |
-| 4 | COVID-19 dashboard | Academic | Owner-stated | Ready | Ready | Conditional: individual L1 scope retained |
+| 4 | COVID-19 dashboard | Academic | Owner-stated + public GitHub V2 repository + live Shiny demo | Ready | Ready | Conditional: individual L1 scope retained; external demo link added |
 | 5 | Hifz | Personal | Public repo + local web build | Ready | Ready | Updated MVP copy and 12-capture portrait gallery pending owner sign-off |
 | 6 | Pass'Tranquille | Academic / course prototype | Public repo + owner answer (“Course, generated while observing”) | Draft | Draft | Non-featured; contribution/status wording and 14 local demo captures (OSM basemap) pending owner sign-off |
 | 7 | TAM — Touba Assistance Médicale | Personal prototype in progress | Public repo + local demo run | Draft | Draft | Non-featured; association naming/scope, role and 15 synthetic demo captures pending owner sign-off |
@@ -110,17 +112,18 @@ Readiness now means “ready for final owner review”, not “technically block
 |---|---|---|
 | Build | `npm run build` | 33 pages generated |
 | Content/link check | `npm run check` | OK — 10 entries, 33 pages, parity, links, media and leak checks valid |
-| Test suite | `npm run test` | 18/18 passing |
+| Test suite | `npm run test` | 19/19 passing |
 | Preview build | `npm run test:preview` | `noindex` added in preview, absent in production (1/1 passing) |
-| Load test | `npm run test:load` | 5,527 requests in 10.01 s, 0 failures, 551.93 rps, p95 77.42 ms |
+| Load test | `npm run test:load` | 5,556 requests in 10.02 s, 0 failures, 554.33 rps, p95 70.30 ms |
 | Accessibility | Lighthouse, FR home/CV (previous baseline) | 100/100/100 accessibility, best practices, SEO — not rerun after media additions |
-| Responsive overflow | iframe viewport test at 320/390/768/1440 px (previous sweep) | No failures on 64 page/width combinations; new FR/EN Pass'Tranquille/TAM/Hifz/SangConnect pages checked (32 combinations, 0 overflow) |
+| Responsive overflow | Playwright viewport sweep at 320/390/768/1440 px | No horizontal overflow on 32 FR/EN pages x 4 widths (128 combinations); no failed HTTP responses |
 | Galleries | Playwright + DOM/unit tests | 4 galleries / 56 captures; all 8 FR/EN pages checked at 320/390/768/1440 px: exact slide/thumb counts, first image loaded, localized note/alt, thumbnail and arrow switching, single visible slide, lightbox open/next/Escape verified; no failed requests |
 | Filters | Browser interaction | 7 project cards; `all` 7, `academic` 4, `health` 3, `data` 5, `web` 3, `mobile` 1, `ai` 1 (Data Lab only) |
 | Theme | Browser interaction | Light/dark toggle, storage and `aria-pressed` verified; gallery dark-mode surface checked |
 | CV print | Browser interaction with `window.print` stub | Handler fired |
-| CV PDFs | Chromium print-to-PDF from `/fr/cv/` and `/en/cv/` | 3 A4 pages each; download links present; unchanged by non-featured additions |
+| CV PDFs | Chromium print-to-PDF from `/fr/cv/` and `/en/cv/` | Regenerated 2026-12-29 after section-label alignment; 3 A4 pages each; download links present |
 | PDF text audit | `pdftotext` + sensitive-string scan | 0 sensitive hits in both PDFs |
+| Palette / naming verification | Token contrast checks + Playwright computed-style and label sweep + browser capture review | Soft slate palette tokens active in light/dark; footer light in light mode; active filter accent-tinted; labels FR “Projets & réalisations” / EN “Projects & Work” across home/projects/CV; old labels absent from all 32 localized pages; COVID FR/EN links rendered |
 | Contact form | DOM inspection | `mailto:` action, four required fields, email present |
 | FR/EN alternates | DOM inspection | `hreflang` fr/en/x-default present |
 
@@ -152,6 +155,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | ADR-020 | Final deployment target: Vercel | PROPOSED — Netlify staging remains temporary |
 | ADR-021 | Project screenshot galleries with data provenance | IMPLEMENTED — owner review pending |
 | ADR-022 | Add Pass'Tranquille/TAM non-featured; update Hifz | IMPLEMENTED — owner sign-off on wording pending |
+| ADR-023 | Soften palette; rename project section; localize links | IMPLEMENTED — owner confirmation pending |
 
 ---
 
@@ -184,3 +188,4 @@ Readiness now means “ready for final owner review”, not “technically block
 | 2026-12-26 | Unignored and versioned `markdown/` for PC migration; redacted the confidential project-domain hint in ADR-016 |
 | 2026-12-29 | Added project media system (galleries, lightbox, optional click-to-load demo iframe); added 16 real captures for SangConnect, Hifz, Pass'Tranquille and TAM; added Pass'Tranquille/TAM non-featured entries; updated Hifz copy and SangConnect link; check/tests extended to 10 entries/33 pages/18 tests; ADR-021/022 recorded; owner sign-off pending |
 | 2026-12-29 | Expanded the four galleries to 56 locally captured screenshots (SangConnect 15, Hifz 12, Pass'Tranquille 14 with verified OpenStreetMap basemap, TAM 15) with FR/EN alt text, captions and demo/synthetic-data provenance notes; unit tests now assert exact galleries/counts; owner review/sign-off pending |
+| 2026-12-29 | Applied owner UX feedback (ADR-023): softened palette to off-white/slate with desaturated blue accent, converted footer to light slate, softened dark mode and shadows; renamed section to FR “Projets & réalisations” / EN “Projects & Work” across home/projects/CV; regenerated sanitized CV PDFs; added owner-supplied COVID-19 GitHub V2 + Shiny demo links with localized label; added palette contrast/naming verification; owner confirmation pending |

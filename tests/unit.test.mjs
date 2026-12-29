@@ -87,3 +87,20 @@ test("UI dictionaries expose required CV labels", () => {
     assert.equal("cvNote" in ui, true);
   }
 });
+
+test("project section naming and public COVID links are aligned", () => {
+  assert.equal(site.ui.fr.selectedWork, "Projets & réalisations");
+  assert.equal(site.ui.fr.selectedProjects, "Projets & réalisations");
+  assert.equal(site.ui.en.selectedWork, "Projects & Work");
+  assert.equal(site.ui.en.selectedProjects, "Projects & Work");
+  const covid = site.entries.find((entry) => entry.slug === "covid-19-dashboard");
+  assert.ok(covid, "COVID dashboard entry exists");
+  assert.deepEqual(
+    covid.links.map((link) => link.url),
+    [
+      "https://github.com/Falilou-MFD/Covid_dashboard",
+      "https://faliloumfd.shinyapps.io/covid-dashboard/",
+    ],
+  );
+  assert.deepEqual(covid.links[1].label, { fr: "Démo Shiny", en: "Shiny demo" });
+});

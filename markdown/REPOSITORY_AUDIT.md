@@ -34,7 +34,7 @@
 
 ### Overall recommendation
 
-Present the **8 validated entries** at the time of the initial audit, now **10 curated entries** after the 2026-12-29 follow-up (7 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), and the four Hugging Face Spaces (grouped under Data Lab). Hifz and TAM now have public repositories; the COVID-19 dashboard remains without public evidence and the ECG project is public but without measured results. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
+Present the **8 validated entries** at the time of the initial audit, now **10 curated entries** after the 2026-12-29 follow-up (7 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), and the four Hugging Face Spaces (grouped under Data Lab). Hifz and TAM now have public repositories; the owner also supplied the public COVID-19 dashboard V2 repository and live Shiny demo on 2026-12-29. The ECG project is public but without measured results. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
 
 ---
 
@@ -447,7 +447,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | Validated project | Public evidence | Gap |
 |---|---|---|
 | SangConnect | Repository | Award, team, personal code scope |
-| COVID-19 dashboard | **None** | Repository, screenshots, data source, features |
+| COVID-19 dashboard | Public GitHub V2 repository + live Shiny demo (owner-supplied, 2026-12-29) | Repository README/screenshots and detailed indicator list not yet reviewed/added |
 | Woyofal Xam Xam | `Projet_DevOPS_L3` | README, screenshot, tariff source, disclaimer |
 | Hifz | Public repository + local Flutter web build (follow-up) | Owner confirmation of updated MVP scope/captions; no mobile release |
 | Pass'Tranquille | `PassTranquille_Dakar_JOJ2026` + 14 local demo captures (OSM basemap) | Owner sign-off on contribution/status wording; non-official data/no live demo |
@@ -457,7 +457,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | Data Lab | 4 Spaces + `projet_ecg` | Metrics, dataset provenance, docs |
 | Research interests | None | Courses, readings, direction (no publications) |
 
-**At the time of the initial audit, five of eight entries had no public evidence.** After the 2026-12-29 follow-up, Hifz, Pass'Tranquille and TAM have public repositories; COVID-19 dashboard, both professional experiences and research still have no public artifact (research intentionally has no publications). The portfolio relies on owner-confirmed descriptions for those, with explicit status and limits.
+**At the time of the initial audit, five of eight entries had no public evidence.** After the 2026-12-29 follow-up, Hifz, Pass'Tranquille and TAM have public repositories, and the owner supplied the COVID-19 dashboard’s public V2 repository and live Shiny demo; both professional experiences and research still have no public artifact (research intentionally has no publications). The portfolio relies on owner-confirmed descriptions for those, with explicit status and limits.
 
 ---
 
@@ -513,6 +513,7 @@ Triggered by the owner's request for interactive previews or screenshot fallback
 | `PassTranquille_Dakar_JOJ2026` | README, `docs/captures/` images, Docker setup; isolated local stack with generated/illustrative demo dataset 2026.12-demo.1 and verified OpenStreetMap basemap tiles; 14 captures | Added as a non-featured course project on an unofficial demonstration network with generated/illustrative data; 14 local captures covering desktop, mobile, route details, layers, error/service states and method footer; no operational use or public deployment. Contribution wording drafted from repo evidence (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React) pending owner sign-off. |
 | `Hifz` | Source inspection and temporary local Flutter web build with bundled corpus; 12 captures | Hifz entry updated to current MVP scope (library, reading, guided sessions, evaluation, tracking; no audio/sync/group modes). Local web build cannot yet save a passage; no mobile release. 12 portrait captures pending owner sign-off. |
 | `TAM` | Source inspection and isolated temporary local run (PostgreSQL + Keycloak + backend + built Angular frontend) with demo seed data; 15 captures including a low-privilege access-denied state | Added as a non-featured prototype in development (Angular, Spring Boot, PostgreSQL, Keycloak), no public deployment; 15 captures from the local demo run. Association naming/scope, role/contribution and status wording need owner confirmation. A tracked `.env` file was observed and flagged (SEC-11); contents not copied or disclosed. |
+| `Covid_dashboard` (V2) | Owner-supplied public repository and Shiny demo URL checked read-only for reachability (HTTP 200); not cloned or deeply audited in this follow-up | Added GitHub V2 and external Shiny demo links to the existing COVID-19 dashboard entry and aligned its deployed-demo wording; no iframe configured. |
 
 Notes:
 

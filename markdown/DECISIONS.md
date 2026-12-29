@@ -366,3 +366,24 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - The curated catalog grows from 8 to 10 entries and from 29 to 33 generated HTML pages; the check script and tests enforce the new counts.
 - Pass'Tranquille/TAM wording, TAM public naming/association scope and Hifz copy must be confirmed by the owner before content freeze.
 - Read-only inspection respected ADR-008; temporary local runs did not modify public repositories.
+
+---
+
+## ADR-023 — Soften the palette and rename the project section
+
+**Status:** IMPLEMENTED (2026-12-29) — owner confirmation pending
+
+**Context:** The owner reviewed the first visual direction and found the dark navy contrast too heavy in places. The requested corrections were a softer, lighter palette using off-white/slate surfaces and a desaturated blue accent, plus renaming “Projets sélectionnés” to “Projets & réalisations” (FR) / “Projects & Work” (EN), without restarting the design or changing professional content.
+
+**Decision:**
+- Keep the existing editorial architecture, typography, page structure and components. Update only color tokens, the active-filter/footer/skip-link treatments, lightbox/gallery shadow strength and the requested project-section labels.
+- Adopt the owner-indicated light palette as the base: paper `#F8FAFC`, alt `#E9EEF4`, ink `#334155`, line `#DCE3EA`, hover/accent desaturated blue. Adjust accent to `#2D738E` and muted to `#5B6B80` so normal text passes WCAG AA on both paper and alt surfaces.
+- Replace the large dark navy footer with a light slate footer (`#E9EEF4`, slate text) and soften dark mode to deep slate neutrals. Active project filters use an accent-tinted surface rather than a dark filled pill.
+- Rename `selectedWork`/`selectedProjects` to FR “Projets & réalisations” and EN “Projects & Work” across the home section, projects index kicker and CV section heading; align the CV intro sentence and regenerate the two sanitized CV PDFs (ADR-018).
+- Support optional localized `{fr, en}` link labels in `LinksBlock` for FR/EN parity; add the owner-supplied COVID-19 dashboard GitHub V2 repository and live Shiny demo as external links and align its status/limitation copy.
+
+**Consequences:**
+- No professional project/experience content was rewritten beyond the owner-supplied COVID-19 links and matching deployed-demo status wording.
+- The sanitized CV PDFs were regenerated from the updated `/fr/cv/` and `/en/cv/` pages; both remain allowlisted.
+- Component structure, routes, galleries, interactions, FR/EN routes and responsive breakpoints are unchanged.
+- The owner is invited to confirm the palette and naming at final review.

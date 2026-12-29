@@ -61,6 +61,15 @@ for (const entry of site.entries) {
   }
   for (const link of entry.links || []) {
     if (!/^https:\/\//.test(link.url)) errors.push(`${entry.slug}: non-HTTPS link ${link.url}`);
+    if (typeof link.label === "string") {
+      if (!link.label.trim()) errors.push(`${entry.slug}: empty link label for ${link.url}`);
+    } else if (
+      !link.label?.fr?.trim() ||
+      !link.label?.en?.trim() ||
+      topKeys(link.label) !== "en,fr"
+    ) {
+      errors.push(`${entry.slug}: link label must be a string or provide FR and EN text (${link.url})`);
+    }
   }
   if (entry.media) {
     const media = entry.media;

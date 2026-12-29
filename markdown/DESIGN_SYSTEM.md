@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.4 — based on the owner-supplied design references; galleries added** |
+| Document status | **Implemented v0.5 — softened slate palette per owner UX feedback; galleries retained** |
 | Last updated | 2026-12-29 |
-| Source references | `design/design-spec.html`, `design/Falilou_MFD - Portfolio UI.html` |
+| Source references | `design/design-spec.html`, `design/Falilou_MFD - Portfolio UI.html`, owner UX/UI feedback (2026-12-29) |
 | Implementation | `public/assets/styles.css`, `src/components.mjs` |
 
-> The content remains the owner-validated content from `content/site.mjs`. The design references guided the visual system and layout; they did not replace the more faithful project text.
+> The content remains the owner-validated content from `content/site.mjs`. The design references guided the visual system and layout; they did not replace the more faithful project text. The 2026-12-29 UX adjustment softened the light palette, converted the footer to light slate and renamed the project section; it did not change the architecture or components.
 
 ---
 
 ## 1. Direction
 
-A sober editorial portfolio: strong typography, thin rules, numbered sections, flat panels and generous whitespace. No shadows, no decorative gradients, no dashboard chrome.
+A sober editorial portfolio: strong typography, thin rules, numbered sections, flat panels and generous whitespace. Light off-white and slate surfaces dominate; large dark navy slabs are avoided. No decorative gradients, no neon, no glow and no heavy shadows; only a subtle separation shadow is kept on framed screenshots and the lightbox.
 
 Principles:
 
@@ -29,21 +29,32 @@ Principles:
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--paper` | `#FAFAF7` | `#0F1B2D` | Page background |
-| `--alt` | `#EEEEE8` | `#16263D` | Alternating band |
-| `--surface` | `#FFFFFF` | `#142338` | Form panel / surfaces |
-| `--ink` | `#0F1B2D` | `#F2F3F5` | Primary text |
-| `--muted` | `#4A5568` | `#B8BFCC` | Secondary text |
-| `--line` | `#CFCEC6` | `#2B3A52` | Borders and rules |
-| `--line-soft` | `#DAD9D2` | `#24344B` | Section dividers |
-| `--accent` | `#1F4FD8` | `#8FB0FF` | Links and primary action |
-| `--accent-strong` | `#173EAE` | `#B8CCFF` | Hover state |
-| `--accent-soft` | `#E8EDFC` | `#1B3158` | Notices and secondary hover |
-| `--focus` | `#B45309` | `#FBBF24` | Focus ring |
-| `--warning-bg` | `#FFF7ED` | `#3B2412` | Confidentiality warning |
-| `--footer-bg` | `#0F1B2D` | `#0A1422` | Footer |
+| `--paper` | `#F8FAFC` | `#1B2430` | Page background |
+| `--alt` | `#E9EEF4` | `#222E3C` | Alternating band |
+| `--surface` | `#FFFFFF` | `#1F2A37` | Form panel / surfaces |
+| `--ink` | `#334155` | `#E8EEF5` | Primary text (slate) |
+| `--muted` | `#5B6B80` | `#A8B5C4` | Secondary text |
+| `--line` | `#DCE3EA` | `#344354` | Borders and rules |
+| `--line-soft` | `#E6ECF1` | `#2B3948` | Section dividers |
+| `--accent` | `#2D738E` | `#7FB8CC` | Links and primary action (desaturated blue) |
+| `--accent-strong` | `#235C73` | `#A6D0DF` | Hover state |
+| `--accent-soft` | `#EAF3F6` | `#253B47` | Notices, active filter and secondary hover |
+| `--focus` | `#B45309` | `#F0B45A` | Focus ring |
+| `--warning-bg` | `#FBF5EA` | `#3A2A18` | Confidentiality warning |
+| `--warning-border` | `#A16207` | `#D99A3C` | Warning rule |
+| `--footer-bg` | `#E9EEF4` | `#222E3C` | Footer (light slate in light mode) |
+| `--footer-ink` | `#334155` | `#E8EEF5` | Footer primary text |
+| `--footer-muted` | `#5B6B80` | `#A8B5C4` | Footer secondary text |
+| `--footer-line` | `#CBD7E2` | `#344354` | Footer rule |
+| `--button-text` | `#FFFFFF` | `#14202B` | Text on primary action |
+| `--gallery-bg` | `#E9EEF4` | `#141D27` | Gallery matte / image background |
 
-Status is always expressed with text, never color alone.
+Palette notes:
+
+- The owner’s indicative palette (`#F8FAFC` paper, `#E9EEF4` alt, `#334155` ink, `#64748B` muted, `#3B82A0` accent, `#DCE3EA` border) was adopted as the base. The accent was darkened slightly to `#2D738E` and muted text to `#5B6B80` so normal text meets WCAG AA on both paper and alt surfaces.
+- The light footer no longer uses a dark navy slab; it uses the light slate alt surface with slate text and tokenized hover colors.
+- Dark mode keeps the same editorial hierarchy with deep slate neutrals instead of saturated navy.
+- Status is always expressed with text, never color alone.
 
 ---
 
@@ -96,8 +107,10 @@ Status is always expressed with text, never color alone.
 | `ConfidentialityNotice` | Warning-coloured aside; organisation, project, data and identifiers withheld |
 | `ContactForm` | Name, email, subject, message; opens `mailto:` with pre-filled body |
 | `CvPage` | Printable online CV, no original PDF published |
-| `Footer` | Brand, statement, navigation, profiles, CV/email/top, copyright |
-| `SkipLink` | Keyboard skip to `#main` |
+| `LinksBlock` | Accepts plain or FR/EN localized link labels (used for the COVID-19 “Démo Shiny” / “Shiny demo” link) |
+| `Project filters` | Active filter uses `--accent-soft` fill, accent border and `--accent-strong` text instead of a dark filled pill |
+| `Footer` | Brand, statement, navigation, profiles, CV/email/top, copyright; light slate surface with tokenized hovers |
+| `SkipLink` | Keyboard skip to `#main`; uses accent-strong/button-text tokens |
 
 ---
 
@@ -117,12 +130,13 @@ Status is always expressed with text, never color alone.
 
 ## 7. Accessibility verification
 
-- Lighthouse accessibility, best practices and SEO: **100 / 100 / 100** on FR home and FR CV (baseline before media additions; not rerun after galleries).
+- Palette contrast checks (WCAG 2.x relative luminance): ink/paper 9.90:1; ink/alt 8.88:1; muted/alt 4.66:1; accent/alt 4.55:1; accent/white 5.31:1; button text/accent 5.31:1; accent-strong/accent-soft 6.54:1; footer muted/footer bg 4.66:1. Dark equivalents: ink/paper 13.40:1; muted/alt 6.61:1; accent/paper 7.18:1.
+- Lighthouse accessibility, best practices and SEO: **100 / 100 / 100** on FR home and FR CV (baseline before media and palette updates; not rerun after).
 - One `h1` per page, semantic landmarks, correct `lang`, `hreflang` alternates.
 - Accessible names include visible labels (brand and language switch fixes applied).
 - Gallery images have localized alt text; controls/thumbs/lightbox buttons have localized accessible labels.
 - Dark mode contrast checked by Lighthouse; text badges avoid colour-only status; gallery matte and lightbox adapt to dark tokens.
-- No horizontal scroll at 320 px or on new gallery pages at 320/390/768/1440 px.
+- No horizontal scroll on 32 FR/EN pages at 320/390/768/1440 px (128 combinations) verified after the palette update.
 
 ---
 

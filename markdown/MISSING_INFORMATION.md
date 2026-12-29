@@ -81,11 +81,10 @@ These points are no longer open; they are recorded here for traceability.
 | CV-04 | **P0** | Academic year, course, institution | Context | Licence 1, First academic year, class project, R langage exam
 | CV-05 | **P1** | R packages used (ggplot2, dplyr, leaflet, plotly, shinydashboard…) | Stack accuracy | Yes all them and other
 | CV-06 | **P1** | 1–2 screenshots (no sensitive data) | Media | I'll see if I can still have them
-| CV-07 | **P1** | Is a cleaned repository publishable? | Link | I have a app.r fille, i'll try to share it on my github and on shinyapp again so i'll have a link to share | 
+| CV-07 | **P1** | Is a cleaned repository publishable? | Link | **Resolved 2026-12-29:** owner supplied the public V2 repository `https://github.com/Falilou-MFD/Covid_dashboard` and live Shiny demo `https://faliloumfd.shinyapps.io/covid-dashboard/`; both reachable (HTTP 200) and added to the entry |
 | CV-08 | **P2** | Any documented result (grade, report, presentation)? | Credibility (optional) | Nope |
 
-
-I must deploy the project again so i'll have a shareable link 
+> **Follow-up 2026-12-29:** the owner confirmed V2 is up to date and supplied the public repository and Shiny deployment links. The portfolio now links both externally (no iframe configured) and states that the Shiny demo is available online.
 
 ---
 
@@ -246,7 +245,8 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 ### Added since the original open items (2026-12-29)
 
 - Project media/galleries (ADR-021): implemented and expanded to 56 captures (SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
-- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public URL authorized.
+- Palette softening and project-section rename (ADR-023): implemented 2026-12-29, owner confirmation pending.
+- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link.
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
 - TAM and `SangConnect_bis` repository hygiene findings (SEC-11/SEC-12): flagged, untouched.
 
@@ -257,6 +257,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 ### Final review before launch (initial implementation answers are integrated)
 
 - [ ] Review FR/EN copy for all 10 entries
+- [ ] Confirm the softened slate palette and “Projets & réalisations” / “Projects & Work” naming (ADR-023)
 - [ ] Sign off Pass'Tranquille contribution/status wording and data note
 - [ ] Sign off TAM public naming/association scope, role/contribution and status
 - [ ] Sign off updated Hifz MVP wording and gallery captions

@@ -63,7 +63,7 @@ The portfolio distinguishes four natures: **professional experiences**, **person
 | 1 | SangConnect | DIT Hackathon 2026 collective project (award) | GitHub repository `SangConnect_bis` (code), no award documentation |
 | 2 | Woyofal Xam Xam | Academic prototype (prepaid electricity simulation) | GitHub repository `Projet_DevOPS_L3` |
 | 3 | Data Lab | Python data analysis / ML experiments | Hugging Face Spaces, `projet_ecg` repository |
-| 4 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | **None public** |
+| 4 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | Public GitHub V2 repository + live Shiny demo (owner-supplied, 2026-12-29) |
 | 5 | Hifz | Personal Flutter application, in development | Public repository + local Flutter web build (updated 2026-12-29) |
 | 6 | Pass'Tranquille | Academic/course prototype, unofficial demonstration network | Public repository + 14 local demo captures with OpenStreetMap basemap; owner confirmed course/generated data; wording pending sign-off |
 | 7 | TAM — Touba Assistance Médicale | Personal prototype, in development | Public repository + local demo run; naming/role/status pending owner sign-off |

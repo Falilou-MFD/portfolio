@@ -56,7 +56,7 @@ function ListBlock({ items, heading }) {
   return h("section", { className: "block" }, h("h2", null, heading), content);
 }
 
-function LinksBlock({ links, ui }) {
+function LinksBlock({ links, lang, ui }) {
   if (!links?.length) return null;
   return h(
     "section",
@@ -65,19 +65,20 @@ function LinksBlock({ links, ui }) {
     h(
       "ul",
       { className: "link-list" },
-      ...links.map((link) =>
-        h(
+      ...links.map((link) => {
+        const label = typeof link.label === "string" ? link.label : link.label?.[lang];
+        return h(
           "li",
           { key: link.url },
           h(
             "a",
             { href: link.url, target: "_blank", rel: "noopener noreferrer" },
-            link.label,
+            label,
             " ↗",
             h("span", { className: "sr-only" }, ` ${ui.external}`),
           ),
-        ),
-      ),
+        );
+      }),
     ),
   );
 }
@@ -194,7 +195,7 @@ export function Layout({
       h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
       h("title", null, title),
       h("meta", { name: "description", content: description }),
-      h("meta", { name: "theme-color", content: "#FAFAF7" }),
+      h("meta", { name: "theme-color", content: "#F8FAFC" }),
       previewMeta(),
       h("link", { rel: "alternate", hrefLang: "fr", href: sameLangHref }),
       h("link", { rel: "alternate", hrefLang: "en", href: alternateHref }),
@@ -1234,7 +1235,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         h(ListBlock, { items: data.results, heading: ui.results }),
         h(ListBlock, { items: data.limitations, heading: ui.limitations }),
         notice,
-        h(LinksBlock, { links: entry.links, ui }),
+        h(LinksBlock, { links: entry.links, lang, ui }),
       ),
       h(
         "aside",

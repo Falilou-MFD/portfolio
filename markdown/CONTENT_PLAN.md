@@ -77,7 +77,7 @@ Each experience displays: organization (when publishable), descriptive title, pe
 | Block | Content | Source | Status |
 |---|---|---|---|
 | Hero | Name, positioning, 3 CTAs (Projects, CV, Contact) + facts panel | `content/site.mjs` | Implemented |
-| Selected work | 3 featured projects | `content/site.mjs` | Implemented |
+| Projets & réalisations / Projects & Work | 3 featured projects | `content/site.mjs` | Implemented |
 | Experience teaser | 2 entries, most recent first (Mar–Dec 2026; SAR Aug 2025) | `content/site.mjs` | Implemented |
 | Focus areas | Data · Health · Web/Mobile | `content/site.mjs` | Implemented |
 | About teaser | Positioning + 2 sentences + profiles | `content/site.mjs` | Implemented |

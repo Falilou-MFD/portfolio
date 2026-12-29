@@ -171,7 +171,7 @@ export const site = {
       viewProject: "Voir le projet",
       viewEntry: "Voir l'expérience",
       viewDetails: "Voir la fiche",
-      selectedWork: "Projets sélectionnés",
+      selectedWork: "Projets & réalisations",
       relatedWork: "Travaux liés",
       experienceTeaser: "Expériences professionnelles",
       focusAreas: "Axes de travail",
@@ -198,7 +198,7 @@ export const site = {
       contactIntro:
         "Vous pouvez m'écrire directement par e-mail ou utiliser le formulaire ci-dessous. Mon profil LinkedIn reste disponible pour un premier échange.",
       cvIntro:
-        "Parcours, expériences, compétences et projets sélectionnés.",
+        "Parcours, expériences, compétences, projets et réalisations.",
       cvNote: null,
       downloadCv: "Télécharger le CV PDF",
       myContribution: "Ma contribution",
@@ -224,7 +224,7 @@ export const site = {
       location: "Localisation",
       printCv: "Imprimer / PDF",
       printHint: "L'impression du navigateur permet d'enregistrer cette page en PDF.",
-      selectedProjects: "Projets sélectionnés",
+      selectedProjects: "Projets & réalisations",
       backToTop: "Haut de page",
       footerNav: "Navigation",
       footerOnline: "En ligne",
@@ -286,7 +286,7 @@ export const site = {
       viewProject: "View project",
       viewEntry: "View experience",
       viewDetails: "View details",
-      selectedWork: "Selected work",
+      selectedWork: "Projects & Work",
       relatedWork: "Related work",
       experienceTeaser: "Professional experience",
       focusAreas: "Focus areas",
@@ -313,7 +313,7 @@ export const site = {
       contactIntro:
         "You can email me directly or use the form below. My LinkedIn profile is also available for a first conversation.",
       cvIntro:
-        "Background, experience, skills and selected projects.",
+        "Background, experience, skills, projects and work.",
       cvNote: null,
       downloadCv: "Download CV PDF",
       myContribution: "My contribution",
@@ -339,7 +339,7 @@ export const site = {
       location: "Location",
       printCv: "Print / PDF",
       printHint: "Use your browser's print dialog to save this page as a PDF.",
-      selectedProjects: "Selected projects",
+      selectedProjects: "Projects & Work",
       backToTop: "Back to top",
       footerNav: "Navigation",
       footerOnline: "Online",
@@ -765,12 +765,18 @@ export const site = {
       year: null,
       filters: ["health", "data", "academic"],
       tags: ["R", "Shiny", "Santé", "Licence 1"],
-      links: [],
+      links: [
+        { label: "GitHub", url: "https://github.com/Falilou-MFD/Covid_dashboard" },
+        {
+          label: { fr: "Démo Shiny", en: "Shiny demo" },
+          url: "https://faliloumfd.shinyapps.io/covid-dashboard/",
+        },
+      ],
       fr: {
         title: "Tableau de bord de suivi de la COVID-19",
         tagline: "Un projet académique de visualisation avec R et R Shiny.",
         summary:
-          "Tableau de bord interactif développé avec R et R Shiny dans le cadre d'un projet académique individuel de Licence 1, destiné au suivi d'indicateurs liés à la COVID-19. Le projet est terminé et n'est pas encore redéployé en ligne.",
+          "Tableau de bord interactif développé avec R et R Shiny dans le cadre d'un projet académique individuel de Licence 1, destiné au suivi d'indicateurs liés à la COVID-19. Le projet est terminé et sa démonstration Shiny est accessible en ligne.",
         context:
           "Projet académique individuel, Licence 1, examen de langage R. Le jeu de données a été fourni dans le cadre du cours.",
         contribution: "Travail individuel : conception et développement de l'application R Shiny.",
@@ -781,8 +787,7 @@ export const site = {
         stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
         results: null,
         limitations: [
-          "Projet non déployé en production.",
-          "Lien de démonstration à rétablir.",
+          "Démonstration publique Shiny hébergée sur shinyapps.io, sans usage de production.",
           "Liste détaillée des indicateurs non publiée.",
         ],
       },
@@ -790,7 +795,7 @@ export const site = {
         title: "COVID-19 Monitoring Dashboard",
         tagline: "An academic data visualization project built with R and R Shiny.",
         summary:
-          "An interactive dashboard developed with R and R Shiny for an individual first-year academic project, designed to monitor COVID-19-related indicators. The project is complete and is not yet redeployed online.",
+          "An interactive dashboard developed with R and R Shiny for an individual first-year academic project, designed to monitor COVID-19-related indicators. The project is complete and its Shiny demo is available online.",
         context:
           "Individual academic project, first year of university, R language exam. The dataset was provided as part of the course.",
         contribution: "Individual work: design and development of the R Shiny application.",
@@ -801,8 +806,7 @@ export const site = {
         stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
         results: null,
         limitations: [
-          "Not deployed in production.",
-          "Demo link to be restored.",
+          "Public Shiny demo hosted on shinyapps.io, not intended for production use.",
           "Detailed list of indicators not published.",
         ],
       },
