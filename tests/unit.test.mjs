@@ -49,13 +49,17 @@ test("projects expose localized screenshot media", () => {
     withMedia.map((entry) => entry.slug).sort(),
     ["hifz", "pass-tranquille", "sangconnect", "tam"],
   );
+  const expectedCounts = { hifz: 12, "pass-tranquille": 14, sangconnect: 15, tam: 15 };
   for (const entry of withMedia) {
     assert.ok(["landscape", "portrait"].includes(entry.media.layout), entry.slug);
     assert.ok(entry.media.note.fr.trim(), `${entry.slug} missing fr media note`);
     assert.ok(entry.media.note.en.trim(), `${entry.slug} missing en media note`);
-    assert.ok(entry.media.items.length >= 3, `${entry.slug} needs at least 3 screenshots`);
+    assert.equal(entry.media.items.length, expectedCounts[entry.slug], `${entry.slug} screenshot count changed`);
+    const seen = new Set();
     for (const item of entry.media.items) {
       assert.match(item.src, /^projects\/[a-z0-9-]+\/[a-z0-9._-]+\.png$/);
+      assert.equal(seen.has(item.src), false, `${entry.slug} duplicate screenshot ${item.src}`);
+      seen.add(item.src);
       for (const lang of ["fr", "en"]) {
         assert.ok(item.alt[lang].trim(), `${entry.slug} ${lang} alt missing`);
         assert.ok(item.caption[lang].trim(), `${entry.slug} ${lang} caption missing`);

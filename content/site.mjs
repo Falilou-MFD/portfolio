@@ -411,8 +411,8 @@ export const site = {
       media: {
         layout: "landscape",
         note: {
-          fr: "Captures de l'application exécutée localement — données de démonstration synthétiques.",
-          en: "Captures from the locally running application — synthetic demo data.",
+          fr: "Captures de l'application exécutée localement — comptes et données de démonstration synthétiques ; envoi de SMS simulé.",
+          en: "Captures from the locally running application — synthetic demo accounts and data; SMS sending is simulated.",
         },
         items: [
           {
@@ -427,6 +427,17 @@ export const site = {
             },
           },
           {
+            src: "projects/sangconnect/comprendre-le-don.png",
+            alt: {
+              fr: "Page Comprendre le don de SangConnect avec les informations pratiques sur le don de sang.",
+              en: "SangConnect Understand Donation page with practical blood donation information.",
+            },
+            caption: {
+              fr: "Comprendre le don — informations pratiques sur le parcours de don.",
+              en: "Understand donation — practical information about the donation process.",
+            },
+          },
+          {
             src: "projects/sangconnect/banques.png",
             alt: {
               fr: "Carte des banques de sang partenaires au Sénégal.",
@@ -438,6 +449,39 @@ export const site = {
             },
           },
           {
+            src: "projects/sangconnect/banques-liste.png",
+            alt: {
+              fr: "Liste des banques de sang affichée sous la carte avec type, zone et téléphone.",
+              en: "Blood bank list displayed below the map with type, area and phone number.",
+            },
+            caption: {
+              fr: "Annuaire des banques — liste des huit banques de sang connectées.",
+              en: "Blood bank directory — list of the eight connected blood banks.",
+            },
+          },
+          {
+            src: "projects/sangconnect/inscription.png",
+            alt: {
+              fr: "Formulaire d'inscription donneur SangConnect organisé en étapes identité, compte et consentement.",
+              en: "SangConnect donor registration form organized into identity, account and consent steps.",
+            },
+            caption: {
+              fr: "Inscription — création d'un compte donneur en trois étapes.",
+              en: "Registration — donor account creation in three steps.",
+            },
+          },
+          {
+            src: "projects/sangconnect/connexion.png",
+            alt: {
+              fr: "Écran de connexion SangConnect avec champs d'identifiant et de mot de passe.",
+              en: "SangConnect sign-in screen with identifier and password fields.",
+            },
+            caption: {
+              fr: "Connexion — authentification à l'espace personnel.",
+              en: "Sign in — authentication to the personal account area.",
+            },
+          },
+          {
             src: "projects/sangconnect/tableau-de-bord.png",
             alt: {
               fr: "Tableau de bord national d'administration de SangConnect.",
@@ -446,6 +490,94 @@ export const site = {
             caption: {
               fr: "Tableau de bord national — vue consolidée de la démonstration.",
               en: "National dashboard — consolidated demonstration view.",
+            },
+          },
+          {
+            src: "projects/sangconnect/donneur-profil.png",
+            alt: {
+              fr: "Profil du donneur Awa Diop avec sa carte donneur à QR code et son historique protégé.",
+              en: "Donor profile for Awa Diop with a QR-code donor card and protected history.",
+            },
+            caption: {
+              fr: "Profil donneur — carte donneur avec QR code et historique protégé.",
+              en: "Donor profile — donor card with QR code and protected history.",
+            },
+          },
+          {
+            src: "projects/sangconnect/donneur-alertes.png",
+            alt: {
+              fr: "Écran des appels au don de SangConnect affichant une alerte critique compatible avec le groupe et la zone du donneur.",
+              en: "SangConnect donation call screen showing a critical alert matching the donor's blood group and area.",
+            },
+            caption: {
+              fr: "Alertes SOS donneur — appels au don compatibles avec le groupe et la zone.",
+              en: "Donor SOS alerts — donation calls matching blood group and area.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord de la banque CNTS (Fann) avec indicateurs de stock et graphique par groupe sanguin.",
+              en: "CNTS (Fann) blood bank dashboard with stock indicators and a chart by blood group.",
+            },
+            caption: {
+              fr: "Tableau de bord banque — indicateurs de stock et alertes du CNTS (Fann).",
+              en: "Blood bank dashboard — stock indicators and alerts for CNTS (Fann).",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-recherche-donneur.png",
+            alt: {
+              fr: "Recherche d'un donneur par numéro dans l'espace banque, avec le résultat Awa Diop pour le numéro 1000001.",
+              en: "Donor search by number in the blood bank area, showing Awa Diop for donor number 1000001.",
+            },
+            caption: {
+              fr: "Recherche donneur — résultat pour le numéro donneur 1000001 (compte de démonstration).",
+              en: "Donor search — result for donor number 1000001 (demo account).",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-stocks.png",
+            alt: {
+              fr: "Écran Stocks & mouvements du CNTS (Fann) avec niveaux par groupe sanguin et lots actifs.",
+              en: "CNTS (Fann) Stocks & movements screen with levels by blood group and active batches.",
+            },
+            caption: {
+              fr: "Stocks & mouvements — niveaux par groupe sanguin et lots actifs.",
+              en: "Stocks & movements — levels by blood group and active batches.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-alertes-sos.png",
+            alt: {
+              fr: "Formulaire de nouvelle alerte SOS de la banque et suivi du cycle de vie des alertes.",
+              en: "Blood bank new SOS alert form and alert lifecycle tracking.",
+            },
+            caption: {
+              fr: "Alertes SOS banque — création d'une alerte et suivi de son cycle de vie.",
+              en: "Blood bank SOS alerts — alert creation and lifecycle tracking.",
+            },
+          },
+          {
+            src: "projects/sangconnect/admin-comptes.png",
+            alt: {
+              fr: "Écran Comptes & accès avec création de compte agent et liste des comptes existants.",
+              en: "Accounts & access screen with agent account creation and a list of existing accounts.",
+            },
+            caption: {
+              fr: "Comptes & accès — création de comptes agents et état des comptes existants.",
+              en: "Accounts & access — agent account creation and existing account status.",
+            },
+          },
+          {
+            src: "projects/sangconnect/admin-donneurs.png",
+            alt: {
+              fr: "Gestion des donneurs avec filtres, tableau des donneurs de démonstration et actions d'anonymisation.",
+              en: "Donor management with filters, a demo donor table and anonymization actions.",
+            },
+            caption: {
+              fr: "Gestion des donneurs — recherche, filtres et anonymisation.",
+              en: "Donor management — search, filters and anonymization.",
             },
           },
         ],
@@ -688,8 +820,8 @@ export const site = {
       media: {
         layout: "portrait",
         note: {
-          fr: "Captures de la version web locale (compilée depuis Flutter) avec le corpus embarqué.",
-          en: "Captures from the local web build (compiled from Flutter) with the bundled corpus.",
+          fr: "Captures de la version web locale (build Flutter expérimental) — corpus embarqué, sans persistance des passages enregistrés.",
+          en: "Captures from the local experimental Flutter web build — bundled corpus, with no persistence for saved passages.",
         },
         items: [
           {
@@ -715,14 +847,58 @@ export const site = {
             },
           },
           {
-            src: "projects/hifz/lecture.png",
+            src: "projects/hifz/bibliotheque-warsh.png",
             alt: {
-              fr: "Écran de lecture d'une sourate en arabe avec options de langue.",
-              en: "Surah reading screen in Arabic with language options.",
+              fr: "Bibliothèque Hifz avec la riwāya Warsh sélectionnée et la liste des sourates.",
+              en: "Hifz library with the Warsh riwāya selected and the list of surahs.",
             },
             caption: {
-              fr: "Lecture — sourate en arabe avec options de traduction, translittération et wolof.",
-              en: "Reading — surah in Arabic with translation, transliteration and Wolof options.",
+              fr: "Bibliothèque — riwāya Warsh sélectionnée.",
+              en: "Library — Warsh riwāya selected.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture.png",
+            alt: {
+              fr: "Écran de lecture Hifz de la sourate 1 en arabe (Hafs) avec options de langue.",
+              en: "Hifz reading screen for surah 1 in Arabic (Hafs) with language options.",
+            },
+            caption: {
+              fr: "Lecture (Hafs) — sourate en arabe avec options de traduction, translittération et wolof.",
+              en: "Reading (Hafs) — surah in Arabic with translation, transliteration and Wolof options.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-warsh.png",
+            alt: {
+              fr: "Écran de lecture Hifz en riwāya Warsh avec l'avertissement sur les options de langue indisponibles.",
+              en: "Hifz reading screen in the Warsh riwāya with a notice that language options are unavailable.",
+            },
+            caption: {
+              fr: "Lecture (Warsh) — sourate 1 en arabe ; options de langue indisponibles pour cette riwāya.",
+              en: "Reading (Warsh) — surah 1 in Arabic; language options unavailable for this riwāya.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-francais.png",
+            alt: {
+              fr: "Lecture Hifz avec la traduction française affichée sous les versets arabes.",
+              en: "Hifz reading screen with the French translation displayed below the Arabic verses.",
+            },
+            caption: {
+              fr: "Lecture — traduction française activée.",
+              en: "Reading — French translation enabled.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-wolof.png",
+            alt: {
+              fr: "Lecture Hifz avec la traduction en wolof affichée sous les versets arabes.",
+              en: "Hifz reading screen with the Wolof translation displayed below the Arabic verses.",
+            },
+            caption: {
+              fr: "Lecture — traduction en wolof activée.",
+              en: "Reading — Wolof translation enabled.",
             },
           },
           {
@@ -732,8 +908,19 @@ export const site = {
               en: "Hifz guided session screen with modes, riwāya and help levels.",
             },
             caption: {
-              fr: "Séance guidée — mode, riwāya, niveau d'aide et tentatives.",
-              en: "Guided session — mode, riwāya, help level and attempts.",
+              fr: "Séance guidée — mode, riwāya, niveau d'aide et saisie des tentatives.",
+              en: "Guided session — mode, riwāya, help level and attempt entry.",
+            },
+          },
+          {
+            src: "projects/hifz/seance-guidee-tentative.png",
+            alt: {
+              fr: "Séance guidée Hifz avec une tentative ajoutée dans la session et le résultat proposé.",
+              en: "Hifz guided session with one attempt added to the session and the proposed result.",
+            },
+            caption: {
+              fr: "Séance guidée — tentative ajoutée dans la session et résultat proposé.",
+              en: "Guided session — attempt added to the session and proposed result.",
             },
           },
           {
@@ -745,6 +932,28 @@ export const site = {
             caption: {
               fr: "Évaluation — exactitude, fluidité et niveau sémantique.",
               en: "Evaluation — accuracy, fluency and semantic level.",
+            },
+          },
+          {
+            src: "projects/hifz/creer-passage.png",
+            alt: {
+              fr: "Formulaire Hifz de création d'un passage avec type de séance, riwāya, sourate et plage de versets.",
+              en: "Hifz passage creation form with session type, riwāya, surah and verse range.",
+            },
+            caption: {
+              fr: "Créer un passage — formulaire de configuration (non enregistré dans ce build web).",
+              en: "Create a passage — configuration form (not saved in this web build).",
+            },
+          },
+          {
+            src: "projects/hifz/banque-references.png",
+            alt: {
+              fr: "Écran Banque de références (Hafs) présentant le module d'enregistrement audio des premiers versets.",
+              en: "Reference library (Hafs) screen presenting the audio recording module for the first verses.",
+            },
+            caption: {
+              fr: "Banque de références (Hafs) — module d'enregistrement des références audio.",
+              en: "Reference library (Hafs) — audio reference recording module.",
             },
           },
         ],
@@ -807,30 +1016,129 @@ export const site = {
       media: {
         layout: "landscape",
         note: {
-          fr: "Captures fournies avec le dépôt — réseau de démonstration non officiel.",
-          en: "Captures provided with the repository — unofficial demonstration network.",
+          fr: "Captures de l'application exécutée localement avec le jeu de démonstration 2026.12-demo.1 (réseau non officiel) et le fond de carte OpenStreetMap.",
+          en: "Captures from the locally running application with the 2026.12-demo.1 demo dataset (unofficial network) and the OpenStreetMap basemap.",
         },
         items: [
           {
             src: "projects/pass-tranquille/accueil-desktop.png",
             alt: {
-              fr: "Page d'accueil desktop de Pass'Tranquille avec formulaire de calcul d'itinéraire.",
-              en: "Pass'Tranquille desktop home page with a route search form.",
+              fr: "Page d'accueil desktop de Pass'Tranquille avec formulaire de calcul d'itinéraire et carte OpenStreetMap.",
+              en: "Pass'Tranquille desktop home page with a route search form and OpenStreetMap map.",
             },
             caption: {
-              fr: "Accueil desktop — origine, destination, date et heure.",
-              en: "Desktop home — origin, destination, date and time.",
+              fr: "Accueil desktop — formulaire de recherche, carte OpenStreetMap et calques du réseau.",
+              en: "Desktop home — search form, OpenStreetMap map and network layers.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/itineraire-alternatif-desktop.png",
+            alt: {
+              fr: "Carte Pass'Tranquille comparant deux itinéraires vers Pikine sur le fond OpenStreetMap.",
+              en: "Pass'Tranquille map comparing two itineraries to Pikine on the OpenStreetMap basemap.",
+            },
+            caption: {
+              fr: "Itinéraires alternatifs — deux propositions affichées simultanément vers Pikine.",
+              en: "Alternative itineraries — two proposals displayed together toward Pikine.",
             },
           },
           {
             src: "projects/pass-tranquille/goree-desktop.png",
             alt: {
-              fr: "Itinéraire vers Gorée affiché sur la carte interactive de Pass'Tranquille.",
-              en: "Route to Gorée displayed on the Pass'Tranquille interactive map.",
+              fr: "Itinéraire vers Gorée affiché sur la carte interactive OpenStreetMap de Pass'Tranquille.",
+              en: "Route to Gorée displayed on the Pass'Tranquille OpenStreetMap interactive map.",
             },
             caption: {
-              fr: "Résultat vers Gorée — itinéraire, étapes et carte interactive.",
-              en: "Route to Gorée — itinerary, steps and interactive map.",
+              fr: "Carte vers Gorée — trajet Gare de Dakar → Gorée (débarcadère) sur OpenStreetMap.",
+              en: "Map to Gorée — Gare de Dakar → Gorée (ferry terminal) route on OpenStreetMap.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-etapes-desktop.png",
+            alt: {
+              fr: "Détail de l'itinéraire vers Gorée avec marche, attente et traversée en ferry, sous la carte.",
+              en: "Route detail to Gorée with walking, waiting and ferry crossing, below the map.",
+            },
+            caption: {
+              fr: "Détail vers Gorée — étapes de marche, d'attente et de ferry (démonstration).",
+              en: "Detail to Gorée — walking, waiting and ferry steps (demonstration).",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/diamniadio-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Diamniadio affiché sur la carte OpenStreetMap de Pass'Tranquille.",
+              en: "Route to Diamniadio displayed on the Pass'Tranquille OpenStreetMap map.",
+            },
+            caption: {
+              fr: "Itinéraire vers Diamniadio — trajet TER et calques du réseau sur la carte.",
+              en: "Route to Diamniadio — TER journey and network layers on the map.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/dakar-arena-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Dakar Arena affiché sur la carte OpenStreetMap avec une correspondance.",
+              en: "Route to Dakar Arena displayed on the OpenStreetMap map with a transfer.",
+            },
+            caption: {
+              fr: "Itinéraire vers Dakar Arena — carte du trajet avec correspondance.",
+              en: "Route to Dakar Arena — journey map with a transfer.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/dakar-arena-etapes-desktop.png",
+            alt: {
+              fr: "Détail de l'itinéraire vers Dakar Arena avec un trajet TER puis une navette JOJ et une attente.",
+              en: "Route detail to Dakar Arena with a TER leg followed by a JOJ shuttle and a wait.",
+            },
+            caption: {
+              fr: "Détail vers Dakar Arena — TER puis navette JOJ, correspondance et attente.",
+              en: "Detail to Dakar Arena — TER then JOJ shuttle, transfer and wait.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/carte-bus-desktop.png",
+            alt: {
+              fr: "Carte Pass'Tranquille zoomée sur Dakar avec le calque des arrêts de bus DDD activé.",
+              en: "Pass'Tranquille map zoomed on Dakar with the DDD bus stop layer enabled.",
+            },
+            caption: {
+              fr: "Carte — calque des arrêts de bus DDD activé (jeu de démonstration).",
+              en: "Map — DDD bus stop layer enabled (demo dataset).",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/service-arrete-desktop.png",
+            alt: {
+              fr: "Message d'avertissement de Pass'Tranquille indiquant que le service est arrêté à cette heure.",
+              en: "Pass'Tranquille warning message indicating that service is closed at that time.",
+            },
+            caption: {
+              fr: "Service arrêté à cette heure — recherche à 02:00 hors de la plage de démonstration.",
+              en: "Service closed at this time — search at 02:00 outside the demo service window.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/validation-desktop.png",
+            alt: {
+              fr: "Message d'erreur Impossible de calculer l'itinéraire lorsque l'origine et la destination sont identiques.",
+              en: "Cannot compute itinerary error message when origin and destination are identical.",
+            },
+            caption: {
+              fr: "Validation — erreur affichée lorsque l'origine et la destination sont identiques.",
+              en: "Validation — error displayed when origin and destination are identical.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/donnees-methode-desktop.png",
+            alt: {
+              fr: "Section Données, méthode et limites de Pass'Tranquille avec provenance, licence et avertissements.",
+              en: "Pass'Tranquille Data, method and limitations section with provenance, license and warnings.",
+            },
+            caption: {
+              fr: "Données, méthode et limites — provenance du jeu de démonstration, licence et avertissements.",
+              en: "Data, method and limitations — demo dataset provenance, license and warnings.",
             },
           },
           {
@@ -845,14 +1153,25 @@ export const site = {
             },
           },
           {
-            src: "projects/pass-tranquille/goree-mobile.png",
+            src: "projects/pass-tranquille/carte-mobile.png",
             alt: {
-              fr: "Résultat d'itinéraire vers Gorée sur mobile.",
-              en: "Route result to Gorée on mobile.",
+              fr: "Carte et résultats d'itinéraires Pass'Tranquille affichés sur mobile vers Pikine.",
+              en: "Pass'Tranquille map and itinerary results displayed on mobile toward Pikine.",
             },
             caption: {
-              fr: "Résultat mobile vers Gorée — étapes de l'itinéraire.",
-              en: "Mobile route result to Gorée — itinerary steps.",
+              fr: "Résultats mobiles — carte, calques et itinéraires proposés vers Pikine.",
+              en: "Mobile results — map, layers and proposed itineraries to Pikine.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-mobile.png",
+            alt: {
+              fr: "Résultat d'itinéraire vers Gorée sur mobile, avec carte et étapes.",
+              en: "Route result to Gorée on mobile, with map and steps.",
+            },
+            caption: {
+              fr: "Résultat mobile vers Gorée — carte et étapes de l'itinéraire.",
+              en: "Mobile route result to Gorée — map and itinerary steps.",
             },
           },
         ],
@@ -921,10 +1240,32 @@ export const site = {
       media: {
         layout: "landscape",
         note: {
-          fr: "Captures de l'application exécutée localement — données de démonstration.",
-          en: "Captures from the locally running application — demo data.",
+          fr: "Captures de l'application exécutée localement — comptes et données de démonstration synthétiques.",
+          en: "Captures from the locally running application — synthetic demo accounts and data.",
         },
         items: [
+          {
+            src: "projects/tam/preinscription-publique.png",
+            alt: {
+              fr: "Formulaire public de préinscription TAM avec champs d'identité, de contact et de motivation.",
+              en: "TAM public pre-registration form with identity, contact and motivation fields.",
+            },
+            caption: {
+              fr: "Préinscription publique — formulaire d'adhésion bénévole.",
+              en: "Public pre-registration — volunteer membership form.",
+            },
+          },
+          {
+            src: "projects/tam/connexion-keycloak.png",
+            alt: {
+              fr: "Page de connexion Keycloak de Touba Assistance Médicale avec champs identifiant et mot de passe.",
+              en: "Touba Assistance Médicale Keycloak sign-in page with username and password fields.",
+            },
+            caption: {
+              fr: "Connexion — page d'authentification Keycloak.",
+              en: "Sign in — Keycloak authentication page.",
+            },
+          },
           {
             src: "projects/tam/tableau-de-bord.png",
             alt: {
@@ -948,6 +1289,50 @@ export const site = {
             },
           },
           {
+            src: "projects/tam/membre-detail.png",
+            alt: {
+              fr: "Fiche détaillée du membre Cheikh Diop avec informations personnelles et adhésion.",
+              en: "Detailed member record for Cheikh Diop with personal information and membership details.",
+            },
+            caption: {
+              fr: "Fiche membre — informations personnelles et adhésion.",
+              en: "Member record — personal information and membership.",
+            },
+          },
+          {
+            src: "projects/tam/membre-nouveau.png",
+            alt: {
+              fr: "Formulaire Nouveau membre TAM avec sections identité, coordonnées et adhésion.",
+              en: "TAM New member form with identity, contact and membership sections.",
+            },
+            caption: {
+              fr: "Nouveau membre — formulaire de création d'une fiche membre.",
+              en: "New member — member record creation form.",
+            },
+          },
+          {
+            src: "projects/tam/preinscriptions.png",
+            alt: {
+              fr: "Liste des préinscriptions TAM avec filtres par statut et actions Valider ou Rejeter.",
+              en: "TAM pre-registration list with status filters and Validate or Reject actions.",
+            },
+            caption: {
+              fr: "Préinscriptions — liste des demandes à valider ou rejeter.",
+              en: "Pre-registrations — list of requests to validate or reject.",
+            },
+          },
+          {
+            src: "projects/tam/preinscriptions-detail.png",
+            alt: {
+              fr: "Demande de préinscription d'Aminata Fall dépliée avec adresse, motivation et actions.",
+              en: "Expanded pre-registration request for Aminata Fall with address, motivation and actions.",
+            },
+            caption: {
+              fr: "Préinscription détaillée — demande dépliée avec motif et actions.",
+              en: "Pre-registration detail — expanded request with motivation and actions.",
+            },
+          },
+          {
             src: "projects/tam/activites.png",
             alt: {
               fr: "Liste des activités médicales TAM avec statuts et budgets.",
@@ -959,6 +1344,39 @@ export const site = {
             },
           },
           {
+            src: "projects/tam/activite-detail.png",
+            alt: {
+              fr: "Fiche de l'activité Mission nationale Thiès - Kaolack avec circuit de validation, participants et historique.",
+              en: "Mission nationale Thiès - Kaolack activity record with validation workflow, participants and history.",
+            },
+            caption: {
+              fr: "Fiche activité — mission nationale Thiès–Kaolack, validation et historique.",
+              en: "Activity record — Mission nationale Thiès–Kaolack, validation and history.",
+            },
+          },
+          {
+            src: "projects/tam/activite-nouvelle.png",
+            alt: {
+              fr: "Formulaire Nouvelle activité TAM avec informations générales, dates, lieu et budget.",
+              en: "TAM New activity form with general information, dates, location and budget.",
+            },
+            caption: {
+              fr: "Nouvelle activité — formulaire de création d'une activité médicale.",
+              en: "New activity — medical activity creation form.",
+            },
+          },
+          {
+            src: "projects/tam/notifications.png",
+            alt: {
+              fr: "Écran Notifications TAM listant les notifications de l'utilisateur.",
+              en: "TAM Notifications screen listing the user's notifications.",
+            },
+            caption: {
+              fr: "Notifications — liste des notifications de l'utilisateur.",
+              en: "Notifications — list of user notifications.",
+            },
+          },
+          {
             src: "projects/tam/journal-audit.png",
             alt: {
               fr: "Journal d'audit TAM listant les opérations sensibles.",
@@ -967,6 +1385,28 @@ export const site = {
             caption: {
               fr: "Journal d'audit — traçabilité des opérations sensibles.",
               en: "Audit log — traceability of sensitive operations.",
+            },
+          },
+          {
+            src: "projects/tam/journal-audit-detail.png",
+            alt: {
+              fr: "Entrée du journal d'audit TAM dépliée avec acteur, ressource et détails de l'opération.",
+              en: "Expanded TAM audit log entry with actor, resource and operation details.",
+            },
+            caption: {
+              fr: "Détail d'audit — acteur, ressource et contexte d'une opération enregistrée.",
+              en: "Audit detail — actor, resource and context of a logged operation.",
+            },
+          },
+          {
+            src: "projects/tam/acces-refuse.png",
+            alt: {
+              fr: "Page Accès non autorisé de TAM avec boutons de retour au tableau de bord et de préinscription.",
+              en: "TAM Unauthorized access page with buttons to return to the dashboard or open pre-registration.",
+            },
+            caption: {
+              fr: "Accès refusé — page affichée pour un compte sans les droits requis.",
+              en: "Access denied — page displayed for an account without the required permissions.",
             },
           },
         ],

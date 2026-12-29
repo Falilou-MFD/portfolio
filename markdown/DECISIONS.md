@@ -331,7 +331,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 ## ADR-021 — Project screenshot galleries with explicit data provenance
 
-**Status:** IMPLEMENTED (2026-12-29) — owner review/sign-off of wording and new entries pending
+**Status:** IMPLEMENTED (2026-12-29; galleries expanded to 56 captures) — owner review/sign-off of wording and new entries pending
 
 **Context:** The owner wants immersive project previews, or multiple screenshots as a fallback when a reliable interactive demo is not available. Some projects have public repositories but no public deployment; local runs can display demo data.
 
@@ -339,7 +339,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Add a reusable `media` schema on entries: layout (`landscape`/`portrait`), provenance/data note and screenshot items with FR/EN alt text and caption.
 - Render galleries after the entry header and before the entry body. Provide a 16:10 (or portrait) matte viewport, captions, counter, arrows, thumbnails and a JS lightbox using a native `<dialog>`; keep the first image visible without JavaScript and hide gallery/demo extras in print.
 - Use real captures from the running app or captures supplied with the public repository. Label synthetic/demo data, local-web builds, demo databases and unofficial demonstration networks truthfully in the gallery note/captions.
-- Published galleries: SangConnect (3 local captures, synthetic demo data), Hifz (5 portrait captures, local Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (4 repository-supplied captures, unofficial demonstration network), TAM (4 local captures, demo database).
+- Published galleries were expanded on 2026-12-29 at the owner's request for 10–15 screenshots per project: SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (14 local captures with demo dataset 2026.12-demo.1, unofficial demonstration network and verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data) — 56 captures total, all with FR/EN alt text, captions and provenance notes.
 - Do not publish screenshots of the confidential 2026 experience or any third-party logo/media without approval.
 
 **Consequences:**

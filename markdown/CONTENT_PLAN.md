@@ -265,7 +265,7 @@ Review gates:
 ## 10. Open content questions
 
 1. Sign off Pass'Tranquille and TAM (added non-featured in ADR-022), including TAM public naming/association scope and contribution wording.
-2. Sign off updated Hifz MVP copy and the four screenshot galleries/captions (ADR-021).
+2. Sign off updated Hifz MVP copy and the four expanded screenshot galleries/captions/notes (56 captures; ADR-021).
 3. Sign off on the anonymized 2026 experience wording and final FR/EN copy.
 4. Should a separate ECG entry, Sante_Front or `projet_fin` be added later? (deferred)
 5. Should any project get an authorized public interactive demo URL? (none configured; ADR-019)

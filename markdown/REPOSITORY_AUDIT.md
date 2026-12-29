@@ -195,7 +195,7 @@ Legend: **Lang** = primary language reported by the API · **Last push** = last 
 - No description, no license, no live demo.
 - Hackathon/competition context unknown; treated as a course project.
 
-**Verdict:** Added as a non-featured course project on an unofficial demonstration network, with generated/illustrative data, no operational use, no public deployment, and 4 repository-supplied captures. Contribution wording is drafted from the repository and awaits owner confirmation (ADR-022).
+**Verdict:** Added as a non-featured course project on an unofficial demonstration network, with generated/illustrative data, no operational use, no public deployment, and 14 local captures from demo dataset 2026.12-demo.1 with verified OpenStreetMap basemap tiles. Contribution wording is drafted from the repository and awaits owner confirmation (ADR-022).
 
 ---
 
@@ -450,7 +450,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | COVID-19 dashboard | **None** | Repository, screenshots, data source, features |
 | Woyofal Xam Xam | `Projet_DevOPS_L3` | README, screenshot, tariff source, disclaimer |
 | Hifz | Public repository + local Flutter web build (follow-up) | Owner confirmation of updated MVP scope/captions; no mobile release |
-| Pass'Tranquille | `PassTranquille_Dakar_JOJ2026` + 4 repository captures | Owner sign-off on contribution/status wording; non-official data/no live demo |
+| Pass'Tranquille | `PassTranquille_Dakar_JOJ2026` + 14 local demo captures (OSM basemap) | Owner sign-off on contribution/status wording; non-official data/no live demo |
 | TAM | Public repository + local demo run (follow-up) | Owner confirmation of association naming/scope, contribution/role and public status |
 | Professional experience (anonymized) | **None (by design)** | Confirmed responsibilities, non-identifying tools |
 | SAR — Business Intelligence | **None** | Owner-stated facts only; no public artifact |
@@ -509,10 +509,10 @@ Triggered by the owner's request for interactive previews or screenshot fallback
 
 | Repository | What was inspected / run | Portfolio outcome |
 |---|---|---|
-| `SangConnect_bis` | Repository referenced by the updated portfolio link; local setup notes (`COMPTES_TEST.md` present) | Link updated from `SangConnect` to `SangConnect_bis`; 3 local-app screenshots with synthetic demo data. `COMPTES_TEST.md` flagged for credential hygiene (SEC-12), not modified. |
-| `PassTranquille_Dakar_JOJ2026` | README, `docs/captures/` images, Docker setup | Added as a non-featured course project on an unofficial demonstration network with generated/illustrative data; 4 repository-supplied captures; no operational use or public deployment. Contribution wording drafted from repo evidence (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React) pending owner sign-off. |
-| `Hifz` | Source inspection and temporary local Flutter web build with bundled corpus; 5 captures | Hifz entry updated to current MVP scope (library, reading, guided sessions, evaluation, tracking; no audio/sync/group modes). Local web build cannot yet save a passage; no mobile release. Captures pending owner sign-off. |
-| `TAM` | Source inspection and temporary local run (PostgreSQL + Keycloak + backend + built Angular frontend) with demo seed data; 4 captures | Added as a non-featured prototype in development (Angular, Spring Boot, PostgreSQL, Keycloak), no public deployment; 4 captures from the local demo run. Association naming/scope, role/contribution and status wording need owner confirmation. A tracked `.env` file was observed and flagged (SEC-11); contents not copied or disclosed. |
+| `SangConnect_bis` | Repository referenced by the updated portfolio link; local setup notes (`COMPTES_TEST.md` present); isolated local PostgreSQL + app run with synthetic demo accounts/donors; 15 captures | Link updated from `SangConnect` to `SangConnect_bis`; 15 local-app screenshots with synthetic demo accounts/data and simulated SMS (bank map basemap loaded). `COMPTES_TEST.md` flagged for credential hygiene (SEC-12), not modified. |
+| `PassTranquille_Dakar_JOJ2026` | README, `docs/captures/` images, Docker setup; isolated local stack with generated/illustrative demo dataset 2026.12-demo.1 and verified OpenStreetMap basemap tiles; 14 captures | Added as a non-featured course project on an unofficial demonstration network with generated/illustrative data; 14 local captures covering desktop, mobile, route details, layers, error/service states and method footer; no operational use or public deployment. Contribution wording drafted from repo evidence (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React) pending owner sign-off. |
+| `Hifz` | Source inspection and temporary local Flutter web build with bundled corpus; 12 captures | Hifz entry updated to current MVP scope (library, reading, guided sessions, evaluation, tracking; no audio/sync/group modes). Local web build cannot yet save a passage; no mobile release. 12 portrait captures pending owner sign-off. |
+| `TAM` | Source inspection and isolated temporary local run (PostgreSQL + Keycloak + backend + built Angular frontend) with demo seed data; 15 captures including a low-privilege access-denied state | Added as a non-featured prototype in development (Angular, Spring Boot, PostgreSQL, Keycloak), no public deployment; 15 captures from the local demo run. Association naming/scope, role/contribution and status wording need owner confirmation. A tracked `.env` file was observed and flagged (SEC-11); contents not copied or disclosed. |
 
 Notes:
 

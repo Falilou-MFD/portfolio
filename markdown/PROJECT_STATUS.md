@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.4 — owner review and deployment pending** |
+| Document status | **Implemented v0.5 — owner review and deployment pending** |
 | Last updated | 2026-12-29 |
-| Phase | Static site + project media galleries implemented, verified and ready for owner review |
+| Phase | Static site + expanded project media galleries (56 captures) implemented, verified and ready for owner review |
 | Frontend | **Implemented** — React 19 SSR → 33 static HTML pages |
 | Content freeze | **Not reached** — final owner sign-off pending |
 | Deployment | **Staging test on Netlify** (owner-managed); Vercel selected for final hosting; production deployment and domain not yet authorized |
@@ -20,14 +20,14 @@
 | Languages | FR + EN, one content record per entry |
 | Generated HTML pages | 33 (16 localized pages per language + 1 root redirect) |
 | Featured projects | 3 (SangConnect, Woyofal Xam Xam, Data Lab) |
-| Project galleries | 4 (SangConnect 3 captures, Hifz 5, Pass'Tranquille 4, TAM 4) |
+| Project galleries | 4 (56 captures: SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15) |
 | Configured live demo URLs | 0 — click-to-load embed support implemented, no public deployment authorized |
 | Professional experiences | 2 (anonymized Mar–Dec 2026; SAR Aug 2025) |
 | Public CV PDFs | 2 sanitized PDFs (FR/EN), generated from the online CV pages; unchanged by non-featured additions |
 | Automated tests | **Passing** — 18 unit/integration/functional + preview 1/1 + load |
 | Build check | **Passing** — 10 entries, 33 pages, FR/EN parity, links, media and leaks valid |
 | Lighthouse | Previous 100/100/100 baseline on FR home and FR CV (before media additions); not rerun after media/new entries |
-| Responsive overflow | None on 16 representative routes at 320/390/768/1440 px (previous sweep); new galleries checked at mobile/desktop |
+| Responsive overflow | None on 16 representative routes at 320/390/768/1440 px (previous sweep); all 8 FR/EN expanded gallery pages rechecked at 320/390/768/1440 px (32 combinations, 0 overflow) |
 | Deployment | Netlify staging test; Vercel final target (ADR-020 proposed) |
 
 ---
@@ -54,7 +54,7 @@
 - `public/assets/styles.css` implements the editorial design system from `design/design-spec.html`: paper/alt/ink/muted/line/accent palette, numbered sections, editorial bands, flat panels, dark footer, responsive breakpoints and print rules.
 - Dark mode follows system preference or a stored choice; `aria-pressed` is kept correct.
 - Project filters exclude the research entry and expose an empty state.
-- Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption.
+- Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption. The four galleries now contain 56 locally captured screenshots with FR/EN captions and truthful demo/synthetic-data notes.
 - Optional `entry.demo` support renders a localized click-to-load iframe (`sandbox`, HTTPS validation); no demo URL is configured.
 - `public/assets/app.js` adds theme persistence, filters, gallery switching/lightbox, click-to-load demo, mailto composition and CV print.
 - Contact form composes a `mailto:` URL without a backend.
@@ -72,13 +72,13 @@ Readiness now means “ready for final owner review”, not “technically block
 
 | # | Entry | Type | Evidence | FR | EN | State |
 |---|---|---|---|---|---|---|
-| 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution; link updated to `SangConnect_bis`; 3-capture gallery |
+| 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution; link updated to `SangConnect_bis`; 15-capture local demo gallery |
 | 2 | Woyofal Xam Xam | Academic prototype | Public repo + owner answers | Ready | Ready | Conditional: non-affiliation disclaimer retained |
 | 3 | Data Lab | Personal / academic | Hugging Face Spaces + repo | Ready | Ready | Conditional: no metrics or dataset licence claim |
 | 4 | COVID-19 dashboard | Academic | Owner-stated | Ready | Ready | Conditional: individual L1 scope retained |
-| 5 | Hifz | Personal | Public repo + local web build | Ready | Ready | Updated MVP copy and 5-capture portrait gallery pending owner sign-off |
-| 6 | Pass'Tranquille | Academic / course prototype | Public repo + owner answer (“Course, generated while observing”) | Draft | Draft | Non-featured; contribution/status wording and 4 repo captures pending owner sign-off |
-| 7 | TAM — Touba Assistance Médicale | Personal prototype in progress | Public repo + local demo run | Draft | Draft | Non-featured; association naming/scope, role and 4 demo captures pending owner sign-off |
+| 5 | Hifz | Personal | Public repo + local web build | Ready | Ready | Updated MVP copy and 12-capture portrait gallery pending owner sign-off |
+| 6 | Pass'Tranquille | Academic / course prototype | Public repo + owner answer (“Course, generated while observing”) | Draft | Draft | Non-featured; contribution/status wording and 14 local demo captures (OSM basemap) pending owner sign-off |
+| 7 | TAM — Touba Assistance Médicale | Personal prototype in progress | Public repo + local demo run | Draft | Draft | Non-featured; association naming/scope, role and 15 synthetic demo captures pending owner sign-off |
 | 8 | Data & Reporting experience | Professional, confidential | Owner-stated | Ready | Ready | Conditional: strict anonymization notice |
 | 9 | SAR — Business Intelligence | Professional | Owner-stated | Ready | Ready | Conditional: one-month discovery scope only |
 | 10 | Research interests | Positioning | None (no publications) | Ready | Ready | Conditional: construction/maintenance notice retained |
@@ -98,7 +98,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | Confidential 2026 organization/project identifiers | None |
 | Public repository modifications | None (temporary clones only; never pushed) |
 | Third-party logos | None |
-| Project screenshot provenance | Labelled per gallery: local app/synthetic demo data (SangConnect, TAM), local Flutter web build with bundled corpus (Hifz), repository-supplied captures on unofficial network (Pass'Tranquille) |
+| Project screenshot provenance | Labelled per gallery: local app/synthetic demo data (SangConnect, TAM), local experimental Flutter web build with bundled corpus and no passage persistence (Hifz), local app with demo dataset 2026.12-demo.1, unofficial network and OpenStreetMap basemap (Pass'Tranquille) |
 | Configured live demo iframes | None; no public app deployment authorized |
 | Credentials from TAM repo `.env` or SangConnect test-account file | Not copied into site/docs; flagged for owner hygiene |
 
@@ -115,7 +115,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | Load test | `npm run test:load` | 5,527 requests in 10.01 s, 0 failures, 551.93 rps, p95 77.42 ms |
 | Accessibility | Lighthouse, FR home/CV (previous baseline) | 100/100/100 accessibility, best practices, SEO — not rerun after media additions |
 | Responsive overflow | iframe viewport test at 320/390/768/1440 px (previous sweep) | No failures on 64 page/width combinations; new FR/EN Pass'Tranquille/TAM/Hifz/SangConnect pages checked (32 combinations, 0 overflow) |
-| Galleries | Playwright + DOM/unit tests | 4 galleries; SangConnect thumb switching, counter, single visible slide, lightbox open/Escape verified; Hifz portrait, Pass'Tranquille mobile/dark, TAM mobile checked |
+| Galleries | Playwright + DOM/unit tests | 4 galleries / 56 captures; all 8 FR/EN pages checked at 320/390/768/1440 px: exact slide/thumb counts, first image loaded, localized note/alt, thumbnail and arrow switching, single visible slide, lightbox open/next/Escape verified; no failed requests |
 | Filters | Browser interaction | 7 project cards; `all` 7, `academic` 4, `health` 3, `data` 5, `web` 3, `mobile` 1, `ai` 1 (Data Lab only) |
 | Theme | Browser interaction | Light/dark toggle, storage and `aria-pressed` verified; gallery dark-mode surface checked |
 | CV print | Browser interaction with `window.print` stub | Handler fired |
@@ -183,3 +183,4 @@ Readiness now means “ready for final owner review”, not “technically block
 | 2026-12-15 | Added `netlify.toml` staging previews and pushed branch `staging`; recorded ADR-019 for interactive demos and ADR-020 for final Vercel hosting |
 | 2026-12-26 | Unignored and versioned `markdown/` for PC migration; redacted the confidential project-domain hint in ADR-016 |
 | 2026-12-29 | Added project media system (galleries, lightbox, optional click-to-load demo iframe); added 16 real captures for SangConnect, Hifz, Pass'Tranquille and TAM; added Pass'Tranquille/TAM non-featured entries; updated Hifz copy and SangConnect link; check/tests extended to 10 entries/33 pages/18 tests; ADR-021/022 recorded; owner sign-off pending |
+| 2026-12-29 | Expanded the four galleries to 56 locally captured screenshots (SangConnect 15, Hifz 12, Pass'Tranquille 14 with verified OpenStreetMap basemap, TAM 15) with FR/EN alt text, captions and demo/synthetic-data provenance notes; unit tests now assert exact galleries/counts; owner review/sign-off pending |

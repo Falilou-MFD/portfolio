@@ -52,9 +52,9 @@ Les tests vérifient notamment les routes, la source bilingue, la génération c
 
 ## Médias et démos
 
-- Les projets SangConnect, Hifz, Pass'Tranquille et TAM disposent d’une galerie de captures avec légendes et textes alternatifs FR/EN, navigation par vignettes, flèches et lightbox accessible. Chaque galerie précise la provenance des captures et la nature des données affichées (démonstration synthétique, corpus local, réseau non officiel, base de démonstration).
+- Les projets SangConnect (15 captures), Hifz (12 captures), Pass'Tranquille (14 captures) et TAM (15 captures) disposent d’une galerie de 56 captures avec légendes et textes alternatifs FR/EN, navigation par vignettes, flèches et lightbox accessible. Chaque galerie précise la provenance des captures et la nature des données affichées (démonstration synthétique, corpus local sans persistance, réseau non officiel avec fond OpenStreetMap, base de démonstration).
 - Le support de démo interactive est optionnel (`entry.demo` dans `content/site.mjs`) : une iframe n’est chargée qu’après clic, dans un cadre isolé, avec `sandbox` et note de données. Aucune URL de démo n’est configurée tant qu’une application publique autorisée n’est pas disponible.
-- Les captures sont des images du projet réellement exécuté ou fournies avec le dépôt ; aucune capture ne doit exposer de données confidentielles. Les mentions de données de démonstration sont obligatoires.
+- Les captures publiées proviennent de l’exécution locale des applications avec des jeux de démonstration ; aucune capture ne doit exposer de données confidentielles. Les mentions de données de démonstration sont obligatoires.
 
 ## Routes générées
 
@@ -75,7 +75,7 @@ Les tests vérifient notamment les routes, la source bilingue, la génération c
 - SangConnect : première place au DIT Hackathon 2026 ; contribution à toutes les étapes, sans paternité exclusive du code.
 - Hifz : MVP personnel en cours ; audio, synchronisation et modes de groupe non implémentés ; aucune version mobile publiée.
 - Pass'Tranquille : projet de cours sur un réseau de démonstration non officiel, avec données générées ou illustratives ; aucune affiliation avec les JOJ Dakar 2026 ni les transporteurs.
-- TAM : prototype en cours de développement, sans version publique déployée ; captures issues d’une base de démonstration.
+- TAM : prototype en cours de développement, sans version publique déployée ; captures issues d’une base de démonstration synthétique.
 - Data Lab : démonstrations Hugging Face, sans métrique publiée.
 - Recherche : intérêts et orientations futures, sans publication revendiquée.
 - Les libellés de contribution et de statut de Pass'Tranquille, TAM et Hifz restent soumis à la validation finale du propriétaire.

@@ -255,7 +255,7 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 Implemented per the media system and ADR-019/ADR-021:
 
 - A `media` block on selected entries carries `layout` (`landscape` or `portrait`), provenance note and a list of localized screenshots (path, alt, caption). The build renders a gallery above the entry body, with first-image/no-JS fallback and JS-enhanced switching, thumbnails, arrows, counter and native `<dialog>` lightbox.
-- Current galleries: SangConnect (3 captures, local app with synthetic demo data), Hifz (5 portrait captures, local Flutter web build and bundled corpus), Pass'Tranquille (4 repo-supplied captures, unofficial demonstration network), TAM (4 captures, local app with demo data).
+- Current galleries (56 captures total): SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus and no passage persistence), Pass'Tranquille (14 local captures, demo dataset 2026.12-demo.1, unofficial demonstration network, verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data).
 - A `demo` block supports an optional click-to-load iframe (`embedUrl`) and an external link (`externalUrl`), with localized labels and a data note. No demo URL is configured because no public deployment is authorized.
 - The iframe is created only on click with `sandbox`, `referrerpolicy` and lazy loading; this is an isolation precaution, not a claim that client code can be hidden. A demo must never include confidential data or code.
 - No GitHub/Hugging Face resource is created or modified (ADR-008). A serverless function would only be considered if logic/data must genuinely stay server-side.

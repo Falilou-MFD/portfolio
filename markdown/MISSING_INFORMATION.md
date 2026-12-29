@@ -6,7 +6,7 @@
 | Last updated | 2026-12-29 (v0.4 — media galleries and new entries) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021); new entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 56 locally captured screenshots (SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); new entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
 
 ---
 
@@ -115,7 +115,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 | HZ-03 | **P0** | Should the project appear publicly before a usable demo exists? | Include / defer decision | If I can add in progess yes ! |
 | HZ-04 | **P1** | Flutter/Dart versions, packages, target platforms | Stack accuracy | I don't remember exactly
 | HZ-05 | **P1** | Start date and roadmap | Timeline | Two months ago, not a specific roadmap was defined
-| HZ-06 | **P2** | 1–2 screenshots with mock data | Media | Implemented 2026-12-29: 5 captures from the local Flutter web build with bundled corpus; pending owner approval |
+| HZ-06 | **P2** | 1–2 screenshots with mock data | Media | Implemented 2026-12-29: expanded to 12 portrait captures from the local experimental Flutter web build with bundled corpus (no passage persistence); pending owner approval |
 
 ---
 
@@ -188,13 +188,13 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 | ID | Priority | Question | Impact | Owner response / status |
 |---|---|---|---|---|
-| OP-01 | **P1** | Add Pass'Tranquille as an additional project? | Strong candidate | Yes — **added 2026-12-29** as a non-featured entry (ADR-022); contribution/status copy and captures await owner sign-off |
+| OP-01 | **P1** | Add Pass'Tranquille as an additional project? | Strong candidate | Yes — **added 2026-12-29** as a non-featured entry (ADR-022); 14 local demo captures (demo dataset 2026.12-demo.1, verified OpenStreetMap basemap); contribution/status copy and captures await owner sign-off |
 | OP-02 | **P1** | If yes: hackathon/course context, data provenance, team role | Content accuracy | Owner: "Course, generated while observing". Portfolio treats it as a course project on an unofficial demonstration network with generated/illustrative data. Personal contribution wording (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React interface) is drafted from the public repository and needs owner confirmation. |
 | OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | Yes, but owner must improve/finalize it first — not added |
 | OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | No |
 | OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes, deferred |
 | OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, first-year final project — deferred pending cleanup |
-| OP-07 | **P1** | Add TAM and confirm its public naming, association scope, role/contribution, and status? | New public repo | **Added 2026-12-29** as non-featured prototype in development (ADR-022) from public repository evidence and a local demo run. Owner must confirm the association name/scope and that the described contribution is accurate. |
+| OP-07 | **P1** | Add TAM and confirm its public naming, association scope, role/contribution, and status? | New public repo | **Added 2026-12-29** as non-featured prototype in development (ADR-022) from public repository evidence and a local demo run; 15 synthetic demo captures including an access-denied state. Owner must confirm the association name/scope and that the described contribution is accurate. |
 | OP-08 | **P1** | Authorize a public app URL for an interactive demo? | ADR-019 | None currently authorized/deployed; support exists but no `embedUrl` is configured. |
 
 ---
@@ -245,7 +245,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ### Added since the original open items (2026-12-29)
 
-- Project media/galleries (ADR-021): implemented, owner approval pending.
+- Project media/galleries (ADR-021): implemented and expanded to 56 captures (SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
 - Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public URL authorized.
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
 - TAM and `SangConnect_bis` repository hygiene findings (SEC-11/SEC-12): flagged, untouched.
@@ -260,7 +260,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 - [ ] Sign off Pass'Tranquille contribution/status wording and data note
 - [ ] Sign off TAM public naming/association scope, role/contribution and status
 - [ ] Sign off updated Hifz MVP wording and gallery captions
-- [ ] Approve all four screenshot galleries/notes (ADR-021)
+- [ ] Approve all four expanded screenshot galleries and notes (56 captures; ADR-021)
 - [ ] Decide whether any interactive demo URL is authorized (ADR-019)
 - [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
 - [ ] Re-run Lighthouse/overflow checks after media changes if desired

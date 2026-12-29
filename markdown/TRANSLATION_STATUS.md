@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.4 — FR and EN built and parity-checked; neither language is formally approved** |
+| Status | **Implemented v0.5 — FR and EN built and parity-checked; neither language is formally approved** |
 | Last updated | 2026-12-29 |
 | Source language | French |
 | Target language | English (adapted, not literal) |
@@ -18,8 +18,8 @@
 | COVID-19 Dashboard | Ready for review | Ready for review | Aligned | Individual L1 scope final wording |
 | Woyofal Xam Xam | Ready for review | Ready for review | Aligned | Retained non-affiliation disclaimer |
 | Hifz | Ready for review | Ready for review | Aligned | Updated MVP scope/media wording pending owner sign-off (ADR-022) |
-| Pass'Tranquille | Draft | Draft | Aligned | Contribution/status wording and 4 repo captures pending owner sign-off |
-| TAM — Touba Assistance Médicale | Draft | Draft | Aligned | Public naming/association scope, role/contribution and 4 demo captures pending owner sign-off |
+| Pass'Tranquille | Draft | Draft | Aligned | Contribution/status wording and 14 local demo captures pending owner sign-off |
+| TAM — Touba Assistance Médicale | Draft | Draft | Aligned | Public naming/association scope, role/contribution and 15 synthetic demo captures pending owner sign-off |
 | Professional Experience (anonymized) | Ready for review | Ready for review | Aligned | Final sign-off on generic tool list |
 | SAR — Business Intelligence | Ready for review | Ready for review | Aligned | One-month discovery scope only |
 | Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim |

@@ -65,7 +65,7 @@ The portfolio distinguishes four natures: **professional experiences**, **person
 | 3 | Data Lab | Python data analysis / ML experiments | Hugging Face Spaces, `projet_ecg` repository |
 | 4 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | **None public** |
 | 5 | Hifz | Personal Flutter application, in development | Public repository + local Flutter web build (updated 2026-12-29) |
-| 6 | Pass'Tranquille | Academic/course prototype, unofficial demonstration network | Public repository + 4 repository captures; owner confirmed course/generated data; wording pending sign-off |
+| 6 | Pass'Tranquille | Academic/course prototype, unofficial demonstration network | Public repository + 14 local demo captures with OpenStreetMap basemap; owner confirmed course/generated data; wording pending sign-off |
 | 7 | TAM — Touba Assistance Médicale | Personal prototype, in development | Public repository + local demo run; naming/role/status pending owner sign-off |
 | 8 | Professional Experience — Data & Reporting (anonymized) | Professional experience (confidential) | **None by design** |
 | 9 | Société Africaine de Raffinage (SAR) — Business Intelligence | Professional experience (1-month immersion, Aug 2025) | **None public** (owner-stated) |
