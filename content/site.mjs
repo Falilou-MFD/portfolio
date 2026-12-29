@@ -772,6 +772,169 @@ export const site = {
           url: "https://faliloumfd.shinyapps.io/covid-dashboard/",
         },
       ],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de la démo Shiny publique sur shinyapps.io — données historiques du jeu de données du projet (type Our World in Data, arrêtées au 12/06/2022).",
+          en: "Captures from the public Shiny demo on shinyapps.io — historical data from the project dataset (Our World in Data type, ending 12/06/2022).",
+        },
+        items: [
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble.png",
+            alt: {
+              fr: "Vue d'ensemble du tableau de bord COVID-19 avec quatre indicateurs clés et la courbe des nouveaux cas au Sénégal.",
+              en: "COVID-19 dashboard overview with four key indicators and the new cases curve for Senegal.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — indicateurs clés et évolution des nouveaux cas au Sénégal.",
+              en: "Overview — key indicators and new cases trend for Senegal.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-lissage.png",
+            alt: {
+              fr: "Courbe des nouveaux cas au Sénégal lissée sur 7 jours (moyenne mobile) dans la vue d'ensemble.",
+              en: "Senegal new cases curve smoothed over 7 days (moving average) in the overview.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — lissage sur 7 jours activé.",
+              en: "Overview — 7-day smoothing enabled.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-analyses.png",
+            alt: {
+              fr: "Graphiques complémentaires du tableau de bord : nuage cas totaux/nouveaux cas, boîtes à moustaches par continent et facettes des nouveaux cas et décès.",
+              en: "Additional dashboard charts: total vs new cases scatter, box plots by continent and new cases/deaths facets.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — nuage de points, répartition par continent et facettes des nouveaux cas et décès.",
+              en: "Overview — scatter plot, distribution by continent and new cases/deaths facets.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-afrique-deces.png",
+            alt: {
+              fr: "Vue d'ensemble filtrée sur le continent Afrique avec la variable Nouveaux décès lissée pour le Sénégal.",
+              en: "Overview filtered to Africa with the smoothed New deaths variable for Senegal.",
+            },
+            caption: {
+              fr: "Filtres — continent Afrique, variable Nouveaux décès et lissage sur 7 jours.",
+              en: "Filters — Africa continent, New deaths variable and 7-day smoothing.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-deces-totaux.png",
+            alt: {
+              fr: "Vue d'ensemble avec la variable Décès totaux sélectionnée pour le Sénégal.",
+              en: "Overview with the Total deaths variable selected for Senegal.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — variable Décès totaux sélectionnée.",
+              en: "Overview — Total deaths variable selected.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/tableau-donnees.png",
+            alt: {
+              fr: "Tableau des données paginé du tableau de bord COVID-19 pour le Sénégal, trié par date décroissante.",
+              en: "Paginated COVID-19 dashboard data table for Senegal, sorted by descending date.",
+            },
+            caption: {
+              fr: "Tableau des données — 801 entrées pour le Sénégal, pagination et tri.",
+              en: "Data table — 801 entries for Senegal, pagination and sorting.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/tableau-recherche.png",
+            alt: {
+              fr: "Tableau des données filtré avec le terme de recherche 2021 dans le tableau de bord COVID-19.",
+              en: "Filtered data table with the search term 2021 in the COVID-19 dashboard.",
+            },
+            caption: {
+              fr: "Tableau des données — recherche « 2021 » (365 entrées filtrées).",
+              en: "Data table — “2021” search (365 filtered entries).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays.png",
+            alt: {
+              fr: "Carte mondiale choroplèthe des cas cumulés de COVID-19 par pays.",
+              en: "World choropleth map of cumulative COVID-19 cases by country.",
+            },
+            caption: {
+              fr: "Carte par pays — cas cumulés par pays sur la période sélectionnée.",
+              en: "Country map — cumulative cases by country for the selected period.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays-infobulle.png",
+            alt: {
+              fr: "Carte mondiale des cas cumulés avec l'infobulle détaillée du Sénégal.",
+              en: "World map of cumulative cases with the detailed Senegal tooltip.",
+            },
+            caption: {
+              fr: "Carte par pays — infobulle du Sénégal (population, cas, décès et taux de létalité).",
+              en: "Country map — Senegal tooltip (population, cases, deaths and case fatality rate).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays-afrique.png",
+            alt: {
+              fr: "Carte mondiale des cas cumulés filtrée sur le continent Afrique ; seuls les pays africains sont colorés.",
+              en: "World map of cumulative cases filtered to the Africa continent; only African countries are colored.",
+            },
+            caption: {
+              fr: "Carte par pays — filtre continent Afrique appliqué.",
+              en: "Country map — Africa continent filter applied.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-continent.png",
+            alt: {
+              fr: "Carte mondiale choroplèthe des cas cumulés agrégés par continent.",
+              en: "World choropleth map of cumulative cases aggregated by continent.",
+            },
+            caption: {
+              fr: "Carte par continent — cas cumulés agrégés par continent.",
+              en: "Continent map — cumulative cases aggregated by continent.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-continent-infobulle.png",
+            alt: {
+              fr: "Carte des continents avec l'infobulle agrégée de l'Afrique (41 pays).",
+              en: "Continent map with the aggregated Africa tooltip (41 countries).",
+            },
+            caption: {
+              fr: "Carte par continent — infobulle agrégée de l'Afrique (41 pays).",
+              en: "Continent map — aggregated Africa tooltip (41 countries).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/analyses-croisees.png",
+            alt: {
+              fr: "Analyses croisées : décès pour 100 000 habitants comparés à la mortalité cardiovasculaire et à la prévalence du diabète, avec l'évolution pour le Sénégal.",
+              en: "Cross analyses: deaths per 100,000 inhabitants compared with cardiovascular mortality and diabetes prevalence, plus the trend for Senegal.",
+            },
+            caption: {
+              fr: "Analyses croisées — deux nuages de points par pays et évolution des décès pour 100 000 habitants au Sénégal.",
+              en: "Cross analyses — two country scatter plots and deaths per 100,000 inhabitants trend for Senegal.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/analyses-croisees-afrique.png",
+            alt: {
+              fr: "Analyses croisées filtrées sur le continent Afrique : nuages de points des pays africains et évolution pour le Sénégal.",
+              en: "Cross analyses filtered to Africa: scatter plots for African countries and trend for Senegal.",
+            },
+            caption: {
+              fr: "Analyses croisées — filtre continent Afrique appliqué aux nuages de points.",
+              en: "Cross analyses — Africa continent filter applied to the scatter plots.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "Tableau de bord de suivi de la COVID-19",
         tagline: "Un projet académique de visualisation avec R et R Shiny.",
@@ -781,14 +944,14 @@ export const site = {
           "Projet académique individuel, Licence 1, examen de langage R. Le jeu de données a été fourni dans le cadre du cours.",
         contribution: "Travail individuel : conception et développement de l'application R Shiny.",
         approach: [
-          "Application R Shiny organisée autour d'indicateurs et de visualisations interactives.",
-          "Packages utilisés : ggplot2, dplyr, leaflet, plotly et shinydashboard, entre autres.",
+          "Application R Shiny organisée en cinq vues : vue d'ensemble, tableau des données, cartes par pays et par continent, et analyses croisées.",
+          "Packages utilisés (V2) : shiny, shinydashboard, dplyr, ggplot2, plotly et DT.",
         ],
-        stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
+        stack: ["R", "R Shiny", "ggplot2", "dplyr", "plotly", "DT", "shinydashboard"],
         results: null,
         limitations: [
           "Démonstration publique Shiny hébergée sur shinyapps.io, sans usage de production.",
-          "Liste détaillée des indicateurs non publiée.",
+          "Données historiques arrêtées au 12/06/2022 et non mises à jour automatiquement ; 122 pays couverts après nettoyage.",
         ],
       },
       en: {
@@ -800,14 +963,14 @@ export const site = {
           "Individual academic project, first year of university, R language exam. The dataset was provided as part of the course.",
         contribution: "Individual work: design and development of the R Shiny application.",
         approach: [
-          "An R Shiny application organized around indicators and interactive visualizations.",
-          "Packages used include ggplot2, dplyr, leaflet, plotly and shinydashboard, among others.",
+          "An R Shiny application organized into five views: overview, data table, country and continent maps, and cross analyses.",
+          "Packages used (V2): shiny, shinydashboard, dplyr, ggplot2, plotly and DT.",
         ],
-        stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
+        stack: ["R", "R Shiny", "ggplot2", "dplyr", "plotly", "DT", "shinydashboard"],
         results: null,
         limitations: [
           "Public Shiny demo hosted on shinyapps.io, not intended for production use.",
-          "Detailed list of indicators not published.",
+          "Historical data ending 12/06/2022 and not updated automatically; 122 countries covered after cleaning.",
         ],
       },
     },

@@ -91,6 +91,7 @@ test("project filter UI is present and research is not a project card", async ()
 
 test("project pages render accessible screenshot galleries", async () => {
   const cases = [
+    ["fr/projects/covid-19-dashboard/index.html", "Tableau des données — 801 entrées"],
     ["fr/projects/sangconnect/index.html", "Accueil — recherche des banques"],
     ["en/projects/hifz/index.html", "Guided session"],
     ["fr/projects/pass-tranquille/index.html", "Accueil desktop"],

@@ -447,7 +447,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | Validated project | Public evidence | Gap |
 |---|---|---|
 | SangConnect | Repository | Award, team, personal code scope |
-| COVID-19 dashboard | Public GitHub V2 repository + live Shiny demo (owner-supplied, 2026-12-29) | Repository README/screenshots and detailed indicator list not yet reviewed/added |
+| COVID-19 dashboard | Public GitHub V2 branch + live Shiny demo (owner-supplied, 2026-12-29) | V2 README/app reviewed read-only; 14 live-demo captures added; default branch on GitHub was `master` (V1) while the up-to-date code was on branch `V2` |
 | Woyofal Xam Xam | `Projet_DevOPS_L3` | README, screenshot, tariff source, disclaimer |
 | Hifz | Public repository + local Flutter web build (follow-up) | Owner confirmation of updated MVP scope/captions; no mobile release |
 | Pass'Tranquille | `PassTranquille_Dakar_JOJ2026` + 14 local demo captures (OSM basemap) | Owner sign-off on contribution/status wording; non-official data/no live demo |
@@ -481,7 +481,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 4. Add root READMEs to `Projet_DevOPS_L3`, `projet_fin`, `Back`, `Front_RH`, `Sante_Front`.
 5. Add LICENSE files where reuse is intended.
 6. Add descriptions and topics to the 4 flagship repositories.
-7. Add screenshots (with mock data) to SangConnect, Woyofal, and the COVID dashboard when available.
+7. Add screenshots (with mock data) to SangConnect and Woyofal when available (the COVID-19 Shiny demo gallery is now populated).
 
 ### Profile
 
@@ -496,7 +496,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 - GitHub REST API was used **unauthenticated**; only public resources were visible.
 - No commit-level authorship analysis was performed (contribution percentages cannot be inferred).
 - For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; no public repository was modified.
-- Screenshots were initially inferred from file names/README references, not visually reviewed; the follow-up inspected/captured local runs and repository captures.
+- Screenshots were initially inferred from file names/README references, not visually reviewed; the follow-up inspected/captured local runs, repository captures and the public Shiny demo.
 - Award claims could not be verified.
 - Hugging Face Spaces were inspected through metadata and source files, not executed.
 - Space usage metrics (visits, likes) were not analyzed beyond the public likes count (0 for all).
@@ -513,7 +513,7 @@ Triggered by the owner's request for interactive previews or screenshot fallback
 | `PassTranquille_Dakar_JOJ2026` | README, `docs/captures/` images, Docker setup; isolated local stack with generated/illustrative demo dataset 2026.12-demo.1 and verified OpenStreetMap basemap tiles; 14 captures | Added as a non-featured course project on an unofficial demonstration network with generated/illustrative data; 14 local captures covering desktop, mobile, route details, layers, error/service states and method footer; no operational use or public deployment. Contribution wording drafted from repo evidence (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React) pending owner sign-off. |
 | `Hifz` | Source inspection and temporary local Flutter web build with bundled corpus; 12 captures | Hifz entry updated to current MVP scope (library, reading, guided sessions, evaluation, tracking; no audio/sync/group modes). Local web build cannot yet save a passage; no mobile release. 12 portrait captures pending owner sign-off. |
 | `TAM` | Source inspection and isolated temporary local run (PostgreSQL + Keycloak + backend + built Angular frontend) with demo seed data; 15 captures including a low-privilege access-denied state | Added as a non-featured prototype in development (Angular, Spring Boot, PostgreSQL, Keycloak), no public deployment; 15 captures from the local demo run. Association naming/scope, role/contribution and status wording need owner confirmation. A tracked `.env` file was observed and flagged (SEC-11); contents not copied or disclosed. |
-| `Covid_dashboard` (V2) | Owner-supplied public repository and Shiny demo URL checked read-only for reachability (HTTP 200); not cloned or deeply audited in this follow-up | Added GitHub V2 and external Shiny demo links to the existing COVID-19 dashboard entry and aligned its deployed-demo wording; no iframe configured. |
+| `Covid_dashboard` (V2) | Owner-supplied public repository and live Shiny demo inspected read-only: branch `V2` README, `app.R`, `R/data.R` and live app captured; 14 screenshots covering overview, smoothing/filters, data table/search, country and continent maps with tooltips, and cross analyses | Added GitHub and external Shiny demo links; aligned approach/stack/limitations with V2 (5 views, shiny/shinydashboard/dplyr/ggplot2/plotly/DT, historical data ending 12/06/2022, 122 countries after cleaning); 14-capture public-demo gallery with historical project-data note; no iframe configured. |
 
 Notes:
 

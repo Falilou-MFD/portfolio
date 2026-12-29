@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | **Owner answers integrated — final review and deployment approval pending** |
-| Last updated | 2026-12-29 (v0.4 — media galleries and new entries) |
+| Last updated | 2026-12-29 (v0.5 — media galleries, softened palette, COVID-19 gallery) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 56 locally captured screenshots (SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); new entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. New entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
 
 ---
 
@@ -80,11 +80,11 @@ These points are no longer open; they are recorded here for traceability.
 | CV-03 | **P0** | Data source and period (official dataset? course dataset? simulated?) | Cannot claim real monitoring | Official dataset I assume because it was send by the teacher|
 | CV-04 | **P0** | Academic year, course, institution | Context | Licence 1, First academic year, class project, R langage exam
 | CV-05 | **P1** | R packages used (ggplot2, dplyr, leaflet, plotly, shinydashboard…) | Stack accuracy | Yes all them and other
-| CV-06 | **P1** | 1–2 screenshots (no sensitive data) | Media | I'll see if I can still have them
+| CV-06 | **P1** | 1–2 screenshots (no sensitive data) | Media | **Resolved 2026-12-29:** owner requested gallery expansion; 14 captures from the live public Shiny demo added (historical project dataset ending 12/06/2022); owner review pending
 | CV-07 | **P1** | Is a cleaned repository publishable? | Link | **Resolved 2026-12-29:** owner supplied the public V2 repository `https://github.com/Falilou-MFD/Covid_dashboard` and live Shiny demo `https://faliloumfd.shinyapps.io/covid-dashboard/`; both reachable (HTTP 200) and added to the entry |
 | CV-08 | **P2** | Any documented result (grade, report, presentation)? | Credibility (optional) | Nope |
 
-> **Follow-up 2026-12-29:** the owner confirmed V2 is up to date and supplied the public repository and Shiny deployment links. The portfolio now links both externally (no iframe configured) and states that the Shiny demo is available online.
+> **Follow-up 2026-12-29:** the owner confirmed V2 is up to date and supplied the public repository and Shiny deployment links. The portfolio now links both externally (no iframe configured) and states that the Shiny demo is available online. The V2 branch README/app/data helper were reviewed read-only; the entry's stack/approach/limitations now reflect V2 (plotly maps and DT, historical data ending 12/06/2022, 122 countries after cleaning) and its 14-capture gallery was added.
 
 ---
 
@@ -244,7 +244,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ### Added since the original open items (2026-12-29)
 
-- Project media/galleries (ADR-021): implemented and expanded to 56 captures (SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
+- Project media/galleries (ADR-021): implemented and expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
 - Palette softening and project-section rename (ADR-023): implemented 2026-12-29, owner confirmation pending.
 - Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link.
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
@@ -261,7 +261,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 - [ ] Sign off Pass'Tranquille contribution/status wording and data note
 - [ ] Sign off TAM public naming/association scope, role/contribution and status
 - [ ] Sign off updated Hifz MVP wording and gallery captions
-- [ ] Approve all four expanded screenshot galleries and notes (56 captures; ADR-021)
+- [ ] Approve all five expanded screenshot galleries and notes (70 captures; ADR-021), including the COVID-19 Shiny demo captures
 - [ ] Decide whether any interactive demo URL is authorized (ADR-019)
 - [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
 - [ ] Re-run Lighthouse/overflow checks after media changes if desired

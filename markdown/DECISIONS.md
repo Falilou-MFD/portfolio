@@ -141,7 +141,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 **Consequences:**
 - Some pages launch with no screenshot; this is acceptable.
 - Third-party logos (SENELEC, Woyofal, hospitals) are avoided.
-- **Update (2026-12-29):** approved captures for SangConnect, Hifz, Pass'Tranquille and TAM are published in labelled galleries; each gallery states its provenance and whether data is synthetic/demo (ADR-021). No screenshot of the confidential 2026 experience is published.
+- **Update (2026-12-29):** approved captures for COVID-19 dashboard, SangConnect, Hifz, Pass'Tranquille and TAM are published in labelled galleries; each gallery states its provenance and the nature of its data (ADR-021). No screenshot of the confidential 2026 experience is published.
 
 ---
 
@@ -331,7 +331,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 ## ADR-021 — Project screenshot galleries with explicit data provenance
 
-**Status:** IMPLEMENTED (2026-12-29; galleries expanded to 56 captures) — owner review/sign-off of wording and new entries pending
+**Status:** IMPLEMENTED (2026-12-29; galleries expanded to 70 captures) — owner review/sign-off of wording and new entries pending
 
 **Context:** The owner wants immersive project previews, or multiple screenshots as a fallback when a reliable interactive demo is not available. Some projects have public repositories but no public deployment; local runs can display demo data.
 
@@ -339,7 +339,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Add a reusable `media` schema on entries: layout (`landscape`/`portrait`), provenance/data note and screenshot items with FR/EN alt text and caption.
 - Render galleries after the entry header and before the entry body. Provide a 16:10 (or portrait) matte viewport, captions, counter, arrows, thumbnails and a JS lightbox using a native `<dialog>`; keep the first image visible without JavaScript and hide gallery/demo extras in print.
 - Use real captures from the running app or captures supplied with the public repository. Label synthetic/demo data, local-web builds, demo databases and unofficial demonstration networks truthfully in the gallery note/captions.
-- Published galleries were expanded on 2026-12-29 at the owner's request for 10–15 screenshots per project: SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (14 local captures with demo dataset 2026.12-demo.1, unofficial demonstration network and verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data) — 56 captures total, all with FR/EN alt text, captions and provenance notes.
+- Published galleries were expanded on 2026-12-29 at the owner's request for 10–15 screenshots per project: COVID-19 dashboard (14 captures of the live public Shiny demo on shinyapps.io, historical project dataset of Our World in Data type ending 12/06/2022), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (14 local captures with demo dataset 2026.12-demo.1, unofficial demonstration network and verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data) — 70 captures total, all with FR/EN alt text, captions and provenance notes.
 - Do not publish screenshots of the confidential 2026 experience or any third-party logo/media without approval.
 
 **Consequences:**
@@ -383,7 +383,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Support optional localized `{fr, en}` link labels in `LinksBlock` for FR/EN parity; add the owner-supplied COVID-19 dashboard GitHub V2 repository and live Shiny demo as external links and align its status/limitation copy.
 
 **Consequences:**
-- No professional project/experience content was rewritten beyond the owner-supplied COVID-19 links and matching deployed-demo status wording.
+- No professional project/experience content was rewritten beyond the owner-supplied COVID-19 links and matching deployed-demo status wording; the later COVID-19 gallery addition aligned that entry's approach/stack/limitations with the read-only V2 README and live demo.
 - The sanitized CV PDFs were regenerated from the updated `/fr/cv/` and `/en/cv/` pages; both remain allowlisted.
-- Component structure, routes, galleries, interactions, FR/EN routes and responsive breakpoints are unchanged.
+- Component structure, routes, interactions, FR/EN routes and responsive breakpoints are unchanged; the later COVID-19 gallery only adds media entries to the existing gallery system.
 - The owner is invited to confirm the palette and naming at final review.

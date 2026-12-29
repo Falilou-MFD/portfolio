@@ -47,9 +47,15 @@ test("projects expose localized screenshot media", () => {
   const withMedia = site.entries.filter((entry) => entry.media);
   assert.deepEqual(
     withMedia.map((entry) => entry.slug).sort(),
-    ["hifz", "pass-tranquille", "sangconnect", "tam"],
+    ["covid-19-dashboard", "hifz", "pass-tranquille", "sangconnect", "tam"],
   );
-  const expectedCounts = { hifz: 12, "pass-tranquille": 14, sangconnect: 15, tam: 15 };
+  const expectedCounts = {
+    "covid-19-dashboard": 14,
+    hifz: 12,
+    "pass-tranquille": 14,
+    sangconnect: 15,
+    tam: 15,
+  };
   for (const entry of withMedia) {
     assert.ok(["landscape", "portrait"].includes(entry.media.layout), entry.slug);
     assert.ok(entry.media.note.fr.trim(), `${entry.slug} missing fr media note`);
@@ -103,4 +109,7 @@ test("project section naming and public COVID links are aligned", () => {
     ],
   );
   assert.deepEqual(covid.links[1].label, { fr: "Démo Shiny", en: "Shiny demo" });
+  assert.equal(covid.media.layout, "landscape");
+  assert.match(covid.media.note.fr, /shinyapps\.io/);
+  assert.match(covid.media.note.en, /shinyapps\.io/);
 });

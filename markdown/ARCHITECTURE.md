@@ -77,7 +77,7 @@ scripts/serve.mjs               local static preview on :8080
 | `scripts/serve.mjs` | Dependency-free static server for review |
 | `public/assets/styles.css` | Design tokens, layout, components, gallery/lightbox, demo frame, dark mode, print |
 | `public/assets/app.js` | Theme persistence, project filters, gallery/lightbox, click-to-load iframe demo, mailto form, CV print |
-| `public/assets/projects/` | Project screenshots grouped by slug (SangConnect, Hifz, Pass'Tranquille, TAM) |
+| `public/assets/projects/` | Project screenshots grouped by slug (COVID-19, SangConnect, Hifz, Pass'Tranquille, TAM) |
 | `public/assets/favicon.svg` | Site icon |
 
 ---
@@ -255,7 +255,7 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 Implemented per the media system and ADR-019/ADR-021:
 
 - A `media` block on selected entries carries `layout` (`landscape` or `portrait`), provenance note and a list of localized screenshots (path, alt, caption). The build renders a gallery above the entry body, with first-image/no-JS fallback and JS-enhanced switching, thumbnails, arrows, counter and native `<dialog>` lightbox.
-- Current galleries (56 captures total): SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus and no passage persistence), Pass'Tranquille (14 local captures, demo dataset 2026.12-demo.1, unofficial demonstration network, verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data).
+- Current galleries (70 captures total): COVID-19 dashboard (14 captures of the live public Shiny demo, historical project dataset of Our World in Data type ending 12/06/2022), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus and no passage persistence), Pass'Tranquille (14 local captures, demo dataset 2026.12-demo.1, unofficial demonstration network, verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data).
 - A `demo` block supports an optional click-to-load iframe (`embedUrl`) and an external link (`externalUrl`), with localized labels and a data note. No demo URL is configured because no public deployment is authorized.
 - The iframe is created only on click with `sandbox`, `referrerpolicy` and lazy loading; this is an isolation precaution, not a claim that client code can be hidden. A demo must never include confidential data or code.
 - No GitHub/Hugging Face resource is created or modified (ADR-008). A serverless function would only be considered if logic/data must genuinely stay server-side.

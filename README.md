@@ -52,9 +52,9 @@ Les tests vérifient notamment les routes, la source bilingue, la génération c
 
 ## Médias et démos
 
-- Les projets SangConnect (15 captures), Hifz (12 captures), Pass'Tranquille (14 captures) et TAM (15 captures) disposent d’une galerie de 56 captures avec légendes et textes alternatifs FR/EN, navigation par vignettes, flèches et lightbox accessible. Chaque galerie précise la provenance des captures et la nature des données affichées (démonstration synthétique, corpus local sans persistance, réseau non officiel avec fond OpenStreetMap, base de démonstration).
+- Les projets COVID-19 (14 captures), SangConnect (15 captures), Hifz (12 captures), Pass'Tranquille (14 captures) et TAM (15 captures) disposent d’une galerie de 70 captures avec légendes et textes alternatifs FR/EN, navigation par vignettes, flèches et lightbox accessible. Chaque galerie précise la provenance des captures et la nature des données affichées (démo Shiny publique avec données historiques arrêtées au 12/06/2022, démonstration synthétique, corpus local sans persistance, réseau non officiel avec fond OpenStreetMap).
 - Le support de démo interactive est optionnel (`entry.demo` dans `content/site.mjs`) : une iframe n’est chargée qu’après clic, dans un cadre isolé, avec `sandbox` et note de données. Aucune URL d’iframe n’est configurée tant qu’une application publique autorisée n’est pas disponible ; le tableau de bord COVID-19 renvoie par lien externe vers son dépôt GitHub V2 et sa démo Shiny.
-- Les captures publiées proviennent de l’exécution locale des applications avec des jeux de démonstration ; aucune capture ne doit exposer de données confidentielles. Les mentions de données de démonstration sont obligatoires.
+- Les captures publiées proviennent de l’exécution locale des applications avec des jeux de démonstration ou, pour le tableau de bord COVID-19, de la démo Shiny publique ; aucune capture ne doit exposer de données confidentielles. Les mentions de provenance et de données de démonstration sont obligatoires.
 
 ## Routes générées
 

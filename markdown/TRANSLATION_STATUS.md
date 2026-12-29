@@ -50,7 +50,7 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
-| Project galleries | Built | Built | 4 galleries with localized alt/captions/provenance notes and UI labels |
+| Project galleries | Built | Built | 5 galleries with localized alt/captions/provenance notes and UI labels |
 | Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |

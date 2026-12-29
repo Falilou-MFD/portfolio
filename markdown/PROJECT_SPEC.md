@@ -106,7 +106,7 @@ Editorial position for the anonymized experience: role-level description of data
 | F11 | Filters by theme (Health, Data, Web, Mobile) | Could — implemented |
 | F12 | Dark mode | Could — implemented with persisted preference |
 | F13 | Experience section ordered most-recent first (Mar–Dec 2026, then Aug 2025) with organization/period/domain/summary/missions/tools per entry | Must |
-| F14 | Screenshot galleries with localized captions/alt, provenance/data notes, lightbox and no-JS fallback for projects with approved media | Should — implemented on 4 projects |
+| F14 | Screenshot galleries with localized captions/alt, provenance/data notes, lightbox and no-JS fallback for projects with approved media | Should — implemented on 5 projects |
 | F15 | Optional click-to-load demo iframe only for an owner-authorized public HTTPS app, with localized label and data note | Could — mechanism implemented; no URL configured |
 
 ## 7. Status taxonomy (implemented)
@@ -163,7 +163,7 @@ Deployment does **not** start until:
 
 - the owner reviews the generated site and finals FR/EN copy,
 - the owner approves the anonymized 2026 experience wording and generic tool list,
-- the owner signs off the Pass'Tranquille, TAM and updated Hifz wording plus the four screenshot galleries (ADR-021/022),
+- the owner signs off the Pass'Tranquille, TAM and updated Hifz wording plus the five screenshot galleries (ADR-021/022),
 - the owner approves the online CV and sanitized downloadable PDFs (ADR-018),
 - the owner approves Vercel as final host, the domain, and explicitly authorizes deployment (ADR-020),
 - any interactive demo URL is separately authorized (ADR-019).
