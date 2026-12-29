@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.3 — owner review and deployment pending** |
-| Last updated | 2026-12-26 |
-| Phase | Static site implemented, verified and ready for owner review |
-| Frontend | **Implemented** — React SSR → 29 static HTML pages |
+| Document status | **Implemented v0.4 — owner review and deployment pending** |
+| Last updated | 2026-12-29 |
+| Phase | Static site + project media galleries implemented, verified and ready for owner review |
+| Frontend | **Implemented** — React 19 SSR → 33 static HTML pages |
 | Content freeze | **Not reached** — final owner sign-off pending |
 | Deployment | **Staging test on Netlify** (owner-managed); Vercel selected for final hosting; production deployment and domain not yet authorized |
 | Stop condition | Owner approves the site and explicitly authorizes deployment |
@@ -16,17 +16,19 @@
 
 | Metric | Value |
 |---|---|
-| Curated entries | 8 (5 projects, 1 research focus, 2 professional experiences) |
+| Curated entries | 10 (7 projects, 1 research focus, 2 professional experiences) |
 | Languages | FR + EN, one content record per entry |
-| Generated HTML pages | 29 (14 localized routes + 1 root redirect) |
+| Generated HTML pages | 33 (16 localized pages per language + 1 root redirect) |
 | Featured projects | 3 (SangConnect, Woyofal Xam Xam, Data Lab) |
+| Project galleries | 4 (SangConnect 3 captures, Hifz 5, Pass'Tranquille 4, TAM 4) |
+| Configured live demo URLs | 0 — click-to-load embed support implemented, no public deployment authorized |
 | Professional experiences | 2 (anonymized Mar–Dec 2026; SAR Aug 2025) |
-| Public CV PDFs | 2 sanitized PDFs (FR/EN), generated from the online CV pages |
-| Automated tests | **Passing** — 16 unit/integration/functional + preview + load |
-| Build check | **Passing** — 8 entries, 29 pages, FR/EN parity, links valid |
-| Lighthouse | **100 / 100 / 100** accessibility, best practices, SEO on FR home and FR CV |
-| Responsive overflow | None at 320, 390, 768 or 1440 px on 16 representative routes |
-| Deployment | Netlify staging test; Vercel final target |
+| Public CV PDFs | 2 sanitized PDFs (FR/EN), generated from the online CV pages; unchanged by non-featured additions |
+| Automated tests | **Passing** — 18 unit/integration/functional + preview 1/1 + load |
+| Build check | **Passing** — 10 entries, 33 pages, FR/EN parity, links, media and leaks valid |
+| Lighthouse | Previous 100/100/100 baseline on FR home and FR CV (before media additions); not rerun after media/new entries |
+| Responsive overflow | None on 16 representative routes at 320/390/768/1440 px (previous sweep); new galleries checked at mobile/desktop |
+| Deployment | Netlify staging test; Vercel final target (ADR-020 proposed) |
 
 ---
 
@@ -36,8 +38,10 @@
 
 - Audited public GitHub and Hugging Face profiles; documented evidence and security findings.
 - Consolidated owner answers from `MISSING_INFORMATION.md` into `content/site.mjs`.
-- Preserved eight curated entries; did not add Pass'Tranquille, a separate ECG entry, Sante_Front or `projet_fin`.
-- Applied ADR-003 (no fabricated metrics), ADR-004 (2026 confidentiality), ADR-008 (no repository changes) and ADR-015 (two experiences).
+- Preserved ten curated entries (7 projects, 1 research focus, 2 experiences); Pass'Tranquille and TAM added as non-featured entries pending owner sign-off (ADR-022). A separate ECG entry, Sante_Front and `projet_fin` remain optional.
+- Applied ADR-003 (no fabricated metrics), ADR-004 (2026 confidentiality), ADR-008 (no repository changes), ADR-015 (two experiences), ADR-021 (screenshot galleries) and ADR-022 (new entries).
+- Updated Hifz to the current public MVP scope (library, reading, guided sessions, evaluation, tracking; audio/sync/group modes absent; local web build cannot save passages).
+- Changed the SangConnect link to `https://github.com/Falilou-MFD/SangConnect_bis`.
 - Named SAR only for the confirmed one-month August 2025 BI/Oil & Gas immersion, Power BI / SAP Analytics Cloud discovery and comparative study.
 - Kept the March–December 2026 experience anonymized: no organization, client, project, data, identifier, screenshot, code or architecture.
 - Kept the research page as interests and future directions, with no publication or expertise claim.
@@ -45,15 +49,19 @@
 
 ### Implementation
 
-- React 18 SSR (`renderToStaticMarkup`) generates every route; no client router.
-- `src/components.mjs` implements header, footer, home, project index, experience index, research page, about page, contact page, entry pages, CV page and root redirect.
+- React 19 SSR (`renderToStaticMarkup`) generates every route; no client router.
+- `src/components.mjs` implements header, footer, home, project index, experience index, research page, about page, contact page, entry pages, project media/galleries, optional click-to-load demo frame, CV page and root redirect.
 - `public/assets/styles.css` implements the editorial design system from `design/design-spec.html`: paper/alt/ink/muted/line/accent palette, numbered sections, editorial bands, flat panels, dark footer, responsive breakpoints and print rules.
 - Dark mode follows system preference or a stored choice; `aria-pressed` is kept correct.
 - Project filters exclude the research entry and expose an empty state.
+- Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption.
+- Optional `entry.demo` support renders a localized click-to-load iframe (`sandbox`, HTTPS validation); no demo URL is configured.
+- `public/assets/app.js` adds theme persistence, filters, gallery switching/lightbox, click-to-load demo, mailto composition and CV print.
 - Contact form composes a `mailto:` URL without a backend.
 - `/fr/cv/` and `/en/cv/` provide a printable online CV and a download link to a sanitized PDF. The original PDFs remain private in `CV/`.
 - `public/assets/cv/` contains only the two allowlisted sanitized PDFs, generated from the CV pages with Chromium print-to-PDF.
 - `scripts/check.mjs` verifies parity, local links, headings, alternates, sensitive strings and the public PDF allowlist.
+- `scripts/check.mjs` additionally validates 10 entries, 33 pages, media layout/notes/items, localized captions/alts, asset existence and HTTPS demo URLs.
 - README, architecture, design system, decision log and status documentation updated to the implemented state.
 
 ---
@@ -64,14 +72,16 @@ Readiness now means “ready for final owner review”, not “technically block
 
 | # | Entry | Type | Evidence | FR | EN | State |
 |---|---|---|---|---|---|---|
-| 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution |
+| 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution; link updated to `SangConnect_bis`; 3-capture gallery |
 | 2 | Woyofal Xam Xam | Academic prototype | Public repo + owner answers | Ready | Ready | Conditional: non-affiliation disclaimer retained |
 | 3 | Data Lab | Personal / academic | Hugging Face Spaces + repo | Ready | Ready | Conditional: no metrics or dataset licence claim |
 | 4 | COVID-19 dashboard | Academic | Owner-stated | Ready | Ready | Conditional: individual L1 scope retained |
-| 5 | Hifz | Personal | Owner-stated | Ready | Ready | Conditional: “in development, unpublished” retained |
-| 6 | Data & Reporting experience | Professional, confidential | Owner-stated | Ready | Ready | Conditional: strict anonymization notice |
-| 7 | SAR — Business Intelligence | Professional | Owner-stated | Ready | Ready | Conditional: one-month discovery scope only |
-| 8 | Research interests | Positioning | None (no publications) | Ready | Ready | Conditional: construction/maintenance notice retained |
+| 5 | Hifz | Personal | Public repo + local web build | Ready | Ready | Updated MVP copy and 5-capture portrait gallery pending owner sign-off |
+| 6 | Pass'Tranquille | Academic / course prototype | Public repo + owner answer (“Course, generated while observing”) | Draft | Draft | Non-featured; contribution/status wording and 4 repo captures pending owner sign-off |
+| 7 | TAM — Touba Assistance Médicale | Personal prototype in progress | Public repo + local demo run | Draft | Draft | Non-featured; association naming/scope, role and 4 demo captures pending owner sign-off |
+| 8 | Data & Reporting experience | Professional, confidential | Owner-stated | Ready | Ready | Conditional: strict anonymization notice |
+| 9 | SAR — Business Intelligence | Professional | Owner-stated | Ready | Ready | Conditional: one-month discovery scope only |
+| 10 | Research interests | Positioning | None (no publications) | Ready | Ready | Conditional: construction/maintenance notice retained |
 
 ---
 
@@ -86,8 +96,11 @@ Readiness now means “ready for final owner review”, not “technically block
 | Public CV PDFs in `dist/` | Only the two allowlisted sanitized PDFs |
 | CV/download links to original PDFs | None; both links target sanitized PDFs |
 | Confidential 2026 organization/project identifiers | None |
-| Public repository modifications | None |
+| Public repository modifications | None (temporary clones only; never pushed) |
 | Third-party logos | None |
+| Project screenshot provenance | Labelled per gallery: local app/synthetic demo data (SangConnect, TAM), local Flutter web build with bundled corpus (Hifz), repository-supplied captures on unofficial network (Pass'Tranquille) |
+| Configured live demo iframes | None; no public app deployment authorized |
+| Credentials from TAM repo `.env` or SangConnect test-account file | Not copied into site/docs; flagged for owner hygiene |
 
 ---
 
@@ -95,20 +108,18 @@ Readiness now means “ready for final owner review”, not “technically block
 
 | Check | Command / method | Result |
 |---|---|---|
-| Build | `npm run build` | 29 pages generated |
-| Content/link check | `npm run check` | OK — 8 entries, 29 pages, parity and links valid |
-| Test suite | `npm run test` | 16/16 passing |
-| Preview build | `npm run test:preview` | `noindex` added in preview, absent in production |
-| Load test | `npm run test:load` | 7,888 requests, 0 failures, 787 rps, p95 52.75 ms |
-| Accessibility | Lighthouse, FR home | 100 |
-| Accessibility | Lighthouse, FR CV | 100 |
-| Best practices | Lighthouse, FR home/CV | 100 |
-| SEO | Lighthouse, FR home/CV | 100 |
-| Responsive overflow | iframe viewport test at 320/390/768/1440 px | No failures on 64 page/width combinations |
-| Filters | Browser interaction | 5 project cards; AI filter exposes only Data Lab |
-| Theme | Browser interaction | Light/dark toggle, storage and `aria-pressed` verified |
+| Build | `npm run build` | 33 pages generated |
+| Content/link check | `npm run check` | OK — 10 entries, 33 pages, parity, links, media and leak checks valid |
+| Test suite | `npm run test` | 18/18 passing |
+| Preview build | `npm run test:preview` | `noindex` added in preview, absent in production (1/1 passing) |
+| Load test | `npm run test:load` | 5,527 requests in 10.01 s, 0 failures, 551.93 rps, p95 77.42 ms |
+| Accessibility | Lighthouse, FR home/CV (previous baseline) | 100/100/100 accessibility, best practices, SEO — not rerun after media additions |
+| Responsive overflow | iframe viewport test at 320/390/768/1440 px (previous sweep) | No failures on 64 page/width combinations; new FR/EN Pass'Tranquille/TAM/Hifz/SangConnect pages checked (32 combinations, 0 overflow) |
+| Galleries | Playwright + DOM/unit tests | 4 galleries; SangConnect thumb switching, counter, single visible slide, lightbox open/Escape verified; Hifz portrait, Pass'Tranquille mobile/dark, TAM mobile checked |
+| Filters | Browser interaction | 7 project cards; `all` 7, `academic` 4, `health` 3, `data` 5, `web` 3, `mobile` 1, `ai` 1 (Data Lab only) |
+| Theme | Browser interaction | Light/dark toggle, storage and `aria-pressed` verified; gallery dark-mode surface checked |
 | CV print | Browser interaction with `window.print` stub | Handler fired |
-| CV PDFs | Chromium print-to-PDF from `/fr/cv/` and `/en/cv/` | 3 A4 pages each; download links present |
+| CV PDFs | Chromium print-to-PDF from `/fr/cv/` and `/en/cv/` | 3 A4 pages each; download links present; unchanged by non-featured additions |
 | PDF text audit | `pdftotext` + sensitive-string scan | 0 sensitive hits in both PDFs |
 | Contact form | DOM inspection | `mailto:` action, four required fields, email present |
 | FR/EN alternates | DOM inspection | `hreflang` fr/en/x-default present |
@@ -127,9 +138,9 @@ Readiness now means “ready for final owner review”, not “technically block
 | ADR-006 | Curated list, not exhaustive repos | Implemented |
 | ADR-007 | Explicit status taxonomy | Implemented |
 | ADR-008 | No repository modification | ACCEPTED — respected |
-| ADR-009 | Media requires explicit approval | Implemented by omission |
+| ADR-009 | Media requires explicit approval | Implemented; extended by ADR-021 galleries |
 | ADR-010 | French as canonical source | Implemented |
-| ADR-011 | Frontend stack | ACCEPTED — React SSR static output |
+| ADR-011 | Frontend stack | ACCEPTED — React 19 SSR static output |
 | ADR-012 | Visual identity | ACCEPTED — editorial system from design references |
 | ADR-013 | Unverifiable project claims | Implemented |
 | ADR-014 | Expected vs measured results | Implemented |
@@ -137,6 +148,10 @@ Readiness now means “ready for final owner review”, not “technically block
 | ADR-016 | Withhold original CV PDFs | ACCEPTED — implemented; public artifacts governed by ADR-018 |
 | ADR-017 | No client-side router | ACCEPTED — implemented |
 | ADR-018 | Sanitized downloadable CV PDFs | ACCEPTED — implemented |
+| ADR-019 | Interactive project demos without source exposure | IMPLEMENTED mechanism (click-to-load iframe); no demo URL configured, per-project scope pending |
+| ADR-020 | Final deployment target: Vercel | PROPOSED — Netlify staging remains temporary |
+| ADR-021 | Project screenshot galleries with data provenance | IMPLEMENTED — owner review pending |
+| ADR-022 | Add Pass'Tranquille/TAM non-featured; update Hifz | IMPLEMENTED — owner sign-off on wording pending |
 
 ---
 
@@ -144,12 +159,14 @@ Readiness now means “ready for final owner review”, not “technically block
 
 1. Final FR/EN copy review and content freeze.
 2. Final sign-off on the anonymized 2026 experience wording and the generic tool list.
-3. Final approval of the online CV pages and the two sanitized PDFs.
-4. Reviewer feedback from the protected Netlify staging deployment.
-5. **Vercel selected for final hosting** (ADR-020); domain and final deployment authorization still pending.
-6. Interactive project demos (ADR-019): confirm the project, the interaction and the implementation option.
-7. Whether to add optional projects later (Pass'Tranquille, separate ECG entry, Sante_Front, `projet_fin`).
-8. Whether to keep the construction/maintenance notice on the research page.
+3. Final sign-off on the Pass'Tranquille contribution/status wording, TAM ownership/association naming/scope/role, and updated Hifz copy (ADR-022).
+4. Approval of the four screenshot galleries/captions/notes (ADR-021).
+5. Final approval of the online CV pages and the two sanitized PDFs.
+6. Reviewer feedback from the protected Netlify staging deployment.
+7. **Vercel selected for final hosting** (ADR-020); domain and final deployment authorization still pending.
+8. Interactive project demos (ADR-019): confirm whether any project gets an authorized public app URL or synthetic self-hosted demo; none is configured now.
+9. Whether to add optional projects later (separate ECG entry, Sante_Front, `projet_fin`).
+10. Whether to keep the construction/maintenance notice on the research page.
 
 ---
 
@@ -165,3 +182,4 @@ Readiness now means “ready for final owner review”, not “technically block
 | 2026-12-15 | Removed CV generation date and sanitization note from downloadable PDFs; added unit/integration/functional/preview/load tests and staging `noindex` support; removed all rendered "Mis à jour le/Updated" dates while keeping Dakar location |
 | 2026-12-15 | Added `netlify.toml` staging previews and pushed branch `staging`; recorded ADR-019 for interactive demos and ADR-020 for final Vercel hosting |
 | 2026-12-26 | Unignored and versioned `markdown/` for PC migration; redacted the confidential project-domain hint in ADR-016 |
+| 2026-12-29 | Added project media system (galleries, lightbox, optional click-to-load demo iframe); added 17 real captures for SangConnect, Hifz, Pass'Tranquille and TAM; added Pass'Tranquille/TAM non-featured entries; updated Hifz copy and SangConnect link; check/tests extended to 10 entries/33 pages/18 tests; ADR-021/022 recorded; owner sign-off pending |

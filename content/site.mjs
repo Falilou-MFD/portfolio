@@ -252,6 +252,18 @@ export const site = {
       external: "Lien externe",
       allFocus: "Data · Intelligence artificielle · Ingénierie · Santé",
       filterLabel: "Filtrer les projets",
+      projectPreview: "Aperçu du projet",
+      galleryLabel: "Captures du projet",
+      galleryView: "Afficher la capture",
+      galleryZoom: "Agrandir la capture",
+      galleryZoomHint: "Cliquez sur une capture pour l'agrandir.",
+      galleryClose: "Fermer l'aperçu",
+      galleryPrev: "Capture précédente",
+      galleryNext: "Capture suivante",
+      demoTitle: "Démo interactive",
+      demoLoad: "Charger la démo interactive",
+      demoOpen: "Ouvrir dans un nouvel onglet",
+      demoFrameTitle: "Démo interactive du projet",
     },
     en: {
       skip: "Skip to content",
@@ -355,6 +367,18 @@ export const site = {
       external: "External link",
       allFocus: "Data · Artificial intelligence · Engineering · Health",
       filterLabel: "Filter projects",
+      projectPreview: "Project preview",
+      galleryLabel: "Project screenshots",
+      galleryView: "View screenshot",
+      galleryZoom: "Enlarge screenshot",
+      galleryZoomHint: "Click a screenshot to enlarge it.",
+      galleryClose: "Close preview",
+      galleryPrev: "Previous screenshot",
+      galleryNext: "Next screenshot",
+      demoTitle: "Interactive demo",
+      demoLoad: "Load interactive demo",
+      demoOpen: "Open in a new tab",
+      demoFrameTitle: "Interactive project demo",
     },
   },
 
@@ -383,7 +407,49 @@ export const site = {
       year: "2026",
       filters: ["health", "data", "academic"],
       tags: ["Collectif", "Java", "PostgreSQL", "Santé"],
-      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/SangConnect" }],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/SangConnect_bis" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'application exécutée localement — données de démonstration synthétiques.",
+          en: "Captures from the locally running application — synthetic demo data.",
+        },
+        items: [
+          {
+            src: "projects/sangconnect/accueil.png",
+            alt: {
+              fr: "Page d'accueil de SangConnect avec sélection d'un produit et d'un groupe sanguin.",
+              en: "SangConnect home page with product and blood group selectors.",
+            },
+            caption: {
+              fr: "Accueil — recherche des banques par produit et groupe sanguin.",
+              en: "Home — find blood banks by product and blood group.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banques.png",
+            alt: {
+              fr: "Carte des banques de sang partenaires au Sénégal.",
+              en: "Map of partner blood banks in Senegal.",
+            },
+            caption: {
+              fr: "Banques de sang — carte interactive et informations pratiques.",
+              en: "Blood banks — interactive map and practical information.",
+            },
+          },
+          {
+            src: "projects/sangconnect/tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord national d'administration de SangConnect.",
+              en: "SangConnect national administration dashboard.",
+            },
+            caption: {
+              fr: "Tableau de bord national — vue consolidée de la démonstration.",
+              en: "National dashboard — consolidated demonstration view.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "SangConnect",
         tagline: "Une plateforme de collecte de sang née du DIT Hackathon 2026.",
@@ -615,40 +681,340 @@ export const site = {
       order: 5,
       featured: false,
       status: ["in-progress"],
-      year: null,
+      year: "2026",
       filters: ["mobile"],
-      tags: ["Flutter", "Mobile", "Coran"],
-      links: [],
+      tags: ["Flutter", "Dart", "SQLite", "Coran"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/Hifz" }],
+      media: {
+        layout: "portrait",
+        note: {
+          fr: "Captures de la version web locale (compilée depuis Flutter) avec le corpus embarqué.",
+          en: "Captures from the local web build (compiled from Flutter) with the bundled corpus.",
+        },
+        items: [
+          {
+            src: "projects/hifz/accueil.png",
+            alt: {
+              fr: "Tableau de bord du MVP Hifz avec révisions dues et modules.",
+              en: "Hifz MVP dashboard with due reviews and modules.",
+            },
+            caption: {
+              fr: "Accueil — tableau de bord du MVP et accès aux modules.",
+              en: "Home — MVP dashboard and module access.",
+            },
+          },
+          {
+            src: "projects/hifz/bibliotheque.png",
+            alt: {
+              fr: "Bibliothèque des sourates Hifz avec sélection Hafs ou Warsh.",
+              en: "Hifz surah library with Hafs or Warsh selection.",
+            },
+            caption: {
+              fr: "Bibliothèque — sourates et riwāya (Hafs/Warsh).",
+              en: "Library — surahs and riwāya (Hafs/Warsh).",
+            },
+          },
+          {
+            src: "projects/hifz/lecture.png",
+            alt: {
+              fr: "Écran de lecture d'une sourate en arabe avec options de langue.",
+              en: "Surah reading screen in Arabic with language options.",
+            },
+            caption: {
+              fr: "Lecture — sourate en arabe avec options de traduction, translittération et wolof.",
+              en: "Reading — surah in Arabic with translation, transliteration and Wolof options.",
+            },
+          },
+          {
+            src: "projects/hifz/seance-guidee.png",
+            alt: {
+              fr: "Écran de séance guidée Hifz avec modes, riwāya et niveaux d'aide.",
+              en: "Hifz guided session screen with modes, riwāya and help levels.",
+            },
+            caption: {
+              fr: "Séance guidée — mode, riwāya, niveau d'aide et tentatives.",
+              en: "Guided session — mode, riwāya, help level and attempts.",
+            },
+          },
+          {
+            src: "projects/hifz/evaluation.png",
+            alt: {
+              fr: "Écran d'évaluation Hifz avec exactitude, fluidité et niveau sémantique.",
+              en: "Hifz evaluation screen with accuracy, fluency and semantic level.",
+            },
+            caption: {
+              fr: "Évaluation — exactitude, fluidité et niveau sémantique.",
+              en: "Evaluation — accuracy, fluency and semantic level.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "Hifz",
-        tagline: "Une application mobile personnelle pour apprendre, réviser et réciter le Coran.",
+        tagline: "Une application Flutter personnelle pour lire, mémoriser et réviser le Coran.",
         summary:
-          "Hifz est une application mobile personnelle réalisée avec Flutter. La version actuelle permet de lire et d'écouter le Coran. Le projet est en cours et n'a pas de version publique.",
-        context: "Projet personnel, démarré il y a environ deux mois, sans feuille de route formalisée.",
-        contribution: "Conception et développement en solo.",
-        approach: ["Lecture du Coran.", "Écoute audio du Coran."],
-        stack: ["Flutter"],
+          "Hifz est une application Flutter personnelle en cours de développement. Le MVP actuel réunit une bibliothèque de passages (riwāyāt Hafs et Warsh), la lecture, des séances guidées, des évaluations et un suivi des passages suivis.",
+        context:
+          "Projet personnel développé en solo. Le dépôt public documente un MVP en développement actif ; aucune version mobile n'est publiée.",
+        contribution: "Conception, cadrage fonctionnel et développement en solo.",
+        approach: [
+          "Bibliothèque et lecture des sourates en arabe (Hafs/Warsh), avec options de traduction, translittération et wolof.",
+          "Séances guidées : mode apprentissage, consolidation ou révision, niveaux d'aide A0–A5 et saisie des tentatives.",
+          "Évaluation d'exactitude et de fluidité, avec niveaux sémantiques et notes.",
+          "Suivi des passages, des échéances et de l'état d'apprentissage.",
+          "Corpus local embarqué et stockage SQLite avec Drift pour l'usage hors ligne.",
+        ],
+        stack: ["Flutter", "Dart", "Drift", "SQLite"],
         results: null,
         limitations: [
-          "Application non publiée.",
-          "Versions Flutter/Dart et packages non figées.",
-          "Roadmap non définie.",
+          "MVP en cours : audio, synchronisation multi-appareils et modes de groupe ne sont pas encore implémentés.",
+          "Aucune version mobile publiée ; la version web expérimentale ne permet pas encore d'enregistrer un passage.",
         ],
       },
       en: {
         title: "Hifz",
-        tagline: "A personal mobile app to learn, review and recite the Quran.",
+        tagline: "A personal Flutter app to read, memorize and review the Quran.",
         summary:
-          "Hifz is a personal mobile app built with Flutter. The current version lets users read and listen to the Quran. The project is in progress and has no public release.",
-        context: "Personal project started about two months ago, without a formal roadmap.",
-        contribution: "Solo design and development.",
-        approach: ["Quran reading.", "Quran audio listening."],
-        stack: ["Flutter"],
+          "Hifz is a personal Flutter application under active development. The current MVP brings together a passage library (Hafs and Warsh riwāyāt), reading, guided sessions, evaluations and tracking of followed passages.",
+        context:
+          "Solo personal project. The public repository documents an MVP in active development; no mobile release is published.",
+        contribution: "Solo design, functional framing and development.",
+        approach: [
+          "Surah library and reading in Arabic (Hafs/Warsh), with translation, transliteration and Wolof options.",
+          "Guided sessions: learning, consolidation or review mode, A0–A5 help levels and attempt logging.",
+          "Accuracy and fluency evaluation, with semantic levels and notes.",
+          "Tracking of passages, due dates and learning status.",
+          "Bundled local corpus and SQLite storage with Drift for offline use.",
+        ],
+        stack: ["Flutter", "Dart", "Drift", "SQLite"],
         results: null,
         limitations: [
-          "Unpublished application.",
-          "Flutter/Dart versions and packages are not fixed.",
-          "No roadmap defined.",
+          "MVP in progress: audio, multi-device sync and group modes are not implemented yet.",
+          "No published mobile release; the experimental web build cannot yet save a passage.",
+        ],
+      },
+    },
+    {
+      slug: "pass-tranquille",
+      type: "project",
+      order: 6,
+      featured: false,
+      status: ["academic", "prototype"],
+      year: "2026",
+      filters: ["web", "data", "academic"],
+      tags: ["React", "FastAPI", "PostgreSQL/PostGIS", "Transport"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/PassTranquille_Dakar_JOJ2026" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures fournies avec le dépôt — réseau de démonstration non officiel.",
+          en: "Captures provided with the repository — unofficial demonstration network.",
+        },
+        items: [
+          {
+            src: "projects/pass-tranquille/accueil-desktop.png",
+            alt: {
+              fr: "Page d'accueil desktop de Pass'Tranquille avec formulaire de calcul d'itinéraire.",
+              en: "Pass'Tranquille desktop home page with a route search form.",
+            },
+            caption: {
+              fr: "Accueil desktop — origine, destination, date et heure.",
+              en: "Desktop home — origin, destination, date and time.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Gorée affiché sur la carte interactive de Pass'Tranquille.",
+              en: "Route to Gorée displayed on the Pass'Tranquille interactive map.",
+            },
+            caption: {
+              fr: "Résultat vers Gorée — itinéraire, étapes et carte interactive.",
+              en: "Route to Gorée — itinerary, steps and interactive map.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/accueil-mobile.png",
+            alt: {
+              fr: "Page d'accueil mobile de Pass'Tranquille.",
+              en: "Pass'Tranquille mobile home page.",
+            },
+            caption: {
+              fr: "Accueil mobile — formulaire de recherche adapté au petit écran.",
+              en: "Mobile home — search form adapted to small screens.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-mobile.png",
+            alt: {
+              fr: "Résultat d'itinéraire vers Gorée sur mobile.",
+              en: "Route result to Gorée on mobile.",
+            },
+            caption: {
+              fr: "Résultat mobile vers Gorée — étapes de l'itinéraire.",
+              en: "Mobile route result to Gorée — itinerary steps.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "Pass'Tranquille",
+        tagline: "Un calculateur d'itinéraires multimodaux pour un réseau de démonstration de Dakar.",
+        summary:
+          "Pass'Tranquille est une application web de calcul d'itinéraires en transport collectif pour un réseau de démonstration de Dakar (TER, BRT, bus, ferry et marche), avec carte interactive, points d'intérêt des JOJ 2026 et attentes explicites. Projet de cours construit autour de données générées ou illustratives.",
+        context:
+          "Projet de cours. Le dépôt public documente une application React/FastAPI/PostgreSQL/PostGIS conteneurisée avec Docker Compose ; le réseau de transport est un jeu de démonstration non officiel, sans GTFS officiel.",
+        contribution:
+          "Conception et développement de l'application : moteur d'itinéraires RAPTOR, API FastAPI, base PostgreSQL/PostGIS et interface React.",
+        approach: [
+          "Calcul horaire multimodal jusqu'à trois itinéraires, avec marche, attentes, correspondances et durée détaillée.",
+          "Carte interactive Leaflet : arrêts, lignes, itinéraires et points d'intérêt des JOJ Dakar 2026.",
+          "États d'erreur explicites et interface responsive, du mobile au bureau.",
+          "Pile conteneurisée : Nginx, FastAPI, PostgreSQL/PostGIS et moteur RAPTOR en mémoire.",
+        ],
+        stack: ["React 19", "TypeScript", "Vite", "React Leaflet", "FastAPI", "PostgreSQL", "PostGIS", "Docker Compose", "Nginx"],
+        results: null,
+        limitations: [
+          "Horaires, fréquences, lignes de bus, navettes et correspondances sont générés ou illustratifs.",
+          "Application non déployée en ligne ; exécution locale via Docker Compose.",
+          "Projet de cours, sans usage opérationnel.",
+        ],
+      },
+      en: {
+        title: "Pass'Tranquille",
+        tagline: "A multimodal route planner for a demonstration network in Dakar.",
+        summary:
+          "Pass'Tranquille is a web app that computes public transport itineraries on a demonstration network in Dakar (TER, BRT, bus, ferry and walking), with an interactive map, Dakar 2026 Youth Olympic Games points of interest and explicit waiting times. It is a course project built on generated or illustrative data.",
+        context:
+          "Course project. The public repository documents a React/FastAPI/PostgreSQL/PostGIS application containerized with Docker Compose; the transport network is an unofficial demonstration dataset, with no official GTFS feed.",
+        contribution:
+          "Design and development of the application: RAPTOR routing engine, FastAPI backend, PostgreSQL/PostGIS database and React interface.",
+        approach: [
+          "Time-dependent multimodal routing for up to three itineraries, with walking, waiting, transfers and detailed duration.",
+          "Interactive Leaflet map: stops, lines, routes and Dakar 2026 Youth Olympic Games points of interest.",
+          "Explicit error states and a responsive interface, from mobile to desktop.",
+          "Containerized stack: Nginx, FastAPI, PostgreSQL/PostGIS and an in-memory RAPTOR engine.",
+        ],
+        stack: ["React 19", "TypeScript", "Vite", "React Leaflet", "FastAPI", "PostgreSQL", "PostGIS", "Docker Compose", "Nginx"],
+        results: null,
+        limitations: [
+          "Schedules, frequencies, bus lines, shuttles and transfers are generated or illustrative.",
+          "Not deployed online; runs locally with Docker Compose.",
+          "Course project, with no operational use.",
+        ],
+      },
+      notice: {
+        fr: "Réseau de démonstration non officiel : aucune affiliation avec les organisateurs des JOJ Dakar 2026 ni avec les transporteurs. Ne pas utiliser cette application pour se déplacer réellement.",
+        en: "Unofficial demonstration network: not affiliated with the Dakar 2026 Youth Olympic Games organizers or transport operators. Do not use this application for actual travel.",
+      },
+    },
+    {
+      slug: "tam",
+      type: "project",
+      order: 7,
+      featured: false,
+      status: ["prototype", "in-progress"],
+      year: "2026",
+      filters: ["web", "health"],
+      tags: ["Java", "Spring Boot", "Angular", "PostgreSQL", "Keycloak"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/TAM" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'application exécutée localement — données de démonstration.",
+          en: "Captures from the locally running application — demo data.",
+        },
+        items: [
+          {
+            src: "projects/tam/tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord TAM avec indicateurs des membres et des activités.",
+              en: "TAM dashboard with member and activity indicators.",
+            },
+            caption: {
+              fr: "Tableau de bord — vue consolidée du périmètre national.",
+              en: "Dashboard — consolidated view of the national scope.",
+            },
+          },
+          {
+            src: "projects/tam/membres.png",
+            alt: {
+              fr: "Annuaire des membres TAM avec filtres par statut et par zone.",
+              en: "TAM member directory with status and zone filters.",
+            },
+            caption: {
+              fr: "Membres — annuaire, recherche et filtres par zone et statut.",
+              en: "Members — directory, search and filters by zone and status.",
+            },
+          },
+          {
+            src: "projects/tam/activites.png",
+            alt: {
+              fr: "Liste des activités médicales TAM avec statuts et budgets.",
+              en: "TAM medical activity list with statuses and budgets.",
+            },
+            caption: {
+              fr: "Activités médicales — campagnes, missions et journées.",
+              en: "Medical activities — campaigns, missions and days.",
+            },
+          },
+          {
+            src: "projects/tam/journal-audit.png",
+            alt: {
+              fr: "Journal d'audit TAM listant les opérations sensibles.",
+              en: "TAM audit log listing sensitive operations.",
+            },
+            caption: {
+              fr: "Journal d'audit — traçabilité des opérations sensibles.",
+              en: "Audit log — traceability of sensitive operations.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "TAM — Touba Assistance Médicale",
+        tagline: "Un prototype de plateforme de gestion pour l'association Touba Assistance Médicale.",
+        summary:
+          "TAM est un prototype de plateforme web de gestion pour l'association Touba Assistance Médicale : membres, préinscriptions, activités médicales, notifications et journal d'audit, avec authentification et gestion des rôles.",
+        context:
+          "Projet en cours de développement. Le dépôt public associe une interface Angular, une API Spring Boot, PostgreSQL et Keycloak ; aucune version publique n'est déployée.",
+        contribution:
+          "Conception et développement du prototype : modèle de données, API Spring Boot, interface Angular et intégration de l'authentification Keycloak.",
+        approach: [
+          "Gestion des membres par zone et par statut.",
+          "Préinscriptions publiques et validation par les responsables.",
+          "Activités médicales : campagnes, missions et journées, avec suivi des statuts.",
+          "Rôles, périmètres et journal d'audit des opérations sensibles.",
+        ],
+        stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Angular 19", "Tailwind CSS", "Keycloak", "Docker Compose"],
+        results: null,
+        limitations: [
+          "Prototype en cours : le périmètre fonctionnel couvre les membres, préinscriptions, activités, notifications et audit.",
+          "Les modules patients, pharmacie, finances et stocks ne sont pas encore exposés.",
+          "Aucune version publique déployée ; les captures proviennent d'une base de démonstration.",
+        ],
+      },
+      en: {
+        title: "TAM — Touba Assistance Médicale",
+        tagline: "A management platform prototype for the Touba Assistance Médicale association.",
+        summary:
+          "TAM is a web management platform prototype for the Touba Assistance Médicale association: members, pre-registrations, medical activities, notifications and an audit log, with authentication and role management.",
+        context:
+          "Project under development. The public repository combines an Angular interface, a Spring Boot API, PostgreSQL and Keycloak; no public version is deployed.",
+        contribution:
+          "Design and development of the prototype: data model, Spring Boot API, Angular interface and Keycloak authentication integration.",
+        approach: [
+          "Member management by zone and status.",
+          "Public pre-registrations and validation by officers.",
+          "Medical activities: campaigns, missions and days, with status tracking.",
+          "Roles, scopes and an audit log of sensitive operations.",
+        ],
+        stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Angular 19", "Tailwind CSS", "Keycloak", "Docker Compose"],
+        results: null,
+        limitations: [
+          "Prototype in progress: the functional scope covers members, pre-registrations, activities, notifications and audit.",
+          "Patient, pharmacy, finance and inventory modules are not exposed yet.",
+          "No public deployment; captures come from a demo database.",
         ],
       },
     },

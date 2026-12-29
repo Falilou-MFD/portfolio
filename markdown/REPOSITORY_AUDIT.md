@@ -7,7 +7,7 @@
 | Method | Public REST APIs, raw README files, repository file trees, language statistics, Space metadata and source files |
 | Mutations | **None.** No repository, Space, dataset or profile was modified |
 | Scope limits | Public data only; no private repositories; no build, test or runtime execution; no award verification |
-| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged |
+| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged. **2026-12-29 — read-only follow-up in §12 covers Hifz, `SangConnect_bis`, updated Pass'Tranquille evidence and TAM; no repository, Space, model, dataset or profile was modified.** |
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### Overall recommendation
 
-Present the **8 validated entries**, with 4–6 technical project cards and a separate Experience section. The strongest technical evidence is `SangConnect` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), and the four Hugging Face Spaces (grouped under Data Lab). The strongest academic/health narrative is the COVID-19 dashboard (no public evidence) and the ECG project (public but without measured results). The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
+Present the **8 validated entries** at the time of the initial audit, now **10 curated entries** after the 2026-12-29 follow-up (7 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), and the four Hugging Face Spaces (grouped under Data Lab). Hifz and TAM now have public repositories; the COVID-19 dashboard remains without public evidence and the ECG project is public but without measured results. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
 
 ---
 
@@ -177,7 +177,7 @@ Legend: **Lang** = primary language reported by the API · **Last push** = last 
 | Project status | Prototype; last push 2026-06-17; single-day push window |
 | Screenshots / demo | `network_map_preview.png` present; no live demo |
 | License | None (README mentions MIT, no LICENSE file) |
-| Portfolio suitability | **High as an optional project** |
+| Portfolio suitability | **High** — added as a non-featured project on 2026-12-29 (ADR-022, pending owner sign-off) |
 
 **Strengths**
 
@@ -188,14 +188,14 @@ Legend: **Lang** = primary language reported by the API · **Last push** = last 
 
 **Weaknesses / risks**
 
-- Not in the owner's validated list of 7.
-- Data provenance is not documented (official DDD network? OpenStreetMap? synthetic?). Do not present the figures as official.
+- Initially not in the owner's validated list of 7; added 2026-12-29 after the owner confirmed “Course, generated while observing”.
+- Data provenance: owner confirms the data is generated/illustrative and the network is an unofficial demonstration network. Do not present figures as official.
 - `traffic_model.pkl` is committed; training script and evaluation are not in the repository.
 - `__pycache__` committed.
 - No description, no license, no live demo.
-- Hackathon/competition context unknown.
+- Hackathon/competition context unknown; treated as a course project.
 
-**Verdict:** Propose as an additional project. Requires data provenance and context confirmation.
+**Verdict:** Added as a non-featured course project on an unofficial demonstration network, with generated/illustrative data, no operational use, no public deployment, and 4 repository-supplied captures. Contribution wording is drafted from the repository and awaits owner confirmation (ADR-022).
 
 ---
 
@@ -325,6 +325,8 @@ These are academic group projects (the old portfolio calls it "Backend d'une app
 | **Medium** | `Projet_DevOPS_L3` | `frontend/.env` committed | Verify it contains no secret; add `.env.example` only |
 | **Medium** | `portfolio` | CV PDF and profile photo published | Confirm personal data is acceptable; prefer a sanitized CV |
 | **Low** | `SangConnect` | Demo credentials in README | Change before any public deployment |
+| **High** | `TAM` (follow-up) | Tracked `.env` file in the repository | Review contents, rotate credentials if present, remove from history; no values were copied into the portfolio |
+| **Medium** | `SangConnect_bis` (follow-up) | `COMPTES_TEST.md` contains test-account credentials | Change/remove before any public deployment; no values were copied into the portfolio |
 | **Low** | All repositories | No LICENSE file | Add a license if reuse is intended |
 | **Legal** | `scraper`, `my_data_app` | Scraped marketplace data | Verify terms of service; do not republish raw data |
 
@@ -447,13 +449,15 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | SangConnect | Repository | Award, team, personal code scope |
 | COVID-19 dashboard | **None** | Repository, screenshots, data source, features |
 | Woyofal Xam Xam | `Projet_DevOPS_L3` | README, screenshot, tariff source, disclaimer |
-| Hifz | **None** | Purpose, features, progress, screenshots |
+| Hifz | Public repository + local Flutter web build (follow-up) | Owner confirmation of updated MVP scope/captions; no mobile release |
+| Pass'Tranquille | `PassTranquille_Dakar_JOJ2026` + 4 repository captures | Owner sign-off on contribution/status wording; non-official data/no live demo |
+| TAM | Public repository + local demo run (follow-up) | Owner confirmation of association naming/scope, contribution/role and public status |
 | Professional experience (anonymized) | **None (by design)** | Confirmed responsibilities, non-identifying tools |
 | SAR — Business Intelligence | **None** | Owner-stated facts only; no public artifact |
 | Data Lab | 4 Spaces + `projet_ecg` | Metrics, dataset provenance, docs |
 | Research interests | None | Courses, readings, direction (no publications) |
 
-**Five of eight entries have no public evidence.** The portfolio will therefore rely on owner-validated descriptions for those, which is acceptable if the status and limits are explicit.
+**At the time of the initial audit, five of eight entries had no public evidence.** After the 2026-12-29 follow-up, Hifz, Pass'Tranquille and TAM have public repositories; COVID-19 dashboard, both professional experiences and research still have no public artifact (research intentionally has no publications). The portfolio relies on owner-confirmed descriptions for those, with explicit status and limits.
 
 ---
 
@@ -461,7 +465,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 
 ### Content
 
-1. **Lead with 3 projects:** SangConnect, Woyofal, Data Lab. Add Pass'Tranquille as a fourth if the owner approves.
+1. **Lead with 3 featured projects:** SangConnect, Woyofal, Data Lab. Pass'Tranquille is now included as a non-featured course project (owner approved addition; wording pending final sign-off). TAM and Hifz are also non-featured entries.
 2. **Keep the two professional experiences distinct** from projects: SAR as a named 1-month BI immersion; the 2026 experience as an anonymized Data & Reporting contribution.
 3. **Rename "ML" references in Woyofal** to "rule-based recommendation".
 4. **Never display ECG expected accuracy.** Describe the method and the academic context.
@@ -491,9 +495,28 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 
 - GitHub REST API was used **unauthenticated**; only public resources were visible.
 - No commit-level authorship analysis was performed (contribution percentages cannot be inferred).
-- No repository was cloned, built, or executed.
-- No live application was tested.
-- Screenshots were inferred from file names/README references, not visually reviewed.
+- For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; no public repository was modified.
+- Screenshots were initially inferred from file names/README references, not visually reviewed; the follow-up inspected/captured local runs and repository captures.
 - Award claims could not be verified.
 - Hugging Face Spaces were inspected through metadata and source files, not executed.
 - Space usage metrics (visits, likes) were not analyzed beyond the public likes count (0 for all).
+
+---
+
+## 12. Follow-up inspection — 2026-12-29 (read-only)
+
+Triggered by the owner's request for interactive previews or screenshot fallbacks. Public repositories were cloned to temporary directories, and some were run locally for screenshots. **No public repository, Space, model, dataset or profile was modified.** No credential values were copied into the portfolio or docs.
+
+| Repository | What was inspected / run | Portfolio outcome |
+|---|---|---|
+| `SangConnect_bis` | Repository referenced by the updated portfolio link; local setup notes (`COMPTES_TEST.md` present) | Link updated from `SangConnect` to `SangConnect_bis`; 3 local-app screenshots with synthetic demo data. `COMPTES_TEST.md` flagged for credential hygiene (SEC-12), not modified. |
+| `PassTranquille_Dakar_JOJ2026` | README, `docs/captures/` images, Docker setup | Added as a non-featured course project on an unofficial demonstration network with generated/illustrative data; 4 repository-supplied captures; no operational use or public deployment. Contribution wording drafted from repo evidence (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React) pending owner sign-off. |
+| `Hifz` | Source inspection and temporary local Flutter web build with bundled corpus; 5 captures | Hifz entry updated to current MVP scope (library, reading, guided sessions, evaluation, tracking; no audio/sync/group modes). Local web build cannot yet save a passage; no mobile release. Captures pending owner sign-off. |
+| `TAM` | Source inspection and temporary local run (PostgreSQL + Keycloak + backend + built Angular frontend) with demo seed data; 4 captures | Added as a non-featured prototype in development (Angular, Spring Boot, PostgreSQL, Keycloak), no public deployment; 4 captures from the local demo run. Association naming/scope, role/contribution and status wording need owner confirmation. A tracked `.env` file was observed and flagged (SEC-11); contents not copied or disclosed. |
+
+Notes:
+
+- The temporary runs were local only; temporary containers/networks and processes were used for verification and are not part of the portfolio deployment.
+- Hifz web build payload is large (~51 MB) and persistence is incomplete, so no live Hifz demo was integrated; screenshots were chosen instead.
+- No public deployment exists yet for SangConnect, Pass'Tranquille, Hifz or TAM; interactive demo iframe support remains unconfigured (ADR-019).
+- The Pass'Tranquille repository's README/code should be re-checked by the owner for the exact contribution wording; all new entries remain pending final owner sign-off (ADR-022).

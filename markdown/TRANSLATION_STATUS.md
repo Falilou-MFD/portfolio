@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.3 — FR and EN built and parity-checked; neither language is formally approved** |
-| Last updated | 2026-12-08 |
+| Status | **Implemented v0.4 — FR and EN built and parity-checked; neither language is formally approved** |
+| Last updated | 2026-12-29 |
 | Source language | French |
 | Target language | English (adapted, not literal) |
 | Approval rule | A language is "approved" only after explicit owner review |
@@ -17,7 +17,9 @@
 | SangConnect | Ready for review | Ready for review | Aligned | Final wording of team contribution |
 | COVID-19 Dashboard | Ready for review | Ready for review | Aligned | Individual L1 scope final wording |
 | Woyofal Xam Xam | Ready for review | Ready for review | Aligned | Retained non-affiliation disclaimer |
-| Hifz | Ready for review | Ready for review | Aligned | Retained “in development, unpublished” |
+| Hifz | Ready for review | Ready for review | Aligned | Updated MVP scope/media wording pending owner sign-off (ADR-022) |
+| Pass'Tranquille | Draft | Draft | Aligned | Contribution/status wording and 4 repo captures pending owner sign-off |
+| TAM — Touba Assistance Médicale | Draft | Draft | Aligned | Public naming/association scope, role/contribution and 4 demo captures pending owner sign-off |
 | Professional Experience (anonymized) | Ready for review | Ready for review | Aligned | Final sign-off on generic tool list |
 | SAR — Business Intelligence | Ready for review | Ready for review | Aligned | One-month discovery scope only |
 | Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim |
@@ -48,6 +50,8 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
+| Project galleries | Built | Built | 4 galleries with localized alt/captions/provenance notes and UI labels |
+| Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |
 | 404 / errors | Not implemented | Not implemented | Optional; server fallback only |
@@ -65,7 +69,7 @@ Status definitions:
 | French administrative names | "L3", "Master" | Keep the French label and add an explanation if needed |
 | Currency | "FCFA" | Keep "FCFA" (or "XOF" with explanation) |
 | Brand names | SENELEC, Woyofal | Never translate; add non-affiliation disclaimer |
-| Project names | SangConnect, Hifz, Data Lab | Never translate |
+| Project names | SangConnect, Hifz, Data Lab, Pass'Tranquille, TAM | Never translate |
 | Confidentiality wording | "outils internes non divulgués" | Keep the same legal caution in EN |
 
 ---
@@ -142,6 +146,14 @@ Status definitions:
 | Indicateur de suivi | Tracking indicator | — |
 | Outils internes non divulgués | Internal tools not disclosed | Confidentiality wording |
 | Non affilié à | Not affiliated with | Legal wording |
+| Réseau de démonstration non officiel | Unofficial demonstration network | Pass'Tranquille disclaimer |
+| Données générées ou illustratives | Generated or illustrative data | Pass'Tranquille data provenance |
+| Séance guidée | Guided session | Hifz feature |
+| Journal d'audit | Audit log | TAM feature |
+| Préinscription | Pre-registration | TAM feature |
+| Riwāya (Hafs/Warsh) | Riwaya (Hafs/Warsh) | Hifz feature; diacritics may be simplified consistently |
+| Capture d'écran | Screenshot | Gallery UI |
+| Données de démonstration synthétiques | Synthetic demo data | Gallery provenance note |
 
 ### UI strings (proposal)
 
@@ -213,5 +225,6 @@ Remaining owner review:
 
 1. Final FR/EN wording of the anonymized 2026 experience.
 2. Final wording of the SangConnect team contribution.
-3. Whether to add a downloadable sanitized PDF.
-4. Final spelling/voice consistency check before deployment.
+3. Pass'Tranquille/TAM contribution and status wording, plus updated Hifz MVP copy.
+4. Gallery captions/provenance notes and optional demo wording (no demo URL configured).
+5. Final spelling/voice consistency check before deployment.

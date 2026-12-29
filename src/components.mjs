@@ -955,6 +955,197 @@ function EntryMeta({ entry, lang, ui }) {
   );
 }
 
+function ProjectDemo({ lang, entry, ui }) {
+  const demo = entry.demo;
+  if (!demo?.embedUrl && !demo?.externalUrl) return null;
+  const title = demo.title?.[lang] || ui.demoTitle;
+  return h(
+    "div",
+    { className: "project-demo" },
+    h(
+      "div",
+      { className: "project-demo-head" },
+      h(
+        "div",
+        null,
+        h("p", { className: "kicker" }, ui.projectPreview),
+        h("h2", null, title),
+        demo.note?.[lang] ? h("p", { className: "project-demo-note" }, demo.note[lang]) : null,
+      ),
+      demo.externalUrl
+        ? h(
+            "a",
+            { className: "text-link", href: demo.externalUrl, target: "_blank", rel: "noopener noreferrer" },
+            `${ui.demoOpen} ↗`,
+          )
+        : null,
+    ),
+    demo.embedUrl
+      ? h(
+          "div",
+          { className: "project-demo-frame", "data-demo-frame": "" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "button demo-load",
+              "data-demo-load": demo.embedUrl,
+              "data-demo-title": title,
+              "data-demo-frame-label": ui.demoFrameTitle,
+            },
+            ui.demoLoad,
+          ),
+        )
+      : null,
+    demo.dataNote?.[lang]
+      ? h("p", { className: "project-demo-data-note" }, demo.dataNote[lang])
+      : null,
+  );
+}
+
+function ProjectGallery({ current, lang, entry, ui }) {
+  const items = entry.media.items;
+  const layout = entry.media.layout === "portrait" ? "portrait" : "landscape";
+  return h(
+    "div",
+    {
+      className: "gallery",
+      "data-gallery": "",
+      "data-layout": layout,
+      "data-gallery-zoom-label": ui.galleryZoom,
+      "data-gallery-close-label": ui.galleryClose,
+      "data-gallery-prev-label": ui.galleryPrev,
+      "data-gallery-next-label": ui.galleryNext,
+    },
+    h(
+      "div",
+      { className: "gallery-head" },
+      h("p", { className: "kicker" }, ui.projectPreview),
+      entry.media.note?.[lang]
+        ? h("p", { className: "gallery-note" }, entry.media.note[lang])
+        : null,
+    ),
+    h(
+      "div",
+      { className: "gallery-viewport", "data-gallery-viewport": "" },
+      ...items.map((item, index) =>
+        h(
+          "figure",
+          {
+            key: item.src,
+            className: "gallery-slide",
+            "data-gallery-slide": "",
+            "data-index": index,
+            hidden: index !== 0,
+          },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "gallery-zoom",
+              "data-gallery-zoom": "",
+              "aria-label": `${ui.galleryZoom} — ${item.caption[lang]}`,
+            },
+            h("img", {
+              src: asset(current, item.src),
+              alt: item.alt[lang],
+              decoding: "async",
+              loading: index === 0 ? "eager" : "lazy",
+            }),
+          ),
+          h(
+            "figcaption",
+            { className: "gallery-caption" },
+            h(
+              "span",
+              { className: "gallery-caption-index" },
+              `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`,
+            ),
+            h("span", null, item.caption[lang]),
+          ),
+        ),
+      ),
+    ),
+    items.length > 1
+      ? h(
+          "div",
+          { className: "gallery-controls", "data-gallery-controls": "" },
+          h(
+            "div",
+            { className: "gallery-bar" },
+            h(
+              "p",
+              { className: "gallery-count", "data-gallery-count": "", "aria-live": "polite" },
+              `01 / ${String(items.length).padStart(2, "0")}`,
+            ),
+            h("p", { className: "gallery-hint" }, ui.galleryZoomHint),
+            h(
+              "div",
+              { className: "gallery-nav" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "gallery-arrow",
+                  "data-gallery-prev": "",
+                  "aria-label": ui.galleryPrev,
+                },
+                "←",
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "gallery-arrow",
+                  "data-gallery-next": "",
+                  "aria-label": ui.galleryNext,
+                },
+                "→",
+              ),
+            ),
+          ),
+          h(
+            "div",
+            { className: "gallery-thumbs", role: "group", "aria-label": ui.galleryLabel },
+            ...items.map((item, index) =>
+              h(
+                "button",
+                {
+                  key: item.src,
+                  type: "button",
+                  className: "gallery-thumb",
+                  "data-gallery-thumb": "",
+                  "data-index": index,
+                  "aria-pressed": index === 0 ? "true" : "false",
+                  "aria-label": `${ui.galleryView} ${index + 1} — ${item.caption[lang]}`,
+                },
+                h("img", {
+                  src: asset(current, item.src),
+                  alt: "",
+                  loading: "lazy",
+                  decoding: "async",
+                }),
+              ),
+            ),
+          ),
+        )
+      : null,
+  );
+}
+
+function ProjectMedia({ current, lang, entry }) {
+  const ui = site.ui[lang];
+  if (!entry.media?.items?.length && !entry.demo) return null;
+  return h(
+    "section",
+    { className: "project-media", "aria-label": ui.projectPreview },
+    entry.demo ? h(ProjectDemo, { lang, entry, ui }) : null,
+    entry.media?.items?.length
+      ? h(ProjectGallery, { current, lang, entry, ui })
+      : null,
+  );
+}
+
 export function EntryPage({ current, lang, entry, embedded = false }) {
   const ui = site.ui[lang];
   const data = entry[lang];
@@ -1027,6 +1218,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         h(EntryMeta, { entry, lang, ui }),
       ),
     ),
+    embedded ? null : h(ProjectMedia, { current, lang, entry }),
     h(
       "div",
       { className: "entry-layout" },

@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.3 — owner review and deployment approval pending** |
-| Last updated | 2026-12-08 |
+| Status | **Implemented v0.4 — owner review and deployment approval pending** |
+| Last updated | 2026-12-29 |
 | Source of project facts | `content/site.mjs` + owner answers in `MISSING_INFORMATION.md` |
 | Rule | No unverified fact is published; unresolved items are omitted rather than invented |
 
@@ -264,8 +264,10 @@ Review gates:
 
 ## 10. Open content questions
 
-1. Should a sanitized downloadable PDF also be generated from the online CV?
-2. Should Pass'Tranquille, a separate ECG entry, Sante_Front or `projet_fin` be added later?
-3. Should the research page keep its construction/maintenance notice?
-4. Final approval of FR/EN copy, especially the anonymized 2026 experience wording.
-5. Hosting provider, domain and deployment authorization.
+1. Sign off Pass'Tranquille and TAM (added non-featured in ADR-022), including TAM public naming/association scope and contribution wording.
+2. Sign off updated Hifz MVP copy and the four screenshot galleries/captions (ADR-021).
+3. Sign off on the anonymized 2026 experience wording and final FR/EN copy.
+4. Should a separate ECG entry, Sante_Front or `projet_fin` be added later? (deferred)
+5. Should any project get an authorized public interactive demo URL? (none configured; ADR-019)
+6. Should the research page keep its construction/maintenance notice?
+7. Vercel configuration, domain and explicit production deployment authorization (ADR-020).

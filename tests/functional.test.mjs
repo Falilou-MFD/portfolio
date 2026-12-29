@@ -38,7 +38,7 @@ test("CV pages contain download links and no removed CV note", async () => {
 
 test("no update date is rendered anywhere but location remains", async () => {
   const pages = (await walk(dist)).filter((file) => file.endsWith(".html"));
-  assert.equal(pages.length, 29);
+  assert.equal(pages.length, 33);
   for (const file of pages) {
     const page = await readFile(file, "utf8");
     assert.doesNotMatch(page, /Mis à jour le/, file);
@@ -87,6 +87,26 @@ test("project filter UI is present and research is not a project card", async ()
   assert.match(fr, /data-filter="all"/);
   assert.match(fr, /data-filter="academic"/);
   assert.doesNotMatch(fr, /data-project-card[^>]*data-kind="research"/);
+});
+
+test("project pages render accessible screenshot galleries", async () => {
+  const cases = [
+    ["fr/projects/sangconnect/index.html", "Accueil — recherche des banques"],
+    ["en/projects/hifz/index.html", "Guided session"],
+    ["fr/projects/pass-tranquille/index.html", "Accueil desktop"],
+    ["en/projects/tam/index.html", "Audit log"],
+  ];
+  for (const [file, caption] of cases) {
+    const page = await html(file);
+    assert.match(page, /data-gallery=""/, file);
+    assert.match(page, /class="gallery-viewport"/, file);
+    assert.ok(page.includes(caption), `${file} missing caption: ${caption}`);
+    assert.match(page, /data-gallery-thumb=""/, file);
+    assert.match(page, /data-gallery-zoom=""/, file);
+    assert.match(page, /loading="lazy"/, file);
+  }
+  const noMedia = await html("fr/projects/data-lab/index.html");
+  assert.doesNotMatch(noMedia, /data-gallery=/);
 });
 
 test("no original CV PDF name leaks into HTML", async () => {

@@ -26,7 +26,7 @@ test("href produces relative links", () => {
 });
 
 test("content source has required structure", () => {
-  assert.equal(site.entries.length, 8);
+  assert.equal(site.entries.length, 10);
   assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
   assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
   assert.equal(site.location.fr, "Dakar, Sénégal");
@@ -39,6 +39,27 @@ test("content source has required structure", () => {
     if (entry.period) {
       assert.ok(entry.period.fr?.trim(), `${entry.slug} missing fr period`);
       assert.ok(entry.period.en?.trim(), `${entry.slug} missing en period`);
+    }
+  }
+});
+
+test("projects expose localized screenshot media", () => {
+  const withMedia = site.entries.filter((entry) => entry.media);
+  assert.deepEqual(
+    withMedia.map((entry) => entry.slug).sort(),
+    ["hifz", "pass-tranquille", "sangconnect", "tam"],
+  );
+  for (const entry of withMedia) {
+    assert.ok(["landscape", "portrait"].includes(entry.media.layout), entry.slug);
+    assert.ok(entry.media.note.fr.trim(), `${entry.slug} missing fr media note`);
+    assert.ok(entry.media.note.en.trim(), `${entry.slug} missing en media note`);
+    assert.ok(entry.media.items.length >= 3, `${entry.slug} needs at least 3 screenshots`);
+    for (const item of entry.media.items) {
+      assert.match(item.src, /^projects\/[a-z0-9-]+\/[a-z0-9._-]+\.png$/);
+      for (const lang of ["fr", "en"]) {
+        assert.ok(item.alt[lang].trim(), `${entry.slug} ${lang} alt missing`);
+        assert.ok(item.caption[lang].trim(), `${entry.slug} ${lang} caption missing`);
+      }
     }
   }
 });

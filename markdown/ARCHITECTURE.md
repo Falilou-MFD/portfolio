@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.3 — React SSR static generator** |
-| Last updated | 2026-12-08 |
-| Technical stack | React 18 (`react-dom/server`) → static HTML in `dist/` |
+| Document status | **Implemented v0.4 — React SSR static generator, media galleries; owner review pending** |
+| Last updated | 2026-12-29 |
+| Technical stack | React 19 (`react-dom/server`) → static HTML in `dist/` |
 | Source of truth | `content/site.mjs` |
-| Deployment | Static hosting; provider not yet chosen |
+| Deployment | Static hosting; Netlify temporary staging, Vercel final target (ADR-020 proposed) |
 
 ---
 
@@ -14,11 +14,11 @@
 
 1. **Content is the source of truth.** All editorial facts, UI strings, education, skills and entries live in `content/site.mjs`.
 2. **One record, two languages.** Every entry contains `fr` and `en` blocks; the check script rejects key drift.
-3. **Static-first.** The site has eight curated entries and no runtime data. It is generated to plain HTML/CSS/JS.
+3. **Static-first.** The site has ten curated entries and no runtime data. It is generated to plain HTML/CSS/JS.
 4. **No client router.** Every route is a real HTML file, so deep links, SEO and `file://` previews work without JavaScript.
 5. **Confidentiality is a field.** The March–December 2026 experience is flagged `confidential` and rendered with a restricted notice.
-6. **Evidence before presentation.** No metric, screenshot or technology is published unless verified, owner-confirmed or explicitly limited.
-7. **Progressive enhancement.** Navigation, content and CV print work without JavaScript; JavaScript only adds theme, filters and mailto composition.
+6. **Evidence before presentation.** No metric, screenshot or technology is published unless verified, owner-confirmed or explicitly limited. Screenshot captions state whether images come from a local run, repository capture or demo dataset.
+7. **Progressive enhancement.** Navigation, content, first gallery image and CV print work without JavaScript; JavaScript adds theme, filters, gallery switching/lightbox, click-to-load demos and mailto composition.
 
 ---
 
@@ -28,12 +28,14 @@
 /                                  root language redirect
 ├── /fr/                           French home
 ├── /en/                           English home
-├── /fr/projects/                  project index (5 projects)
+├── /fr/projects/                  project index (7 projects)
 │   ├── /fr/projects/sangconnect/
 │   ├── /fr/projects/woyofal-xam-xam/
 │   ├── /fr/projects/data-lab/
 │   ├── /fr/projects/covid-19-dashboard/
-│   └── /fr/projects/hifz/
+│   ├── /fr/projects/hifz/
+│   ├── /fr/projects/pass-tranquille/
+│   └── /fr/projects/tam/
 ├── /fr/experience/                experience index (2 entries)
 │   ├── /fr/experience/professional-experience/   anonymized Mar–Dec 2026
 │   └── /fr/experience/sar-business-intelligence/ SAR, Aug 2025
@@ -44,7 +46,7 @@
 └── /en/...                        English counterpart of every route
 ```
 
-`src/routes.mjs` is the single route helper. Every internal link is generated relatively, so the same build works at a domain root or in a sub-directory.
+`src/routes.mjs` is the single route helper. Every internal link is generated relatively, so the same build works at a domain root or in a sub-directory. The build emits 33 HTML pages: 7 localized index/CV pages + 9 entry detail pages per language (the research entry shares `/research/`), plus the root redirect.
 
 ---
 
@@ -67,14 +69,15 @@ scripts/serve.mjs               local static preview on :8080
 
 | File | Responsibility |
 |---|---|
-| `content/site.mjs` | Identity, profiles, UI dictionaries, filters, hero facts, education, skills, languages, eight entries |
+| `content/site.mjs` | Identity, profiles, UI dictionaries, filters, hero facts, education, skills, languages, ten entries, media and optional demo metadata |
 | `src/routes.mjs` | Route builders, `routeFor`, relative `href`, asset paths |
-| `src/components.mjs` | Layout, header, footer, home, indexes, detail pages, research, CV, root redirect |
-| `scripts/build.mjs` | Deletes `dist/`, copies `public/`, renders 29 HTML pages |
-| `scripts/check.mjs` | Build verification; exits non-zero on failure |
+| `src/components.mjs` | Layout, header, footer, home, indexes, detail pages, project media/gallery/demo, research, CV, root redirect |
+| `scripts/build.mjs` | Deletes `dist/`, copies `public/`, renders 33 HTML pages |
+| `scripts/check.mjs` | Build verification; exits non-zero on failure (including media/caption/demo validation) |
 | `scripts/serve.mjs` | Dependency-free static server for review |
-| `public/assets/styles.css` | Design tokens, layout, components, dark mode, print |
-| `public/assets/app.js` | Theme persistence, project filters, mailto form, CV print |
+| `public/assets/styles.css` | Design tokens, layout, components, gallery/lightbox, demo frame, dark mode, print |
+| `public/assets/app.js` | Theme persistence, project filters, gallery/lightbox, click-to-load iframe demo, mailto form, CV print |
+| `public/assets/projects/` | Project screenshots grouped by slug (SangConnect, Hifz, Pass'Tranquille, TAM) |
 | `public/assets/favicon.svg` | Site icon |
 
 ---
@@ -99,6 +102,22 @@ Each entry is shaped roughly as:
   confidential: true | false,
   links: [{ label: "...", url: "https://..." }],
   notice: { fr: "...", en: "..." } | undefined,
+  media: {
+    layout: "landscape" | "portrait",
+    note: { fr: "...", en: "..." },
+    items: [{
+      src: "projects/<slug>/<file>.png",
+      alt: { fr: "...", en: "..." },
+      caption: { fr: "...", en: "..." }
+    }]
+  } | undefined,
+  demo: {
+    embedUrl: "https://...",
+    externalUrl: "https://...",
+    title: { fr: "...", en: "..." },
+    note: { fr: "...", en: "..." },
+    dataNote: { fr: "...", en: "..." }
+  } | undefined,
   fr: {
     title, tagline, summary,
     context: string | string[],
@@ -120,6 +139,9 @@ Each entry is shaped roughly as:
 - `links` are omitted when no safe public artifact exists.
 - `confidential: true` renders a strict notice and forbids identifying details.
 - Research entries are never rendered as shipped products or publications.
+- Screenshots require FR/EN alt text, localized captions, a source/data note and a checked local asset; app captures must be labelled as synthetic/demo data where applicable.
+- Optional demo URLs must use HTTPS, load only after an explicit click, and remain absent until an owner-authorized public app exists.
+- No embedded artifact may expose confidential employer/client data or imply source-code concealment (client code is inspectable).
 
 ---
 
@@ -144,10 +166,12 @@ No silent fallback: a missing translation is treated as a build defect.
 - Semantic landmarks: `header`, `nav`, `main#main`, `footer`, one `h1` per page.
 - Skip link, visible focus ring, minimum 40–46 px interactive targets.
 - Theme toggle exposes `aria-pressed`; filters expose `aria-pressed`; current nav uses `aria-current="page"`.
+- Gallery thumbnails expose `aria-pressed`, captions are associated with images, arrows/zoom controls have localized labels, and the lightbox uses a native `<dialog>` with keyboard arrows and Escape; without JavaScript the first image/caption remains visible.
+- Demo frames load only on button activation; the button carries localized labels and the iframe receives a title and `sandbox` attributes.
 - Dark mode follows `prefers-color-scheme` unless the visitor chooses a stored theme.
 - `prefers-reduced-motion` disables smooth scrolling.
 - Responsive breakpoints: 1080, 900, 720, 520 px.
-- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on 16 representative FR/EN routes.
+- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on 16 representative FR/EN routes; gallery layouts checked at mobile and desktop, including dark mode and lightbox.
 - Lighthouse accessibility, best practices and SEO: 100/100/100 on the FR home and FR CV.
 
 ---
@@ -156,12 +180,12 @@ No silent fallback: a missing translation is treated as a build defect.
 
 | Command | Scope |
 |---|---|
-| `npm run test` | Build followed by 16 unit, integration and functional tests (Node test runner, no extra dependency) |
+| `npm run test` | Build followed by 18 unit, integration and functional tests (Node test runner, no extra dependency) |
 | `npm run test:preview` | Verifies `--preview` adds `noindex, nofollow` and the normal build removes it |
 | `npm run test:load` | 10-second load test on the local server, 25 concurrent clients, thresholds on error rate and throughput |
 | `npm run test:all` | Runs unit/integration/functional, preview and load checks |
 
-The suite covers route helpers, bilingual content shape, confidentiality, generated page count, local assets, localized periods, download links, mailto form and PDF leaks. The load test uses `fetch` against `scripts/serve.mjs` and reports p50/p95/p99 latency.
+The suite covers route helpers, bilingual content shape, confidentiality, generated page count, local assets, localized periods, download links, mailto form, PDF leaks, gallery markup/media metadata and caption/alt presence. The load test uses `fetch` against `scripts/serve.mjs` and reports p50/p95/p99 latency.
 
 ---
 
@@ -176,6 +200,8 @@ The suite covers route helpers, bilingual content shape, confidentiality, genera
 | Third-party trademarks | Text only, no logos; Woyofal disclaimer |
 | Contact form | No backend; builds a `mailto:` URL locally |
 | Repository leaks | Audit remains internal; no risky repository linked |
+| Project screenshots | Stored under `public/assets/projects/<slug>/`; local captures use synthetic/demo data and repo captures retain their provenance note |
+| Demo embeds | Disabled by default (no `demo.embedUrl` configured); HTTPS-only, click-to-load, sandboxed iframe; no confidential data; client JS is inspectable, not a security boundary |
 | Sensitive strings | `scripts/check.mjs` scans generated HTML for selected leaks |
 
 `public/assets/cv/` contains only `CV_Mouhamadou_Falilou_DIAGNE_FR.pdf` and `CV_Mouhamadou_Falilou_DIAGNE_EN.pdf`. Do not add the original PDFs. Regenerate both files from `/fr/cv/` and `/en/cv/` with Chromium print-to-PDF after any CV content change.
@@ -218,17 +244,19 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 
 1. Final domain and explicit production deployment authorization on Vercel.
 2. Final owner sign-off on FR/EN copy and the anonymized experience.
-3. Interactive demo scope per project and chosen implementation (ADR-019).
-4. Whether optional projects (Pass'Tranquille, separate ECG entry) should be added later.
+3. Owner sign-off on the Pass'Tranquille, TAM and updated Hifz contributions/status wording.
+4. Whether a public demo deployment is authorized for any project (none configured yet).
+5. Whether optional projects (separate ECG entry, Sante_Front, `projet_fin`) should be added later.
 
 ---
 
-## 12. Interactive demos (planned)
+## 12. Project media and interactive demos
 
-Planned per ADR-019, not implemented:
+Implemented per the media system and ADR-019/ADR-021:
 
-- A `demo` field on validated entries, with FR/EN labels and a clear "synthetic data" notice.
-- Preferred first implementation: a locally compiled, minified bundle in `public/demos/<slug>/`, served inside an isolated iframe. No source map and no readable source in the public repository.
-- Alternative: iframe of an already-public, owner-authorized external app. No GitHub/Hugging Face resource is created or modified without approval.
-- Serverless function only when logic or data must genuinely remain server-side.
-- Client-side code is never treated as a security boundary; confidential data and code remain unpublished.
+- A `media` block on selected entries carries `layout` (`landscape` or `portrait`), provenance note and a list of localized screenshots (path, alt, caption). The build renders a gallery above the entry body, with first-image/no-JS fallback and JS-enhanced switching, thumbnails, arrows, counter and native `<dialog>` lightbox.
+- Current galleries: SangConnect (3 captures, local app with synthetic demo data), Hifz (5 portrait captures, local Flutter web build and bundled corpus), Pass'Tranquille (4 repo-supplied captures, unofficial demonstration network), TAM (4 captures, local app with demo data).
+- A `demo` block supports an optional click-to-load iframe (`embedUrl`) and an external link (`externalUrl`), with localized labels and a data note. No demo URL is configured because no public deployment is authorized.
+- The iframe is created only on click with `sandbox`, `referrerpolicy` and lazy loading; this is an isolation precaution, not a claim that client code can be hidden. A demo must never include confidential data or code.
+- No GitHub/Hugging Face resource is created or modified (ADR-008). A serverless function would only be considered if logic/data must genuinely stay server-side.
+- The gallery/demo implementation does not yet include a locally compiled minified bundle; that remains an option if the owner authorizes a self-hosted synthetic demo later.

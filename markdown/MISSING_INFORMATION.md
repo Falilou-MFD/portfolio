@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | **Owner answers integrated — final review and deployment approval pending** |
-| Last updated | 2026-12-08 (v0.3 — implementation state) |
+| Last updated | 2026-12-29 (v0.4 — media galleries and new entries) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages, but the original PDFs contain confidential information; the public implementation therefore uses sanitized online CVs at `/fr/cv/` and `/en/cv/`, and does not publish the original PDFs. A downloadable sanitized PDF remains an owner decision.
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021); new entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
 
 ---
 
@@ -111,11 +111,11 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 | ID | Priority | Missing information | Impact if unresolved | Owner response |
 |---|---|---|---|---|
 | HZ-01 | **P0** | What is the application's purpose? (Do not assume from the name.) | No description possible | To help me to learn, revise and recite Quran!
-| HZ-02 | **P0** | Current progress: what works today? | Cannot calibrate "in progress" | I can read and listen to the Quran |
+| HZ-02 | **P0** | Current progress: what works today? | Cannot calibrate "in progress" | Initial owner answer: "I can read and listen to the Quran". **Update 2026-12-29:** public repo shows a later MVP (library, reading, guided sessions, evaluation, tracking; audio/sync/group modes absent; local web build cannot save a passage). Copy updated pending owner sign-off. |
 | HZ-03 | **P0** | Should the project appear publicly before a usable demo exists? | Include / defer decision | If I can add in progess yes ! |
 | HZ-04 | **P1** | Flutter/Dart versions, packages, target platforms | Stack accuracy | I don't remember exactly
 | HZ-05 | **P1** | Start date and roadmap | Timeline | Two months ago, not a specific roadmap was defined
-| HZ-06 | **P2** | 1–2 screenshots with mock data | Media | I'll provide them |
+| HZ-06 | **P2** | 1–2 screenshots with mock data | Media | Implemented 2026-12-29: 5 captures from the local Flutter web build with bundled corpus; pending owner approval |
 
 ---
 
@@ -184,16 +184,18 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ---
 
-## 11. Optional projects (not in the validated entries)
+## 11. Optional projects and newly added entries
 
-| ID | Priority | Question | Impact |Owner response |
+| ID | Priority | Question | Impact | Owner response / status |
 |---|---|---|---|---|
-| OP-01 | **P1** | Add Pass'Tranquille as an 8th project? | Strong candidate |  Yes
-| OP-02 | **P1** | If yes: hackathon/course context, data provenance, team role | Content accuracy |Course, generated while observing |
-| OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | Yes, but i have to improve and finalize it  |
-| OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | Non
-| OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes
-| OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, its was my first year's final project
+| OP-01 | **P1** | Add Pass'Tranquille as an additional project? | Strong candidate | Yes — **added 2026-12-29** as a non-featured entry (ADR-022); contribution/status copy and captures await owner sign-off |
+| OP-02 | **P1** | If yes: hackathon/course context, data provenance, team role | Content accuracy | Owner: "Course, generated while observing". Portfolio treats it as a course project on an unofficial demonstration network with generated/illustrative data. Personal contribution wording (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React interface) is drafted from the public repository and needs owner confirmation. |
+| OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | Yes, but owner must improve/finalize it first — not added |
+| OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | No |
+| OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes, deferred |
+| OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, first-year final project — deferred pending cleanup |
+| OP-07 | **P1** | Add TAM and confirm its public naming, association scope, role/contribution, and status? | New public repo | **Added 2026-12-29** as non-featured prototype in development (ADR-022) from public repository evidence and a local demo run. Owner must confirm the association name/scope and that the described contribution is accurate. |
+| OP-08 | **P1** | Authorize a public app URL for an interactive demo? | ADR-019 | None currently authorized/deployed; support exists but no `embedUrl` is configured. |
 
 ---
 
@@ -213,6 +215,8 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 | SEC-08 | **P2** | Add descriptions, topics and screenshots to flagship repositories | SangConnect, Woyofal, ECG |
 | SEC-09 | **P2** | Remove `__pycache__`, `.pyc`, `venv` from git tracking | Multiple |
 | SEC-10 | **P2** | Verify scraping terms of service before publishing raw datasets | `scraper`, `my_data_app` |
+| SEC-11 | **P1** | Review/remove the tracked `.env` file from the repository and rotate any credentials if present; do not copy its contents into the portfolio | `TAM` | Not modified (ADR-008); no values exposed |
+| SEC-12 | **P1** | Review test-account credentials in `COMPTES_TEST.md` before any public deployment or portfolio link expansion; change credentials and consider removing the file from history | `SangConnect_bis` | Not modified (ADR-008); no values exposed |
 
 ---
 
@@ -234,36 +238,34 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 |---|---|
 | Frontend framework | Must follow content validation |
 | Hosting provider | Depends on framework and domain |
-| CMS | Not needed for 8 static entries |
+| CMS | Not needed for 10 static entries |
 | Analytics | Privacy decision, not requested |
 | Blog | Out of scope |
-| Dark mode | Design not chosen |
+| Dark mode | Implemented |
+
+### Added since the original open items (2026-12-29)
+
+- Project media/galleries (ADR-021): implemented, owner approval pending.
+- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public URL authorized.
+- Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
+- TAM and `SangConnect_bis` repository hygiene findings (SEC-11/SEC-12): flagged, untouched.
 
 ---
 
 ## 15. Review checklist for the owner
 
-### Blocking (must answer before implementation)
+### Final review before launch (initial implementation answers are integrated)
 
-- [ ] G-01, G-02, G-03, G-04, G-05
-- [ ] SC-01 → SC-04
-- [ ] CV-01 → CV-04
-- [ ] WX-01 → WX-03
-- [ ] HZ-01 → HZ-03
-- [ ] PE-01 → PE-05
-- [ ] SAR-01 → SAR-05
-- [ ] DL-01 → DL-03
-- [ ] RI-01, RI-02
-- [ ] Confirm no fabrication policy (ADR-003)
-
-### Before launch
-
-- [ ] P1 items answered or waived
-- [ ] Security actions completed for any repository that will be linked
-- [ ] Media approved with alt text
-- [ ] FR and EN final review
-- [ ] Link check
-- [ ] Confidentiality sign-off
+- [ ] Review FR/EN copy for all 10 entries
+- [ ] Sign off Pass'Tranquille contribution/status wording and data note
+- [ ] Sign off TAM public naming/association scope, role/contribution and status
+- [ ] Sign off updated Hifz MVP wording and gallery captions
+- [ ] Approve all four screenshot galleries/notes (ADR-021)
+- [ ] Decide whether any interactive demo URL is authorized (ADR-019)
+- [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
+- [ ] Re-run Lighthouse/overflow checks after media changes if desired
+- [ ] Confirm no-fabrication and confidentiality sign-off (ADR-003/ADR-004)
+- [ ] Explicit final deployment authorization and Vercel configuration (ADR-020)
 
 ---
 
@@ -272,8 +274,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 - No repository was created, edited, archived, renamed, or deleted.
 - No public profile was modified.
 - No Space, model, or dataset was created.
-- No frontend code was written.
+- No frontend code was written during the initial content/audit phase (implementation began only after owner authorization).
 - No metric, award, dataset, or technology was invented.
 - No confidential professional detail was requested beyond what the owner volunteers.
 - No professional experience was turned into an expertise claim.
-- No frontend code was written.

@@ -39,7 +39,7 @@ async function walk(dir) {
 
 uiKeySets(site.ui);
 
-if (site.entries.length !== 8) errors.push(`Expected 8 entries, found ${site.entries.length}`);
+if (site.entries.length !== 10) errors.push(`Expected 10 entries, found ${site.entries.length}`);
 
 for (const entry of site.entries) {
   if (!localizedKeys(entry)) errors.push(`${entry.slug}: FR/EN block keys differ`);
@@ -61,6 +61,44 @@ for (const entry of site.entries) {
   }
   for (const link of entry.links || []) {
     if (!/^https:\/\//.test(link.url)) errors.push(`${entry.slug}: non-HTTPS link ${link.url}`);
+  }
+  if (entry.media) {
+    const media = entry.media;
+    if (!["landscape", "portrait"].includes(media.layout)) {
+      errors.push(`${entry.slug}: media.layout must be landscape or portrait`);
+    }
+    if (!media.note?.fr?.trim() || !media.note?.en?.trim()) {
+      errors.push(`${entry.slug}: media.note must provide FR and EN text`);
+    }
+    if (!Array.isArray(media.items) || !media.items.length) {
+      errors.push(`${entry.slug}: media.items must be a non-empty array`);
+    }
+    for (const [index, item] of (media.items || []).entries()) {
+      const label = `${entry.slug}: media item ${index + 1}`;
+      if (!/^projects\/[a-z0-9-]+\/[a-z0-9._-]+\.(png|jpe?g|webp)$/i.test(item.src || "")) {
+        errors.push(`${label}: invalid src ${item.src}`);
+      }
+      for (const lang of ["fr", "en"]) {
+        if (!item.alt?.[lang]?.trim()) errors.push(`${label}: missing ${lang} alt`);
+        if (!item.caption?.[lang]?.trim()) errors.push(`${label}: missing ${lang} caption`);
+      }
+      if (item.src) {
+        const assetPath = path.join(dist, "assets", item.src);
+        const exists = await readFile(assetPath).then(() => true).catch(() => false);
+        if (!exists) errors.push(`${label}: missing asset ${item.src}`);
+      }
+    }
+  }
+  if (entry.demo) {
+    const demo = entry.demo;
+    if (!demo.embedUrl && !demo.externalUrl) {
+      errors.push(`${entry.slug}: demo requires embedUrl or externalUrl`);
+    }
+    for (const key of ["embedUrl", "externalUrl"]) {
+      if (demo[key] && !/^https:\/\//.test(demo[key])) {
+        errors.push(`${entry.slug}: demo.${key} must use HTTPS`);
+      }
+    }
   }
 }
 
@@ -163,6 +201,12 @@ for (const file of files) {
     const target = path.resolve(path.dirname(file), href);
     const exists = await readFile(target).then(() => true).catch(() => false);
     if (!exists) errors.push(`${relative}: broken local link ${href}`);
+  }
+  const sources = [...html.matchAll(/<img\b[^>]*\bsrc="(\.[^"#?]+)"/g)].map((match) => match[1]);
+  for (const src of sources) {
+    const target = path.resolve(path.dirname(file), src);
+    const exists = await readFile(target).then(() => true).catch(() => false);
+    if (!exists) errors.push(`${relative}: broken local image ${src}`);
   }
 }
 

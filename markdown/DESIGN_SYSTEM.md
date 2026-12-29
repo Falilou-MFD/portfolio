@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.3 — based on the owner-supplied design references** |
-| Last updated | 2026-12-08 |
+| Document status | **Implemented v0.4 — based on the owner-supplied design references; galleries added** |
+| Last updated | 2026-12-29 |
 | Source references | `design/design-spec.html`, `design/Falilou_MFD - Portfolio UI.html` |
 | Implementation | `public/assets/styles.css`, `src/components.mjs` |
 
@@ -21,7 +21,7 @@ Principles:
 2. Status and confidentiality must be readable at a glance.
 3. FR and EN share the same component structure.
 4. Dark mode, keyboard access and print are first-class.
-5. No invented metrics, screenshots or third-party logos.
+5. No invented metrics, screenshots or third-party logos; approved screenshots carry provenance and demo-data notes.
 
 ---
 
@@ -89,6 +89,9 @@ Status is always expressed with text, never color alone.
 | `Timeline` | Period / title / place, used for education and CV |
 | `SkillGroup` | Category title + tag list |
 | `EntryHeader` | Title, tagline, badges, period/domain/year facts |
+| `ProjectMedia` | Wrapper rendering optional demo + gallery between entry header and detail layout; absent when no media/demo |
+| `ProjectGallery` | 16:10 or portrait matte viewport, caption with index, arrows/counter/hint, thumbnail strip, zoom button; controls/navigation appear only after JS enhancement |
+| `ProjectDemo` | Optional click-to-load iframe frame with localized title/note and external-link action; no URL configured |
 | `EntryBody` | Context, contribution, approach, stack, results, limits, links |
 | `ConfidentialityNotice` | Warning-coloured aside; organisation, project, data and identifiers withheld |
 | `ContactForm` | Name, email, subject, message; opens `mailto:` with pre-filled body |
@@ -102,6 +105,8 @@ Status is always expressed with text, never color alone.
 
 - Theme toggle stores `theme` in `localStorage`; otherwise follows `prefers-color-scheme`.
 - Project filters change `aria-pressed`, hide records with `hidden` and show an empty state.
+- Gallery thumbnails change `aria-pressed`, arrows/thumbnails switch one visible slide, count updates in an `aria-live` region, and clicking the image opens a native `<dialog>` lightbox with caption, prev/next, Escape close and backdrop click close; keyboard arrows navigate while gallery focus is active. Without JS, the first image and caption remain visible.
+- Optional demo iframe is created only after clicking the localized load button; it receives a title, lazy loading, `sandbox` and referrer policy.
 - Contact form prevents default submit and prepares a `mailto:` URL.
 - CV “Print / PDF” calls `window.print()`.
 - All interactive targets are at least 40–46 px; primary buttons are 46 px.
@@ -112,17 +117,17 @@ Status is always expressed with text, never color alone.
 
 ## 7. Accessibility verification
 
-- Lighthouse accessibility, best practices and SEO: **100 / 100 / 100** on FR home and FR CV.
+- Lighthouse accessibility, best practices and SEO: **100 / 100 / 100** on FR home and FR CV (baseline before media additions; not rerun after galleries).
 - One `h1` per page, semantic landmarks, correct `lang`, `hreflang` alternates.
 - Accessible names include visible labels (brand and language switch fixes applied).
-- Dark mode contrast checked by Lighthouse; text badges avoid colour-only status.
-- No horizontal scroll at 320 px.
+- Gallery images have localized alt text; controls/thumbs/lightbox buttons have localized accessible labels.
+- Dark mode contrast checked by Lighthouse; text badges avoid colour-only status; gallery matte and lightbox adapt to dark tokens.
+- No horizontal scroll at 320 px or on new gallery pages at 320/390/768/1440 px.
 
 ---
 
 ## 8. Print
 
-- Header, footer, navigation actions, filters and theme controls are hidden.
+- Header, footer, navigation actions, filters, gallery/demo blocks and theme controls are hidden.
 - Bands lose backgrounds and padding; the CV is constrained only by paper width.
 - CV sections, entries, projects and notices avoid page breaks inside blocks.
-- The CV page explicitly states why the original PDF is not published.

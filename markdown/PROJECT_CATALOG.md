@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | **Reference v0.3 — implemented content lives in `content/site.mjs`; final owner review pending** |
-| Last updated | 2026-12-08 |
+| Status | **Historical reference v0.4 — implemented content lives in `content/site.mjs`; final owner review pending** |
+| Last updated | 2026-12-29 |
 | Languages | French (canonical) + English equivalent |
 | Rule | No metric, award, dataset or technology is published unless verified or explicitly marked TODO |
 
-> The generated site now reads from `content/site.mjs`. This catalog remains the detailed review artifact and source trace; if a wording detail differs, `content/site.mjs` is what is actually rendered.
+> The generated site reads from `content/site.mjs`. This catalog preserves the initial 8-entry content review/source trace and has **not** been rewritten for the 2026-12-29 additions (Pass'Tranquille, TAM, updated Hifz scope, galleries). Where details differ, `content/site.mjs` is what is actually rendered; see `PROJECT_STATUS.md`, `REPOSITORY_AUDIT.md` §12 and ADR-021/022.
 
 ## How to read this document
 

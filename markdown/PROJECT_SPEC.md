@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.3 — owner review and deployment approval pending** |
+| Document status | **Implemented v0.4 — owner review and deployment approval pending** |
 | Owner | Mouhamadou Falilou DIAGNE |
-| Last updated | 2026-12-08 |
-| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization |
+| Last updated | 2026-12-29 |
+| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, project screenshot galleries, optional demo mechanism, new entries pending sign-off |
 
 > This file records the specification and its implementation state. Requirements marked **TODO** or **PENDING** remain owner decisions; implemented items are reflected in `PROJECT_STATUS.md`.
 
@@ -28,11 +28,11 @@ The portfolio is **content-first**: implementation began only after the content 
 
 | ID | Objective | Success criterion |
 |---|---|---|
-| O1 | Present 8 curated entries: 6 project/positioning entries + 2 professional experiences | Each entry has FR + EN content, verified stack, explicit contribution, explicit status |
+| O1 | Present 10 curated entries: 7 projects + 1 research focus + 2 professional experiences | Each entry has FR + EN content, verified stack, explicit contribution, explicit status |
 | O2 | Avoid misrepresentation | No invented metrics, awards, datasets, results, or technologies |
 | O3 | Protect confidentiality | No confidential employer / client / internal project name, screenshot, data or architecture is published; the named SAR experience is limited to owner-approved public facts |
-| O4 | Provide traceable content | Every claim is either verified in a public source or marked TODO |
-| O5 | Deliver a static bilingual site | 29 generated pages, FR/EN parity, responsive layout and verified accessibility |
+| O4 | Provide traceable content | Every claim is either verified in a public source or marked TODO; screenshot galleries state their provenance/demo-data status |
+| O5 | Deliver a static bilingual site | 33 generated pages, FR/EN parity, responsive layout and verified accessibility |
 
 ## 3. Non-objectives
 
@@ -60,14 +60,16 @@ The portfolio distinguishes four natures: **professional experiences**, **person
 
 | # | Entry | Nature | Public evidence found |
 |---|---|---|---|
-| 1 | SangConnect | DIT Hackathon 2026 collective project (award) | GitHub repository (code), no award documentation |
-| 2 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | **None public** |
-| 3 | Woyofal Xam Xam | Academic prototype (prepaid electricity simulation) | GitHub repository `Projet_DevOPS_L3` |
-| 4 | Hifz | Personal Flutter application, in development | **None public** |
-| 5 | Professional Experience — Data & Reporting (anonymized) | Professional experience (confidential) | **None by design** |
-| 6 | Société Africaine de Raffinage (SAR) — Business Intelligence | Professional experience (1-month immersion, Aug 2025) | **None public** (owner-stated) |
-| 7 | Data Lab | Python data analysis / ML experiments | Hugging Face Spaces, `projet_ecg` repository |
-| 8 | Research Interests | Computational Health, Public Health, Epidemiology, AI in Healthcare, Health Data Science | No publications found |
+| 1 | SangConnect | DIT Hackathon 2026 collective project (award) | GitHub repository `SangConnect_bis` (code), no award documentation |
+| 2 | Woyofal Xam Xam | Academic prototype (prepaid electricity simulation) | GitHub repository `Projet_DevOPS_L3` |
+| 3 | Data Lab | Python data analysis / ML experiments | Hugging Face Spaces, `projet_ecg` repository |
+| 4 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | **None public** |
+| 5 | Hifz | Personal Flutter application, in development | Public repository + local Flutter web build (updated 2026-12-29) |
+| 6 | Pass'Tranquille | Academic/course prototype, unofficial demonstration network | Public repository + 4 repository captures; owner confirmed course/generated data; wording pending sign-off |
+| 7 | TAM — Touba Assistance Médicale | Personal prototype, in development | Public repository + local demo run; naming/role/status pending owner sign-off |
+| 8 | Professional Experience — Data & Reporting (anonymized) | Professional experience (confidential) | **None by design** |
+| 9 | Société Africaine de Raffinage (SAR) — Business Intelligence | Professional experience (1-month immersion, Aug 2025) | **None public** (owner-stated) |
+| 10 | Research Interests | Computational Health, Public Health, Epidemiology, AI in Healthcare, Health Data Science | No publications found |
 
 ### 5.1 Professional experiences (owner update, 2026-12-07)
 
@@ -104,6 +106,8 @@ Editorial position for the anonymized experience: role-level description of data
 | F11 | Filters by theme (Health, Data, Web, Mobile) | Could — implemented |
 | F12 | Dark mode | Could — implemented with persisted preference |
 | F13 | Experience section ordered most-recent first (Mar–Dec 2026, then Aug 2025) with organization/period/domain/summary/missions/tools per entry | Must |
+| F14 | Screenshot galleries with localized captions/alt, provenance/data notes, lightbox and no-JS fallback for projects with approved media | Should — implemented on 4 projects |
+| F15 | Optional click-to-load demo iframe only for an owner-authorized public HTTPS app, with localized label and data note | Could — mechanism implemented; no URL configured |
 
 ## 7. Status taxonomy (implemented)
 
@@ -140,13 +144,14 @@ A project may carry a **nature** and a **state**; e.g. Woyofal = `academic` + `p
 | `scripts/build.mjs` | Static generator |
 | `scripts/check.mjs` | Parity, link and leak checks |
 | `public/assets/styles.css` | Implemented design system |
-| `public/assets/app.js` | Theme, filters, mailto form, CV print |
+| `public/assets/app.js` | Theme, filters, galleries/lightbox, click-to-load demos, mailto form, CV print |
+| `public/assets/projects/` | Approved project screenshots grouped by slug |
 | `PROJECT_SPEC.md` | This document |
 | `ARCHITECTURE.md` | Implemented content and technical architecture |
 | `DESIGN_SYSTEM.md` | Implemented editorial design system |
 | `DECISIONS.md` | Decision log (ADR) |
 | `CONTENT_PLAN.md` | Editorial plan, page outlines, workflows |
-| `PROJECT_CATALOG.md` | Bilingual structured content for the 8 entries |
+| `PROJECT_CATALOG.md` | Historical bilingual structured content for the initial 8 entries (current source: `content/site.mjs`) |
 | `REPOSITORY_AUDIT.md` | GitHub + Hugging Face audit |
 | `TRANSLATION_STATUS.md` | FR/EN status and glossary |
 | `MISSING_INFORMATION.md` | Consolidated TODOs and blocking questions |
@@ -158,14 +163,18 @@ Deployment does **not** start until:
 
 - the owner reviews the generated site and finals FR/EN copy,
 - the owner approves the anonymized 2026 experience wording and generic tool list,
-- the owner approves the online CV and decides whether a sanitized downloadable PDF is needed,
-- the owner chooses the hosting provider and domain,
-- the owner gives explicit authorization to deploy.
+- the owner signs off the Pass'Tranquille, TAM and updated Hifz wording plus the four screenshot galleries (ADR-021/022),
+- the owner approves the online CV and sanitized downloadable PDFs (ADR-018),
+- the owner approves Vercel as final host, the domain, and explicitly authorizes deployment (ADR-020),
+- any interactive demo URL is separately authorized (ADR-019).
 
 ## 11. Open questions (summary)
 
-- Whether Pass'Tranquille, a separate ECG entry, Sante_Front or `projet_fin` should be added later.
-- Whether a sanitized downloadable PDF should be generated from the online CV.
+- Sign-off on Pass'Tranquille contribution/status wording and data note.
+- Sign-off on TAM public naming, association scope, role/contribution and status.
+- Sign-off on updated Hifz MVP wording and gallery captions.
+- Whether a separate ECG entry, Sante_Front or `projet_fin` should be added later.
+- Whether any project gets an authorized public demo URL (none configured).
 - Whether the research page keeps its construction/maintenance notice.
-- Final hosting provider and domain.
-- Final owner approval of all copy.
+- Final Vercel configuration and domain.
+- Final owner approval of all copy and media.
