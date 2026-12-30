@@ -26,7 +26,7 @@ test("href produces relative links", () => {
 });
 
 test("content source has required structure", () => {
-  assert.equal(site.entries.length, 10);
+  assert.equal(site.entries.length, 11);
   assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
   assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
   assert.equal(site.location.fr, "Dakar, Sénégal");
@@ -47,10 +47,11 @@ test("projects expose localized screenshot media", () => {
   const withMedia = site.entries.filter((entry) => entry.media);
   assert.deepEqual(
     withMedia.map((entry) => entry.slug).sort(),
-    ["covid-19-dashboard", "hifz", "pass-tranquille", "sangconnect", "tam"],
+    ["covid-19-dashboard", "ecg", "hifz", "pass-tranquille", "sangconnect", "tam"],
   );
   const expectedCounts = {
     "covid-19-dashboard": 14,
+    ecg: 6,
     hifz: 12,
     "pass-tranquille": 14,
     sangconnect: 15,
@@ -112,4 +113,32 @@ test("project section naming and public COVID links are aligned", () => {
   assert.equal(covid.media.layout, "landscape");
   assert.match(covid.media.note.fr, /shinyapps\.io/);
   assert.match(covid.media.note.en, /shinyapps\.io/);
+});
+
+test("ECG entry is non-featured and reports verified V2 results only", () => {
+  const ecg = site.entries.find((entry) => entry.slug === "ecg");
+  assert.ok(ecg, "ECG entry exists");
+  assert.equal(ecg.type, "project");
+  assert.equal(ecg.featured, false);
+  assert.deepEqual(ecg.status, ["academic", "prototype"]);
+  assert.equal(ecg.links[0].url, "https://github.com/Falilou-MFD/projet_ecg/tree/V2");
+  assert.equal(
+    ecg.links[1].url,
+    "https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb",
+  );
+  assert.equal(ecg.media.layout, "landscape");
+  assert.equal(ecg.media.items.length, 6);
+  assert.match(ecg.media.note.fr, /branche V2/);
+  assert.match(ecg.media.note.en, /V2 branch/);
+  assert.match(ecg.media.note.fr, /Khan, Hussain & Malik \(2021\), CC BY 4\.0/);
+  assert.match(ecg.media.note.en, /Khan, Hussain & Malik \(2021\), CC BY 4\.0/);
+  assert.match(ecg.fr.results, /57,7\s*%/);
+  assert.match(ecg.en.results, /57\.7\s*%/);
+  assert.match(ecg.fr.limitations.join(" "), /dispositif médical/);
+  assert.match(ecg.en.limitations.join(" "), /medical device/);
+  const ecgText = JSON.stringify(ecg);
+  assert.doesNotMatch(ecgText, /30[.,]71/);
+  assert.doesNotMatch(ecgText, /Myocardite|Arrythmie|Ancienne/);
+  const dataLab = site.entries.find((entry) => entry.slug === "data-lab");
+  assert.equal(dataLab.links.some((link) => link.url.includes("projet_ecg")), false);
 });

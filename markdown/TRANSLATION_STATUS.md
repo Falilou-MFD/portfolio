@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.5 — FR and EN built and parity-checked; neither language is formally approved** |
-| Last updated | 2026-12-29 |
+| Status | **Implemented v0.6 — FR and EN built and parity-checked; neither language is formally approved** |
+| Last updated | 2026-12-30 |
 | Source language | French |
 | Target language | English (adapted, not literal) |
 | Approval rule | A language is "approved" only after explicit owner review |
@@ -20,9 +20,10 @@
 | Hifz | Ready for review | Ready for review | Aligned | Updated MVP scope/media wording pending owner sign-off (ADR-022) |
 | Pass'Tranquille | Draft | Draft | Aligned | Contribution/status wording and 14 local demo captures pending owner sign-off |
 | TAM — Touba Assistance Médicale | Draft | Draft | Aligned | Public naming/association scope, role/contribution and 15 synthetic demo captures pending owner sign-off |
+| ECG image classification | Ready for review | Ready for review | Aligned | V2 copy, 6 result figures, year (omitted), contribution wording and GitHub V2/Colab links pending owner sign-off (ADR-024) |
 | Professional Experience (anonymized) | Ready for review | Ready for review | Aligned | Final sign-off on generic tool list |
 | SAR — Business Intelligence | Ready for review | Ready for review | Aligned | One-month discovery scope only |
-| Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim |
+| Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim; ECG removed to its own entry |
 | Research Interests | Ready for review | Ready for review | Aligned | Construction notice retained |
 
 Status definitions:
@@ -50,7 +51,7 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
-| Project galleries | Built | Built | 5 galleries with localized alt/captions/provenance notes and UI labels |
+| Project galleries | Built | Built | 6 galleries (76 captures) with localized alt/captions/provenance notes and UI labels |
 | Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |
@@ -154,6 +155,8 @@ Status definitions:
 | Riwāya (Hafs/Warsh) | Riwaya (Hafs/Warsh) | Hifz feature; diacritics may be simplified consistently |
 | Projets & réalisations | Projects & Work | Section title (home, projects index kicker, CV) |
 | Démo Shiny | Shiny demo | COVID-19 dashboard external demo link |
+| Notebook Colab | Colab notebook | ECG external notebook link |
+| Démonstrateur de recherche | Research demonstrator | ECG project framing; not a medical device |
 | Capture d'écran | Screenshot | Gallery UI |
 | Données de démonstration synthétiques | Synthetic demo data | Gallery provenance note |
 
@@ -222,12 +225,14 @@ Implemented:
 3. **CV:** both FR and EN online pages.
 4. **Research page:** separate `/research/` page.
 5. **Professional titles:** “Stagiaire — Données & Reporting” / “Data & Reporting Intern”; SAR described as a one-month immersion.
-6. **Section naming:** “Projets sélectionnés” replaced by “Projets & réalisations” / “Projects & Work” in section titles and CV; external link labels support FR/EN variants (e.g. “Démo Shiny” / “Shiny demo”).
+6. **Section naming:** “Projets sélectionnés” replaced by “Projets & réalisations” / “Projects & Work” in section titles and CV; external link labels support FR/EN variants (e.g. “Démo Shiny” / “Shiny demo”, “Notebook Colab” / “Colab notebook”).
+7. **ECG V2 metrics parity:** FR uses decimal commas and EN decimal points; both carry the same 57.7% accuracy, 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC, 71 test images, baseline 67.6% and abstention 0.60 (23/71, 87.0%), with no stronger claim in EN.
 
 Remaining owner review:
 
 1. Final FR/EN wording of the anonymized 2026 experience.
 2. Final wording of the SangConnect team contribution.
 3. Pass'Tranquille/TAM contribution and status wording, plus updated Hifz MVP copy.
-4. Gallery captions/provenance notes and optional demo wording (no demo URL configured).
-5. Final spelling/voice consistency check before deployment.
+4. ECG V2 FR/EN wording, year, contribution statement, six result figures and GitHub V2/Colab links.
+5. Gallery captions/provenance notes and optional demo wording (no demo URL configured).
+6. Final spelling/voice consistency check before deployment.

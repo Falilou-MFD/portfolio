@@ -38,7 +38,7 @@ test("CV pages contain download links and no removed CV note", async () => {
 
 test("no update date is rendered anywhere but location remains", async () => {
   const pages = (await walk(dist)).filter((file) => file.endsWith(".html"));
-  assert.equal(pages.length, 33);
+  assert.equal(pages.length, 35);
   for (const file of pages) {
     const page = await readFile(file, "utf8");
     assert.doesNotMatch(page, /Mis à jour le/, file);
@@ -92,6 +92,7 @@ test("project filter UI is present and research is not a project card", async ()
 test("project pages render accessible screenshot galleries", async () => {
   const cases = [
     ["fr/projects/covid-19-dashboard/index.html", "Tableau des données — 801 entrées"],
+    ["en/projects/ecg/index.html", "Training curves"],
     ["fr/projects/sangconnect/index.html", "Accueil — recherche des banques"],
     ["en/projects/hifz/index.html", "Guided session"],
     ["fr/projects/pass-tranquille/index.html", "Accueil desktop"],

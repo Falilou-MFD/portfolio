@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | **Owner answers integrated — final review and deployment approval pending** |
-| Last updated | 2026-12-29 (v0.5 — media galleries, softened palette, COVID-19 gallery) |
+| Last updated | 2026-12-30 (v0.6 - media galleries, softened palette, COVID-19 gallery, ECG V2 entry) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. New entries Pass'Tranquille and TAM plus the updated Hifz scope await final owner sign-off (ADR-022).
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. On 2026-12-30 the owner supplied the public ECG V2 branch and Colab notebook; ECG was added as a non-featured academic entry (ADR-024) with 6 verified V2 result figures, bringing the site to 11 entries, 35 pages and 6 galleries / 76 captures. New entries Pass'Tranquille, TAM, Hifz scope and the ECG V2 copy await final owner sign-off (ADR-022/024).
 
 ---
 
@@ -165,7 +165,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 | DL-02 | **P0** | Were the experiments individual, guided, or team-based? | Contribution accuracy | Individual and Guided for the others |
 | DL-03 | **P0** | Confirm that no metric will be displayed (none is documented) | Prevent fabrication | ? 
 | DL-04 | **P1** | Should Space links be displayed (cold-start warning)? | UX | ?
-| DL-05 | **P1** | Should `projet_ecg` be a separate project instead of a Data Lab experiment? | Information architecture | Why not ? But this project was not complete, I failed to success it entierely |
+| DL-05 | **P1** | Should `projet_ecg` be a separate project instead of a Data Lab experiment? | Information architecture | Owner: "Why not? But this project was not complete, I failed to succeed it entirely." **Resolved 2026-12-30:** ECG was moved out of Data Lab into its own V2 entry (ADR-024). |
 | DL-06 | **P2** | Should `scraper` and `my_data_app` be included? (currently excluded) | Completeness | I think they are complete, what remain to be complete ?
 | DL-07 | **P2** | Add READMEs/model cards to the Spaces (owner action) | Public artifact quality | Ok I'll try
 
@@ -189,7 +189,9 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 |---|---|---|---|---|
 | OP-01 | **P1** | Add Pass'Tranquille as an additional project? | Strong candidate | Yes — **added 2026-12-29** as a non-featured entry (ADR-022); 14 local demo captures (demo dataset 2026.12-demo.1, verified OpenStreetMap basemap); contribution/status copy and captures await owner sign-off |
 | OP-02 | **P1** | If yes: hackathon/course context, data provenance, team role | Content accuracy | Owner: "Course, generated while observing". Portfolio treats it as a course project on an unofficial demonstration network with generated/illustrative data. Personal contribution wording (RAPTOR engine, FastAPI, PostgreSQL/PostGIS, React interface) is drafted from the public repository and needs owner confirmation. |
-| OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | Yes, but owner must improve/finalize it first — not added |
+| OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | **Added 2026-12-30** as non-featured V2 entry (ADR-024) after owner supplied the GitHub V2 branch and Colab notebook; verified results and 6 figures included; year/contribution/gallery/featured status await owner sign-off |
+| OP-09 | **P1** | Confirm ECG V2 entry year (currently omitted), contribution wording, `academic` + `prototype` status, six result figures and GitHub V2/Colab links | Entry accuracy/approval | Drafted from verified V2 repository artifacts; awaiting owner confirmation |
+| OP-10 | **P1** | Should ECG be featured on the homepage/CV (would require regenerating sanitized CV PDFs)? | Visibility | Currently non-featured and excluded from CV; owner decision pending |
 | OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | No |
 | OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes, deferred |
 | OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, first-year final project — deferred pending cleanup |
@@ -237,17 +239,18 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 |---|---|
 | Frontend framework | Must follow content validation |
 | Hosting provider | Depends on framework and domain |
-| CMS | Not needed for 10 static entries |
+| CMS | Not needed for 11 static entries |
 | Analytics | Privacy decision, not requested |
 | Blog | Out of scope |
 | Dark mode | Implemented |
 
 ### Added since the original open items (2026-12-29)
 
-- Project media/galleries (ADR-021): implemented and expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
+- Project media/galleries (ADR-021): implemented and expanded to 76 captures across 6 galleries (COVID-19 14, ECG 6 V2 result figures, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
 - Palette softening and project-section rename (ADR-023): implemented 2026-12-29, owner confirmation pending.
-- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link.
+- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link; ECG links to GitHub V2 and its Colab notebook.
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
+- ECG V2 entry (ADR-024): implemented 2026-12-30 as non-featured academic project (11 entries / 35 pages), with verified results (57.7% accuracy, macro-F1 0.540, macro-AUROC 0.862 on 71 unique test images), limits, CC BY 4.0 attribution and 6 result figures; owner sign-off pending.
 - TAM and `SangConnect_bis` repository hygiene findings (SEC-11/SEC-12): flagged, untouched.
 
 ---
@@ -256,12 +259,13 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ### Final review before launch (initial implementation answers are integrated)
 
-- [ ] Review FR/EN copy for all 10 entries
+- [ ] Review FR/EN copy for all 11 entries
 - [ ] Confirm the softened slate palette and “Projets & réalisations” / “Projects & Work” naming (ADR-023)
 - [ ] Sign off Pass'Tranquille contribution/status wording and data note
 - [ ] Sign off TAM public naming/association scope, role/contribution and status
 - [ ] Sign off updated Hifz MVP wording and gallery captions
-- [ ] Approve all five expanded screenshot galleries and notes (70 captures; ADR-021), including the COVID-19 Shiny demo captures
+- [ ] Sign off ECG V2 entry year, contribution wording, status, GitHub V2/Colab links and 6 result figures; decide whether to feature it (ADR-024)
+- [ ] Approve all six screenshot galleries and notes (76 captures; ADR-021/024), including the COVID-19 Shiny demo captures and the ECG V2 result figures
 - [ ] Decide whether any interactive demo URL is authorized (ADR-019)
 - [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
 - [ ] Re-run Lighthouse/overflow checks after media changes if desired

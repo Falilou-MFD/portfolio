@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Format | Lightweight ADR (Context / Decision / Status / Consequences) |
-| Last updated | 2026-12-29 |
+| Last updated | 2026-12-30 |
 
 Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code after owner authorized implementation; final content approval remains separate), `PROPOSED` (agent recommendation, pending), `PENDING` (not decided), `SUPERSEDED`.
 
@@ -51,7 +51,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 **Consequences:**
 - Some projects will look less "impressive" but remain defensible in an interview.
-- The ECG project is described as an academic experiment, not a validated diagnostic tool.
+- The ECG project is described as a research demonstrator, not a validated diagnostic tool. Since 2026-12-30, the V2 entry publishes only measured results verified in `results/test_metrics.json` and its figures; expected ranges remain excluded.
 - The Woyofal "ML recommendation" is described as rule-based logic, not machine learning.
 
 ---
@@ -98,7 +98,8 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 **Consequences:**
 - The repository audit remains internal documentation.
 - Old exercises are not linked from the portfolio.
-- **Update (2026-12-29, ADR-022):** the curated list is now 10 entries — 7 projects (SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 dashboard, Hifz, Pass'Tranquille, TAM), 1 research focus and 2 professional experiences. Pass'Tranquille and TAM were added as non-featured entries from public repository evidence; contribution/status wording awaits owner sign-off. ECG as a separate entry, Sante_Front and `projet_fin` remain optional candidates.
+- **Update (2026-12-29, ADR-022):** the curated list became 10 entries — 7 projects (SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 dashboard, Hifz, Pass'Tranquille, TAM), 1 research focus and 2 professional experiences. Pass'Tranquille and TAM were added as non-featured entries from public repository evidence; contribution/status wording awaits owner sign-off.
+- **Update (2026-12-30, ADR-024):** the curated list is now 11 entries — 8 projects (the seven above plus ECG), 1 research focus and 2 professional experiences. ECG was added as a non-featured academic entry from its owner-supplied GitHub V2 branch and Colab notebook; its final wording awaits owner sign-off. `Sante_Front` and `projet_fin` remain optional candidates.
 
 ---
 
@@ -210,12 +211,12 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 **Status:** IMPLEMENTED
 
-**Context:** `projet_ecg` README lists expected accuracy ranges; Spaces have no documented metrics.
+**Context:** The original `projet_ecg` README listed expected accuracy ranges; Spaces have no documented metrics. The owner later supplied the V2 repository branch and Colab notebook, whose measured test results are versioned in `results/test_metrics.json`.
 
-**Decision:** Do not display expected ranges as achievements. If useful, mention the experimental protocol (transfer learning, 4 classes) without a performance claim.
+**Decision:** Do not display expected ranges as achievements. Publish only measured results backed by verifiable artifacts, together with limitations and baselines. For ECG V2, report the verified test metrics (71 unique test images, 57.7% accuracy, 0.540 macro-F1, 0.862 macro-AUROC), the baseline comparison and clinical limits; never present the project as a medical device.
 
 **Consequences:**
-- ECG content focuses on method and learning outcomes.
+- ECG content focuses on method, measured V2 results and limits; expected ranges stay out of the site.
 - No dashboard-style "accuracy" widgets without evidence.
 
 ---
@@ -331,7 +332,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 ## ADR-021 — Project screenshot galleries with explicit data provenance
 
-**Status:** IMPLEMENTED (2026-12-29; galleries expanded to 70 captures) — owner review/sign-off of wording and new entries pending
+**Status:** IMPLEMENTED (2026-12-29; expanded to 6 galleries / 76 captures on 2026-12-30) — owner review/sign-off of wording and entries pending
 
 **Context:** The owner wants immersive project previews, or multiple screenshots as a fallback when a reliable interactive demo is not available. Some projects have public repositories but no public deployment; local runs can display demo data.
 
@@ -340,6 +341,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Render galleries after the entry header and before the entry body. Provide a 16:10 (or portrait) matte viewport, captions, counter, arrows, thumbnails and a JS lightbox using a native `<dialog>`; keep the first image visible without JavaScript and hide gallery/demo extras in print.
 - Use real captures from the running app or captures supplied with the public repository. Label synthetic/demo data, local-web builds, demo databases and unofficial demonstration networks truthfully in the gallery note/captions.
 - Published galleries were expanded on 2026-12-29 at the owner's request for 10–15 screenshots per project: COVID-19 dashboard (14 captures of the live public Shiny demo on shinyapps.io, historical project dataset of Our World in Data type ending 12/06/2022), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (14 local captures with demo dataset 2026.12-demo.1, unofficial demonstration network and verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data) — 70 captures total, all with FR/EN alt text, captions and provenance notes.
+- **Update (2026-12-30, ADR-024):** added 6 result figures from the ECG V2 repository (`results/`: training curves, confusion matrix, ROC curves, calibration, Grad-CAM, prediction/abstention) with attribution to the CC BY 4.0 source dataset and a note that raw images are not versioned; total is now 6 galleries / 76 captures.
 - Do not publish screenshots of the confidential 2026 experience or any third-party logo/media without approval.
 
 **Consequences:**
@@ -387,3 +389,24 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - The sanitized CV PDFs were regenerated from the updated `/fr/cv/` and `/en/cv/` pages; both remain allowlisted.
 - Component structure, routes, interactions, FR/EN routes and responsive breakpoints are unchanged; the later COVID-19 gallery only adds media entries to the existing gallery system.
 - The owner is invited to confirm the palette and naming at final review.
+
+---
+
+## ADR-024 — Add ECG V2 as a non-featured academic project entry
+
+**Status:** IMPLEMENTED (2026-12-30) — owner sign-off on wording, year/contribution and gallery pending
+
+**Context:** The owner supplied the public ECG repository (`https://github.com/Falilou-MFD/projet_ecg`) and its V2 Colab notebook (`https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb`) on 2026-12-30. The earlier ECG link sat inside Data Lab and referred to the V1 notebook on `master`, whose wrong taxonomy and majority-class collapse were corrected by branch `V2` (commit `cd8dfc0`). V2 provides a full computer-vision research demonstrator with verified artifacts: 928 source files deduplicated to 491 unique images, a leak-free 350/70/71 split, EfficientNetB0 fine-tuning, metrics with bootstrap CIs, calibration, abstention, Grad-CAM, tests, model card/report and versioned model/results.
+
+**Decision:**
+- Add **ECG** (`/fr/projects/ecg/`, `/en/projects/ecg/`) as a non-featured academic project entry (`order: 8`, `featured: false`, status `academic` + `prototype`), and remove the ECG link/approach/limitation from Data Lab to avoid duplication. Do not change the featured set, CV pages or sanitized CV PDFs.
+- Link to the GitHub **V2** branch and the owner-supplied **Colab notebook**, using localized link labels.
+- Publish only V2 verified results from `results/test_metrics.json`: 57.7% accuracy (95% CI [46.5%; 69.0%]), 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC on 71 unique test images; mention the 32×32 logistic-regression baseline (67.6% accuracy) and abstention threshold 0.60 (23/71 accepted, 87.0% accuracy) with their limits. Do not reuse V1 metrics or expected ranges.
+- State the dataset source and licence (Khan, Hussain & Malik, 2021; Mendeley Data DOI `10.17632/gwbz3fsgp8.2`; images CC BY 4.0), note that raw images are not versioned, and retain the research-demonstrator / not-a-medical-device notice.
+- Add a 6-figure gallery from V2 `results/` (training curves, confusion matrix, ROC curves, calibration, Grad-CAM, prediction with abstention) with FR/EN alt/captions and a provenance note.
+- Keep the year omitted (`null`) until owner confirmation; draft contribution wording is based on the public V2 repository and awaits sign-off.
+
+**Consequences:**
+- Catalog grows to 11 entries (8 projects) and 35 generated HTML pages (34 localized + root redirect); check/tests now enforce 11 entries, 35 pages, 6 galleries and 76 captures.
+- Read-only review respected ADR-008: the public repository was not modified; only source-derived result figures were copied into `public/assets/projects/ecg/`.
+- ECG V2 copy, six figures, contribution wording and optional homepage/CV featuring remain subject to owner confirmation.

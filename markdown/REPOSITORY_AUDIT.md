@@ -7,7 +7,7 @@
 | Method | Public REST APIs, raw README files, repository file trees, language statistics, Space metadata and source files |
 | Mutations | **None.** No repository, Space, dataset or profile was modified |
 | Scope limits | Public data only; no private repositories; no build, test or runtime execution; no award verification |
-| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged. **2026-12-29 — read-only follow-up in §12 covers Hifz, `SangConnect_bis`, updated Pass'Tranquille evidence and TAM; no repository, Space, model, dataset or profile was modified.** |
+| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged. **2026-12-29 — read-only follow-up in §12 covers Hifz, `SangConnect_bis`, updated Pass'Tranquille evidence and TAM; no repository, Space, model, dataset or profile was modified.** **2026-12-30 — read-only follow-up in §13 covers the owner-supplied `projet_ecg` V2 branch and Colab notebook; no repository, Space, model, dataset or profile was modified.** |
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### Overall recommendation
 
-Present the **8 validated entries** at the time of the initial audit, now **10 curated entries** after the 2026-12-29 follow-up (7 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), and the four Hugging Face Spaces (grouped under Data Lab). Hifz and TAM now have public repositories; the owner also supplied the public COVID-19 dashboard V2 repository and live Shiny demo on 2026-12-29. The ECG project is public but without measured results. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
+Present the **8 validated entries** at the time of the initial audit, now **11 curated entries** after the 2026-12-30 follow-up (8 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), the four Hugging Face Spaces (grouped under Data Lab), the COVID-19 V2 Shiny dashboard, and the ECG V2 branch (verified test metrics, model card, report, tests and result figures, though with modest performance and explicit clinical limits). Hifz and TAM now have public repositories; the owner supplied the public COVID-19 dashboard V2 repository and live Shiny demo on 2026-12-29 and the ECG V2 branch/Colab notebook on 2026-12-30. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
 
 ---
 
@@ -225,7 +225,9 @@ Legend: **Lang** = primary language reported by the API · **Last push** = last 
 - Classes include "Myocardite", "Arrythmie", "Ancienne" — clinically sensitive; must not be presented as a diagnostic tool.
 - Dataset origin and licensing unknown.
 
-**Verdict:** Include only as an **academic learning project**, with no performance claim. Do not use in a "health AI" claim without a documented evaluation.
+**Verdict (initial audit, 2026-12-07):** Include only as an **academic learning project**, with no performance claim. Do not use in a "health AI" claim without a documented evaluation.
+
+**Update — 2026-12-30 (branch `V2`, read-only; see §13):** The owner supplied a new V2 branch and Colab notebook. V2 supersedes the initial V1 findings above: it includes the trained model, results, model card, report, tests, MIT code licence and CC BY 4.0 dataset attribution; it corrects the taxonomy (IDM, Antecedent_IDM, Arythmie instead of the erroneous V1 labels), fixes the scaling bug and duplicate leakage (928 source files → 491 unique images; 350/70/71 split), and publishes measured test results (57.7% accuracy, macro-F1 0.540, macro-AUROC 0.862 on 71 unique images) together with baselines and limits. It remains a research demonstrator, not a validated diagnostic tool, and is now included as the non-featured ECG project entry (ADR-024).
 
 ---
 
@@ -454,10 +456,11 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 | TAM | Public repository + local demo run (follow-up) | Owner confirmation of association naming/scope, contribution/role and public status |
 | Professional experience (anonymized) | **None (by design)** | Confirmed responsibilities, non-identifying tools |
 | SAR — Business Intelligence | **None** | Owner-stated facts only; no public artifact |
-| Data Lab | 4 Spaces + `projet_ecg` | Metrics, dataset provenance, docs |
+| Data Lab | 4 Hugging Face Spaces | ECG moved out to its own entry (ADR-024); metrics and dataset provenance still undocumented for the Spaces |
+| ECG | Public GitHub V2 branch + executed Colab notebook + verified results/model card/report | Owner sign-off on copy/year/contribution and 6 result figures; raw dataset not versioned (CC BY 4.0 source) |
 | Research interests | None | Courses, readings, direction (no publications) |
 
-**At the time of the initial audit, five of eight entries had no public evidence.** After the 2026-12-29 follow-up, Hifz, Pass'Tranquille and TAM have public repositories, and the owner supplied the COVID-19 dashboard’s public V2 repository and live Shiny demo; both professional experiences and research still have no public artifact (research intentionally has no publications). The portfolio relies on owner-confirmed descriptions for those, with explicit status and limits.
+**At the time of the initial audit, five of eight entries had no public evidence.** After the 2026-12-29 follow-up, Hifz, Pass'Tranquille and TAM have public repositories, and the owner supplied the COVID-19 dashboard’s public V2 repository and live Shiny demo. On 2026-12-30 the owner supplied the ECG V2 branch/Colab notebook with verified artifacts. Both professional experiences and research still have no public artifact (research intentionally has no publications). The portfolio relies on owner-confirmed descriptions for those, with explicit status and limits.
 
 ---
 
@@ -465,11 +468,11 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 
 ### Content
 
-1. **Lead with 3 featured projects:** SangConnect, Woyofal, Data Lab. Pass'Tranquille is now included as a non-featured course project (owner approved addition; wording pending final sign-off). TAM and Hifz are also non-featured entries.
+1. **Lead with 3 featured projects:** SangConnect, Woyofal, Data Lab. Pass'Tranquille is now included as a non-featured course project (owner approved addition; wording pending final sign-off). TAM, Hifz and ECG are also non-featured entries.
 2. **Keep the two professional experiences distinct** from projects: SAR as a named 1-month BI immersion; the 2026 experience as an anonymized Data & Reporting contribution.
 3. **Rename "ML" references in Woyofal** to "rule-based recommendation".
-4. **Never display ECG expected accuracy.** Describe the method and the academic context.
-5. **Group the four Spaces under Data Lab**, not as four separate projects.
+4. **Never display ECG expected accuracy.** Publish only V2 measured results with their baselines and limits, and keep the research-demonstrator notice.
+5. **Group the four Spaces under Data Lab**, not as four separate projects; ECG is a separate V2 entry.
 6. **Add a confidentiality notice** to the anonymized experience and keep it short; SAR can be named but must stay framed as an immersion.
 7. **State "no publications"** implicitly by presenting research as interests.
 
@@ -481,7 +484,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 4. Add root READMEs to `Projet_DevOPS_L3`, `projet_fin`, `Back`, `Front_RH`, `Sante_Front`.
 5. Add LICENSE files where reuse is intended.
 6. Add descriptions and topics to the 4 flagship repositories.
-7. Add screenshots (with mock data) to SangConnect and Woyofal when available (the COVID-19 Shiny demo gallery is now populated).
+7. Add screenshots (with mock data) to SangConnect and Woyofal when available (the COVID-19 Shiny demo gallery and ECG V2 result figures are now populated).
 
 ### Profile
 
@@ -495,7 +498,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 
 - GitHub REST API was used **unauthenticated**; only public resources were visible.
 - No commit-level authorship analysis was performed (contribution percentages cannot be inferred).
-- For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; no public repository was modified.
+- For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; the 2026-12-30 ECG V2 follow-up (see §13) used the public GitHub API/raw files downloaded to a temporary folder and did not execute the model; no public repository was modified.
 - Screenshots were initially inferred from file names/README references, not visually reviewed; the follow-up inspected/captured local runs, repository captures and the public Shiny demo.
 - Award claims could not be verified.
 - Hugging Face Spaces were inspected through metadata and source files, not executed.
@@ -521,3 +524,20 @@ Notes:
 - Hifz web build payload is large (~51 MB) and persistence is incomplete, so no live Hifz demo was integrated; screenshots were chosen instead.
 - No public deployment exists yet for SangConnect, Pass'Tranquille, Hifz or TAM; interactive demo iframe support remains unconfigured (ADR-019).
 - The Pass'Tranquille repository's README/code should be re-checked by the owner for the exact contribution wording; all new entries remain pending final owner sign-off (ADR-022).
+
+---
+
+## 13. Follow-up inspection — 2026-12-30 (`projet_ecg` V2, read-only)
+
+The owner supplied `https://github.com/Falilou-MFD/projet_ecg` and the V2 Colab notebook (`https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb`). Branch `V2` (commit `cd8dfc0475b985b48bfe3ea12c8fb6d8a6f9a264`, 2026-12-30) was inspected read-only via the GitHub API/raw files and downloaded into a temporary folder. `master` remained at the V1 commit `35c15ab`; it was not modified. No repository, Space, model, dataset or profile was changed.
+
+| Area | Verified V2 evidence | Portfolio outcome |
+|---|---|---|
+| Repository tree | 53 files: code (`config.py`, `data.py`, `preprocessing.py`, `model.py`, `train.py`, `evaluate.py`, `predict.py`, `explain.py`, `utils.py`), split manifests, executed notebook (23 cells, 12 executed code cells, 8 image outputs), `models/ecg_classifier.keras` (~44 MB), `results/` (metrics, reports, predictions, 7 figures), `docs/`, tests, `MODEL_CARD.md`, `LICENSE` | Confirms a complete V2 research demonstrator, unlike the V1 7-file repository; raw images are absent as documented (`Datasets_ECG/raw` is not versioned) |
+| Dataset and splits | `Datasets_ECG/splits/split_summary.json`: 928 raw files → 437 exact duplicates excluded → 491 unique images; class counts Normal 142, IDM 30, Antecedent_IDM 86, Arythmie 233; stratified split 350/70/71 (seed 42) | Entry states dataset provenance (Khan, Hussain & Malik 2021; CC BY 4.0; DOI `10.17632/gwbz3fsgp8.2`) and split figures; no raw images published |
+| Verified metrics | `results/test_metrics.json`: 71 test images; accuracy 0.5775 (95% CI [0.4648; 0.6901]); balanced accuracy 0.5515; macro-F1 0.5399; weighted-F1 0.5979; macro-AUROC 0.8617; per-class support Normal 20, IDM 4, Antecedent_IDM 13, Arythmie 34; calibration ECE 0.1323 → 0.1418 (T = 0.8004); abstention threshold 0.60 accepts 23/71 (32.4%) at 87.0% accuracy; baselines majority 47.9% accuracy and logistic regression 32×32 67.6% accuracy | Entry reports 57.7% accuracy, 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC, the logistic-regression comparison, abstention trade-off and explicit limits; no V1 30.71% metric and no expected range reused |
+| V1 audit | `docs/AUDIT_V1.md`, `docs/v1_leakage_analysis.json`, `README.md`: V1 had a scaling bug, wrong clinical taxonomy (MI translated as “Myocardite”) and duplicate leakage (78/140 = 55.7% of V1 test images had an exact duplicate in train); V1 predicted all test images as one class | V2 entry uses corrected classes Normal, IDM, Antecedent_IDM, Arythmie and does not repeat V1 labels or metrics |
+| Result figures | Downloaded 6 figures from `results/` (training curves, confusion matrix, ROC curves, calibration curve, Grad-CAM examples, prediction/abstention) into `public/assets/projects/ecg/`; visually checked | 6-capture ECG gallery with FR/EN alt/captions and provenance note; raises total to 6 galleries / 76 captures |
+| Security / licensing | MIT licence for code; source dataset CC BY 4.0 attribution required and retained in README/entry; model card and README repeat non-medical-device disclaimer; no credentials observed in inspected V2 files | Entry retains research-demonstrator / not-a-medical-device notice, dataset citation and limits; no repository changes made |
+
+**Portfolio decision:** added ECG as a non-featured academic entry (`/fr/projects/ecg/`, `/en/projects/ecg/`) with links to GitHub V2 and the Colab notebook, six result figures and owner-sign-off pending (ADR-024). Data Lab no longer links to `projet_ecg`. The owner's Colab URL was verified as the V2 notebook link.

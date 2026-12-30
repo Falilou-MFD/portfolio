@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.4 — owner review and deployment approval pending** |
-| Last updated | 2026-12-29 |
+| Status | **Implemented v0.5 — owner review and deployment approval pending** |
+| Last updated | 2026-12-30 |
 | Source of project facts | `content/site.mjs` + owner answers in `MISSING_INFORMATION.md` |
 | Rule | No unverified fact is published; unresolved items are omitted rather than invented |
 
@@ -64,7 +64,11 @@ Each experience displays: organization (when publishable), descriptive title, pe
 | 3 | Data Lab | Public, interactive, verifiable |
 | 4 | COVID-19 Dashboard | Academic + health alignment |
 | 5 | Hifz | Personal mobile project, in progress |
-| 6 | Research Interests | Positions the health/data narrative (section or page) |
+| 6 | Pass'Tranquille | Course prototype, unofficial demo network |
+| 7 | TAM — Touba Assistance Médicale | Personal prototype in development |
+| 8 | ECG image classification | Academic computer vision research demonstrator (V2) |
+
+Research Interests positions the health/data narrative on its own `/research/` page and is excluded from the projects index.
 
 > Order is editorial, not chronological. Professional experiences are **not** listed in the Projects index; they live in `/experience` (or the Experience section). Order can change after owner review.
 
@@ -87,7 +91,7 @@ Each experience displays: organization (when publishable), descriptive title, pe
 ### 4.2 Projects index (`/projects`)
 
 - Intro sentence (1–2 lines).
-- Five project records: SangConnect, Woyofal, Data Lab, COVID-19, Hifz; the Research entry is excluded from the project index.
+- Eight project records: SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 Dashboard, Hifz, Pass'Tranquille, TAM and ECG; the Research entry is excluded from the project index.
 - Implemented filters: All / Data / AI / Health / Web / Mobile / Academic, with an empty state.
 - No repository count, no "32 projects" claim.
 
@@ -193,6 +197,7 @@ Each entry page is "ready" only when:
 | COVID-19 | Tableau de bord COVID-19 (R Shiny) | COVID-19 Monitoring Dashboard (R Shiny) | Projet académique |
 | Woyofal | Woyofal Xam Xam — Simulation de recharge | Woyofal Xam Xam — Recharge Simulation | Prototype académique |
 | Data Lab | Data Lab — Expérimentations ML | Data Lab — ML Experiments | Démos publiques |
+| ECG | Classification d'images ECG | ECG Image Classification | Démonstrateur académique de vision par ordinateur |
 | Research | Intérêts de recherche | Research Interests | Santé computationnelle |
 
 Requirements:
@@ -230,7 +235,7 @@ Requirements:
 
 | Avoid | Replace with |
 |---|---|
-| "Modèle ML avec 95 % d'accuracy" | "Expérimentation académique de classification (résultats non publiés)" |
+| "Modèle ML avec 95 % d'accuracy" | "Démonstrateur académique de vision par ordinateur — résultats mesurés sur 71 images de test, limites explicites" |
 | "Application utilisée par des centaines d'utilisateurs" | "Prototype non déployé" |
 | "Expert en Hadoop, Spark, Kafka" | "Technologies utilisées : [liste vérifiée par projet]" |
 | "Projet primé" (without details) | "Projet primé — [nom du prix à confirmer]" |
@@ -265,9 +270,9 @@ Review gates:
 ## 10. Open content questions
 
 1. Sign off Pass'Tranquille and TAM (added non-featured in ADR-022), including TAM public naming/association scope and contribution wording.
-2. Sign off updated Hifz MVP copy and the five expanded screenshot galleries/captions/notes (70 captures; ADR-021).
+2. Sign off updated Hifz MVP copy and the six screenshot galleries/captions/notes (76 captures; ADR-021/024), including the six ECG V2 result figures.
 3. Sign off on the anonymized 2026 experience wording and final FR/EN copy.
-4. Should a separate ECG entry, Sante_Front or `projet_fin` be added later? (deferred)
+4. Sign off the ECG V2 entry (year, contribution wording, optional homepage/CV featuring) added in ADR-024; decide whether `Sante_Front` or `projet_fin` should be added later.
 5. Should any project get an authorized public interactive demo URL? (none configured; ADR-019)
 6. Should the research page keep its construction/maintenance notice?
 7. Vercel configuration, domain and explicit production deployment authorization (ADR-020).

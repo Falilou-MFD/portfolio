@@ -32,11 +32,12 @@ test("dist contains expected pages and assets", async () => {
   assert.ok(files.includes("assets/app.js"));
   assert.ok(files.includes("assets/projects/sangconnect/banques.png"));
   assert.ok(files.includes("assets/projects/covid-19-dashboard/vue-ensemble.png"));
+  assert.ok(files.includes("assets/projects/ecg/matrice-confusion.png"));
   assert.ok(files.includes("assets/projects/hifz/evaluation.png"));
   assert.ok(files.includes("assets/projects/pass-tranquille/goree-mobile.png"));
   assert.ok(files.includes("assets/projects/tam/journal-audit.png"));
   const html = files.filter((f) => f.endsWith(".html"));
-  assert.equal(html.length, 33);
+  assert.equal(html.length, 35);
 });
 
 test("check script passes", () => {
@@ -45,8 +46,8 @@ test("check script passes", () => {
     encoding: "utf8",
   });
   assert.match(out, /OK/);
-  assert.match(out, /10 entries/);
-  assert.match(out, /33 HTML pages/);
+  assert.match(out, /11 entries/);
+  assert.match(out, /35 HTML pages/);
 });
 
 test("localized pages expose lang and alternates", async () => {

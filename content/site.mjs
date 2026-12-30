@@ -703,7 +703,6 @@ export const site = {
       tags: ["Python", "ML", "Hugging Face"],
       links: [
         { label: "Hugging Face", url: "https://huggingface.co/Falilou-MFD" },
-        { label: "ECG (GitHub)", url: "https://github.com/Falilou-MFD/projet_ecg" },
       ],
       fr: {
         title: "Data Lab",
@@ -719,15 +718,13 @@ export const site = {
           "État neuf/occasion d'un véhicule : classification XGBoost.",
           "Indice de performance d'un élève : régression XGBoost.",
           "Segmentation de vendeurs en ligne : KMeans, PCA et score de silhouette.",
-          "Classification d'images ECG : projet académique avec EfficientNetB0, non finalisé, sans résultat publié.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy", "TensorFlow/Keras", "OpenCV"],
+        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
         results: null,
         limitations: [
           "Aucun rapport d'évaluation chiffré n'est publié.",
           "Certains jeux de données n'ont pas de licence documentée.",
           "Les démonstrations utilisent l'offre gratuite Hugging Face : mise en veille et démarrage à froid.",
-          "Le projet ECG est un exercice académique incomplet, pas un dispositif médical.",
         ],
       },
       en: {
@@ -744,15 +741,13 @@ export const site = {
           "Vehicle condition (new/used): XGBoost classification.",
           "Student performance index: XGBoost regression.",
           "Online seller segmentation: KMeans, PCA and silhouette score.",
-          "ECG image classification: academic project with EfficientNetB0, unfinished, no published result.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy", "TensorFlow/Keras", "OpenCV"],
+        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
         results: null,
         limitations: [
           "No quantitative evaluation report is published.",
           "Some datasets have no documented license.",
           "Demos use the free Hugging Face tier: sleep mode and cold starts.",
-          "The ECG project is an unfinished academic exercise, not a medical device.",
         ],
       },
     },
@@ -1623,6 +1618,156 @@ export const site = {
           "Patient, pharmacy, finance and inventory modules are not exposed yet.",
           "No public deployment; captures come from a demo database.",
         ],
+      },
+    },
+    {
+      slug: "ecg",
+      type: "project",
+      order: 8,
+      featured: false,
+      status: ["academic", "prototype"],
+      year: null,
+      filters: ["health", "ai", "academic"],
+      tags: ["Python", "Computer Vision", "TensorFlow/Keras", "OpenCV", "Grad-CAM"],
+      links: [
+        { label: "GitHub (V2)", url: "https://github.com/Falilou-MFD/projet_ecg/tree/V2" },
+        {
+          label: { fr: "Notebook Colab", en: "Colab notebook" },
+          url: "https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb",
+        },
+      ],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Figures issues de la branche V2 du dépôt GitHub public (entraînement, évaluation sur 71 images de test uniques et exemple de prédiction avec abstention) ; jeu de données source : Khan, Hussain & Malik (2021), CC BY 4.0. Les images brutes ne sont pas versionnées dans le dépôt.",
+          en: "Figures from the V2 branch of the public GitHub repository (training, evaluation on 71 unique test images and a prediction example with abstention); source dataset: Khan, Hussain & Malik (2021), CC BY 4.0. Raw images are not versioned in the repository.",
+        },
+        items: [
+          {
+            src: "projects/ecg/courbes-entrainement.png",
+            alt: {
+              fr: "Courbes d'entraînement V2 : perte, accuracy et macro-F1 pour l'entraînement et la validation, avec la limite entre les deux phases.",
+              en: "V2 training curves: loss, accuracy and macro-F1 for training and validation, with the boundary between the two phases.",
+            },
+            caption: {
+              fr: "Courbes d'entraînement — loss, accuracy et macro-F1 sur les phases 1 et 2.",
+              en: "Training curves — loss, accuracy and macro-F1 across phases 1 and 2.",
+            },
+          },
+          {
+            src: "projects/ecg/matrice-confusion.png",
+            alt: {
+              fr: "Matrice de confusion V2 sur les 71 images de test, avec les classes Normal, IDM, Antecedent_IDM et Arythmie.",
+              en: "V2 confusion matrix on the 71 test images, with the classes Normal, IDM, Antecedent_IDM and Arythmie.",
+            },
+            caption: {
+              fr: "Matrice de confusion — 41 images correctement classées sur 71 (accuracy 57,7 %).",
+              en: "Confusion matrix — 41 images correctly classified out of 71 (57.7% accuracy).",
+            },
+          },
+          {
+            src: "projects/ecg/courbes-roc.png",
+            alt: {
+              fr: "Courbes ROC un-contre-reste par classe sur le jeu de test V2.",
+              en: "One-vs-rest ROC curves per class on the V2 test set.",
+            },
+            caption: {
+              fr: "Courbes ROC — AUROC de 0,787 (Normal), 0,937 (IDM), 0,794 (Antecedent_IDM) et 0,928 (Arythmie).",
+              en: "ROC curves — AUROC of 0.787 (Normal), 0.937 (IDM), 0.794 (Antecedent_IDM) and 0.928 (Arythmie).",
+            },
+          },
+          {
+            src: "projects/ecg/calibration.png",
+            alt: {
+              fr: "Courbes de calibration avant et après calibration par température : ECE 0,132 avant, 0,142 après.",
+              en: "Calibration curves before and after temperature scaling: ECE 0.132 before, 0.142 after.",
+            },
+            caption: {
+              fr: "Calibration — ECE de 0,132 avant à 0,142 après calibration par température (T = 0,80).",
+              en: "Calibration — ECE from 0.132 before to 0.142 after temperature scaling (T = 0.80).",
+            },
+          },
+          {
+            src: "projects/ecg/grad-cam.png",
+            alt: {
+              fr: "Huit exemples de test avec cartes Grad-CAM superposées aux images ECG, indiquant la classe réelle et la prédiction.",
+              en: "Eight test examples with Grad-CAM maps overlaid on ECG images, showing the true class and the prediction.",
+            },
+            caption: {
+              fr: "Grad-CAM — zones du tracé utilisées par le modèle sur des exemples du jeu de test (inspection qualitative).",
+              en: "Grad-CAM — trace regions used by the model on test-set examples (qualitative inspection).",
+            },
+          },
+          {
+            src: "projects/ecg/exemple-prediction.png",
+            alt: {
+              fr: "Exemple de prédiction V2 : image ECG originale, version prétraitée en letterbox, probabilités calibrées et abstention à 57,3 % sous le seuil de 60 %.",
+              en: "V2 prediction example: original ECG image, letterbox-preprocessed version, calibrated probabilities and abstention at 57.3% below the 60% threshold.",
+            },
+            caption: {
+              fr: "Exemple de prédiction — abstention (confiance 57,3 % < seuil de 60 %) pour une image prédite Antécédent d'infarctus du myocarde.",
+              en: "Prediction example — abstention (57.3% confidence < 60% threshold) for an image predicted as Antecedent_IDM.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "Classification d'images ECG",
+        tagline: "Démonstrateur académique de vision par ordinateur pour la classification d'images ECG.",
+        summary:
+          "Projet académique de vision par ordinateur appliquée à l'imagerie médicale : classification d'images d'électrocardiogrammes 12 dérivations en quatre classes (Normal, IDM, Antécédent d'IDM, Arythmie). La V2 du dépôt public documente un pipeline complet — déduplication du jeu de données, split sans fuite, EfficientNetB0 avec fine-tuning, évaluation multi-métriques, calibration, abstention et Grad-CAM — avec un notebook exécutable dans Google Colab. Les résultats restent modestes et non validés cliniquement.",
+        context:
+          "Projet académique du cours de Computer Vision en L3 Big Data. La branche V2 du dépôt public contient le code, le notebook Colab, le modèle entraîné, les résultats sur le jeu de test et la documentation (rapport, fiche modèle, audit de la V1). Le jeu de données source est celui de Khan, Hussain & Malik (2021), publié sous licence CC BY 4.0 sur Mendeley Data (DOI 10.17632/gwbz3fsgp8.2) ; les images brutes ne sont pas versionnées dans le dépôt.",
+        contribution:
+          "Conception et implémentation du pipeline complet : téléchargement et déduplication des données, split stratifié sans fuite, prétraitement, modèle EfficientNetB0 en deux phases, évaluation et calibration, abstention, Grad-CAM, notebook Colab et tests pytest.",
+        approach: [
+          "Jeu de données : 928 fichiers source vérifiés par SHA-256, dédupliqués en 491 images uniques (437 doublons exacts), puis séparés de façon stratifiée en 350 entraînement / 70 validation / 71 test.",
+          "Prétraitement : niveaux de gris, letterbox 224 × 224 à ratio conservé et normalisation [0, 1] ; CLAHE et débruitage disponibles en ablation.",
+          "Modèle : EfficientNetB0 pré-entraîné sur ImageNet avec couche Rescaling(255) pour corriger l'échelle, couches denses et dropout, pondération des classes et augmentation douce.",
+          "Entraînement en deux phases (tête seule puis fine-tuning depuis block6a_expand_conv), sélection du checkpoint sur la perte de validation et graine fixée à 42.",
+          "Évaluation : accuracy, balanced accuracy, macro-F1, sensibilité et spécificité par classe, AUROC, intervalles de confiance bootstrap, calibration par température, abstention et baselines (classe majoritaire, régression logistique 32 × 32).",
+          "Explicabilité par cartes Grad-CAM, notebook exécutable dans Google Colab, tests pytest et documentation du modèle.",
+        ],
+        stack: ["Python", "Jupyter Notebook", "TensorFlow/Keras", "EfficientNetB0", "OpenCV", "scikit-learn", "NumPy", "Matplotlib", "pytest"],
+        results:
+          "Sur les 71 images de test uniques : accuracy 57,7 % (IC 95 % [46,5 ; 69,0]), balanced accuracy 55,2 %, macro-F1 0,540 et macro-AUROC 0,862. La régression logistique 32 × 32 obtient une meilleure accuracy (67,6 %) ; au seuil d'abstention 0,60, le modèle accepte 23 images sur 71 (32,4 %) avec une accuracy de 87,0 %.",
+        limitations: [
+          "491 images uniques seulement, dont 30 IDM (4 dans le test) : intervalles de confiance larges et conclusions par classe fragiles.",
+          "Biais de sélection possible : les classes proviennent de services différents dans le jeu source ; le modèle peut apprendre la mise en page ou l'acquisition plutôt que la morphologie ECG.",
+          "Pas de validation externe ni de données cliniques patients ; la calibration n'améliore pas l'ECE sur le test (0,132 → 0,142) et le CNN ne dépasse pas la régression logistique en accuracy.",
+          "Démonstrateur de recherche non validé cliniquement : ne constitue ni un diagnostic ni un dispositif médical.",
+        ],
+      },
+      en: {
+        title: "ECG Image Classification",
+        tagline: "An academic computer vision demonstrator for ECG image classification.",
+        summary:
+          "An academic computer vision project applied to medical imaging: classifying 12-lead electrocardiogram images into four classes (Normal, IDM, Antecedent_IDM, Arythmie). Version 2 of the public repository documents a full pipeline — dataset deduplication, leak-free split, EfficientNetB0 fine-tuning, multi-metric evaluation, calibration, abstention and Grad-CAM — with a notebook runnable in Google Colab. Results remain modest and are not clinically validated.",
+        context:
+          "Academic project for the Computer Vision course in the third year of the Big Data bachelor's program (L3 Big Data). The V2 branch of the public repository contains the code, the Colab notebook, the trained model, the test results and the documentation (report, model card, V1 audit). The source dataset is from Khan, Hussain & Malik (2021), published under CC BY 4.0 on Mendeley Data (DOI 10.17632/gwbz3fsgp8.2); raw images are not versioned in the repository.",
+        contribution:
+          "Designed and implemented the full pipeline: data download and deduplication, leak-free stratified split, preprocessing, two-phase EfficientNetB0 training, evaluation and calibration, abstention, Grad-CAM, Colab notebook and pytest tests.",
+        approach: [
+          "Dataset: 928 source files verified with SHA-256, deduplicated to 491 unique images (437 exact duplicates), then stratified into 350 training / 70 validation / 71 test images.",
+          "Preprocessing: grayscale, aspect-preserving 224 × 224 letterbox and [0, 1] normalization; CLAHE and denoising remain available for ablation.",
+          "Model: EfficientNetB0 pretrained on ImageNet with a Rescaling(255) layer to fix the scale, dense and dropout layers, class weighting and mild augmentation.",
+          "Two-phase training (head only, then fine-tuning from block6a_expand_conv), checkpoint selection on validation loss and random seed 42.",
+          "Evaluation: accuracy, balanced accuracy, macro-F1, per-class sensitivity and specificity, AUROC, bootstrap confidence intervals, temperature calibration, abstention and baselines (majority class, 32 × 32 logistic regression).",
+          "Grad-CAM explainability, a notebook runnable in Google Colab, pytest tests and model documentation.",
+        ],
+        stack: ["Python", "Jupyter Notebook", "TensorFlow/Keras", "EfficientNetB0", "OpenCV", "scikit-learn", "NumPy", "Matplotlib", "pytest"],
+        results:
+          "On the 71 unique test images: 57.7% accuracy (95% CI [46.5%, 69.0%]), 55.2% balanced accuracy, 0.540 macro-F1 and 0.862 macro-AUROC. The 32 × 32 logistic regression baseline achieves higher accuracy (67.6%); at the 0.60 abstention threshold, the model accepts 23 of 71 images (32.4%) with 87.0% accuracy.",
+        limitations: [
+          "Only 491 unique images, including 30 IDM images (4 in the test set): wide confidence intervals and fragile per-class conclusions.",
+          "Possible selection bias: classes come from different departments in the source dataset; the model may learn layout or acquisition rather than ECG morphology.",
+          "No external validation or full patient clinical data; calibration does not improve ECE on the test set (0.132 → 0.142), and the CNN does not outperform logistic regression in accuracy.",
+          "Research demonstrator not clinically validated: it is neither a diagnosis nor a medical device.",
+        ],
+      },
+      notice: {
+        fr: "Démonstrateur de recherche en vision par ordinateur, non validé cliniquement. Les figures et prédictions présentées ne constituent pas un diagnostic médical.",
+        en: "Research computer vision demonstrator, not clinically validated. The figures and predictions shown are not a medical diagnosis.",
       },
     },
     {
