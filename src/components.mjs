@@ -2,6 +2,11 @@ import { createElement as h, Fragment } from "react";
 import { site } from "../content/site.mjs";
 import { routes, routeFor, href, asset } from "./routes.mjs";
 
+const previewMeta = () =>
+  process.env.PREVIEW === "1"
+    ? h("meta", { name: "robots", content: "noindex, nofollow" })
+    : null;
+
 function asText(value) {
   if (!value) return "";
   return Array.isArray(value) ? value.join(" ") : value;
@@ -51,7 +56,7 @@ function ListBlock({ items, heading }) {
   return h("section", { className: "block" }, h("h2", null, heading), content);
 }
 
-function LinksBlock({ links, ui }) {
+function LinksBlock({ links, lang, ui }) {
   if (!links?.length) return null;
   return h(
     "section",
@@ -60,19 +65,20 @@ function LinksBlock({ links, ui }) {
     h(
       "ul",
       { className: "link-list" },
-      ...links.map((link) =>
-        h(
+      ...links.map((link) => {
+        const label = typeof link.label === "string" ? link.label : link.label?.[lang];
+        return h(
           "li",
           { key: link.url },
           h(
             "a",
             { href: link.url, target: "_blank", rel: "noopener noreferrer" },
-            link.label,
+            label,
             " ↗",
             h("span", { className: "sr-only" }, ` ${ui.external}`),
           ),
-        ),
-      ),
+        );
+      }),
     ),
   );
 }
@@ -189,7 +195,8 @@ export function Layout({
       h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
       h("title", null, title),
       h("meta", { name: "description", content: description }),
-      h("meta", { name: "theme-color", content: "#FAFAF7" }),
+      h("meta", { name: "theme-color", content: "#F8FAFC" }),
+      previewMeta(),
       h("link", { rel: "alternate", hrefLang: "fr", href: sameLangHref }),
       h("link", { rel: "alternate", hrefLang: "en", href: alternateHref }),
       h("link", {
@@ -292,15 +299,7 @@ export function Layout({
             ),
             h("p", { className: "footer-name" }, site.name),
             h("p", { className: "footer-statement" }, site.positioning[lang]),
-            h(
-              "p",
-              { className: "footer-meta" },
-              site.location[lang],
-              " · ",
-              ui.updated,
-              " ",
-              site.lastUpdated,
-            ),
+            h("p", { className: "footer-meta" }, site.location[lang]),
           ),
           h(
             "div",
@@ -341,7 +340,6 @@ export function Layout({
           "div",
           { className: "wrap footer-bottom" },
           h("p", null, `© 2026 ${site.name}. ${ui.rights}`),
-          h("p", null, `${ui.updated} ${site.lastUpdated}`),
         ),
       ),
     ),
@@ -383,7 +381,7 @@ function ExperienceRow({ current, lang, entry, index }) {
     h(
       "div",
       { className: "experience-main" },
-      h("p", { className: "work-meta" }, entry.period),
+      h("p", { className: "work-meta" }, entry.period[lang]),
       h("h3", null, h("a", { href: href(current, routeFor(lang, entry)) }, data.title)),
       h("p", { className: "work-tagline" }, data.tagline),
     ),
@@ -683,7 +681,7 @@ function ExperienceRecord({ current, lang, entry }) {
       h(
         "div",
         null,
-        h("p", { className: "record-kicker" }, `${entry.period} · ${entry.domain}`),
+        h("p", { className: "record-kicker" }, `${entry.period[lang]} · ${entry.domain}`),
         h("h2", null, h("a", { href: href(current, routeFor(lang, entry)) }, data.title)),
       ),
       h(Badges, { entry, ui }),
@@ -943,9 +941,9 @@ export function ContactPage({ current, lang }) {
   );
 }
 
-function EntryMeta({ entry, ui }) {
+function EntryMeta({ entry, lang, ui }) {
   const rows = [];
-  if (entry.period) rows.push([ui.period, entry.period]);
+  if (entry.period) rows.push([ui.period, entry.period[lang]]);
   if (entry.domain) rows.push([ui.domain, entry.domain]);
   if (entry.year) rows.push([ui.year, entry.year]);
   if (!rows.length) return null;
@@ -955,6 +953,197 @@ function EntryMeta({ entry, ui }) {
     ...rows.map(([label, value]) =>
       h("div", { key: label }, h("dt", null, label), h("dd", null, value)),
     ),
+  );
+}
+
+function ProjectDemo({ lang, entry, ui }) {
+  const demo = entry.demo;
+  if (!demo?.embedUrl && !demo?.externalUrl) return null;
+  const title = demo.title?.[lang] || ui.demoTitle;
+  return h(
+    "div",
+    { className: "project-demo" },
+    h(
+      "div",
+      { className: "project-demo-head" },
+      h(
+        "div",
+        null,
+        h("p", { className: "kicker" }, ui.projectPreview),
+        h("h2", null, title),
+        demo.note?.[lang] ? h("p", { className: "project-demo-note" }, demo.note[lang]) : null,
+      ),
+      demo.externalUrl
+        ? h(
+            "a",
+            { className: "text-link", href: demo.externalUrl, target: "_blank", rel: "noopener noreferrer" },
+            `${ui.demoOpen} ↗`,
+          )
+        : null,
+    ),
+    demo.embedUrl
+      ? h(
+          "div",
+          { className: "project-demo-frame", "data-demo-frame": "" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "button demo-load",
+              "data-demo-load": demo.embedUrl,
+              "data-demo-title": title,
+              "data-demo-frame-label": ui.demoFrameTitle,
+            },
+            ui.demoLoad,
+          ),
+        )
+      : null,
+    demo.dataNote?.[lang]
+      ? h("p", { className: "project-demo-data-note" }, demo.dataNote[lang])
+      : null,
+  );
+}
+
+function ProjectGallery({ current, lang, entry, ui }) {
+  const items = entry.media.items;
+  const layout = entry.media.layout === "portrait" ? "portrait" : "landscape";
+  return h(
+    "div",
+    {
+      className: "gallery",
+      "data-gallery": "",
+      "data-layout": layout,
+      "data-gallery-zoom-label": ui.galleryZoom,
+      "data-gallery-close-label": ui.galleryClose,
+      "data-gallery-prev-label": ui.galleryPrev,
+      "data-gallery-next-label": ui.galleryNext,
+    },
+    h(
+      "div",
+      { className: "gallery-head" },
+      h("p", { className: "kicker" }, ui.projectPreview),
+      entry.media.note?.[lang]
+        ? h("p", { className: "gallery-note" }, entry.media.note[lang])
+        : null,
+    ),
+    h(
+      "div",
+      { className: "gallery-viewport", "data-gallery-viewport": "" },
+      ...items.map((item, index) =>
+        h(
+          "figure",
+          {
+            key: item.src,
+            className: "gallery-slide",
+            "data-gallery-slide": "",
+            "data-index": index,
+            hidden: index !== 0,
+          },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "gallery-zoom",
+              "data-gallery-zoom": "",
+              "aria-label": `${ui.galleryZoom} — ${item.caption[lang]}`,
+            },
+            h("img", {
+              src: asset(current, item.src),
+              alt: item.alt[lang],
+              decoding: "async",
+              loading: index === 0 ? "eager" : "lazy",
+            }),
+          ),
+          h(
+            "figcaption",
+            { className: "gallery-caption" },
+            h(
+              "span",
+              { className: "gallery-caption-index" },
+              `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`,
+            ),
+            h("span", null, item.caption[lang]),
+          ),
+        ),
+      ),
+    ),
+    items.length > 1
+      ? h(
+          "div",
+          { className: "gallery-controls", "data-gallery-controls": "" },
+          h(
+            "div",
+            { className: "gallery-bar" },
+            h(
+              "p",
+              { className: "gallery-count", "data-gallery-count": "", "aria-live": "polite" },
+              `01 / ${String(items.length).padStart(2, "0")}`,
+            ),
+            h("p", { className: "gallery-hint" }, ui.galleryZoomHint),
+            h(
+              "div",
+              { className: "gallery-nav" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "gallery-arrow",
+                  "data-gallery-prev": "",
+                  "aria-label": ui.galleryPrev,
+                },
+                "←",
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "gallery-arrow",
+                  "data-gallery-next": "",
+                  "aria-label": ui.galleryNext,
+                },
+                "→",
+              ),
+            ),
+          ),
+          h(
+            "div",
+            { className: "gallery-thumbs", role: "group", "aria-label": ui.galleryLabel },
+            ...items.map((item, index) =>
+              h(
+                "button",
+                {
+                  key: item.src,
+                  type: "button",
+                  className: "gallery-thumb",
+                  "data-gallery-thumb": "",
+                  "data-index": index,
+                  "aria-pressed": index === 0 ? "true" : "false",
+                  "aria-label": `${ui.galleryView} ${index + 1} — ${item.caption[lang]}`,
+                },
+                h("img", {
+                  src: asset(current, item.src),
+                  alt: "",
+                  loading: "lazy",
+                  decoding: "async",
+                }),
+              ),
+            ),
+          ),
+        )
+      : null,
+  );
+}
+
+function ProjectMedia({ current, lang, entry }) {
+  const ui = site.ui[lang];
+  if (!entry.media?.items?.length && !entry.demo) return null;
+  return h(
+    "section",
+    { className: "project-media", "aria-label": ui.projectPreview },
+    entry.demo ? h(ProjectDemo, { lang, entry, ui }) : null,
+    entry.media?.items?.length
+      ? h(ProjectGallery, { current, lang, entry, ui })
+      : null,
   );
 }
 
@@ -1027,9 +1216,10 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         "aside",
         { className: "entry-side" },
         h(Badges, { entry, ui }),
-        h(EntryMeta, { entry, ui }),
+        h(EntryMeta, { entry, lang, ui }),
       ),
     ),
+    embedded ? null : h(ProjectMedia, { current, lang, entry }),
     h(
       "div",
       { className: "entry-layout" },
@@ -1045,7 +1235,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         h(ListBlock, { items: data.results, heading: ui.results }),
         h(ListBlock, { items: data.limitations, heading: ui.limitations }),
         notice,
-        h(LinksBlock, { links: entry.links, ui }),
+        h(LinksBlock, { links: entry.links, lang, ui }),
       ),
       h(
         "aside",
@@ -1060,7 +1250,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
             )
           : null,
         entry.period
-          ? h("p", { className: "entry-aside-value" }, entry.period)
+          ? h("p", { className: "entry-aside-value" }, entry.period[lang])
           : null,
       ),
     ),
@@ -1130,7 +1320,7 @@ function CvExperience({ entry, ui, lang }) {
       "div",
       { className: "cv-entry-head" },
       h("h3", null, data.title),
-      h("span", null, entry.period),
+      h("span", null, entry.period[lang]),
     ),
     h("p", { className: "cv-entry-meta" }, entry.confidential ? ui.confidentialityNotice : entry.domain),
     h("p", null, data.summary),
@@ -1163,7 +1353,7 @@ export function CvPage({ current, lang }) {
         h(
           "div",
           null,
-          h("p", { className: "kicker" }, `CV · ${ui.updated} ${site.lastUpdated}`),
+          h("p", { className: "kicker" }, "CV"),
           h("h1", null, site.name),
           h("p", { className: "cv-title" }, ui.heroKicker),
           h("p", { className: "cv-intro" }, ui.cvIntro),
@@ -1171,7 +1361,12 @@ export function CvPage({ current, lang }) {
         h(
           "div",
           { className: "cv-actions" },
-          h("button", { type: "button", className: "button", "data-print": "" }, ui.printCv),
+          h(
+            "a",
+            { className: "button", href: href(current, site.cvPdf[lang]), download: "" },
+            ui.downloadCv,
+          ),
+          h("button", { type: "button", className: "button button-secondary", "data-print": "" }, ui.printCv),
           h(
             "a",
             { className: "button button-secondary", href: href(current, routes.contact(lang)) },
@@ -1276,7 +1471,9 @@ export function CvPage({ current, lang }) {
           ...site.languages[lang].map((item) => h("li", { key: item }, item)),
         ),
       ),
-      h("aside", { className: "notice notice-strict cv-note" }, h("p", null, ui.cvNote)),
+      ui.cvNote
+        ? h("aside", { className: "notice notice-strict cv-note" }, h("p", null, ui.cvNote))
+        : null,
       h("p", { className: "cv-print-hint" }, ui.printHint),
     ),
   );
@@ -1292,6 +1489,7 @@ export function RootRedirect() {
       h("meta", { charSet: "utf-8" }),
       h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
       h("title", null, site.name),
+      previewMeta(),
       h("link", { rel: "icon", href: "./assets/favicon.svg", type: "image/svg+xml" }),
       h("meta", { httpEquiv: "refresh", content: "0; url=./fr/index.html" }),
       h("link", { rel: "alternate", hrefLang: "fr", href: "./fr/index.html" }),

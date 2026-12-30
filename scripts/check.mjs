@@ -39,10 +39,18 @@ async function walk(dir) {
 
 uiKeySets(site.ui);
 
-if (site.entries.length !== 8) errors.push(`Expected 8 entries, found ${site.entries.length}`);
+if (site.entries.length !== 11) errors.push(`Expected 11 entries, found ${site.entries.length}`);
 
 for (const entry of site.entries) {
   if (!localizedKeys(entry)) errors.push(`${entry.slug}: FR/EN block keys differ`);
+  if (
+    entry.period &&
+    (typeof entry.period !== "object" ||
+      !entry.period.fr?.trim() ||
+      !entry.period.en?.trim())
+  ) {
+    errors.push(`${entry.slug}: period must provide FR and EN text`);
+  }
   for (const lang of ["fr", "en"]) {
     for (const field of ["title", "tagline", "summary"]) {
       if (!entry[lang]?.[field]?.trim()) errors.push(`${entry.slug}/${lang}: missing ${field}`);
@@ -53,6 +61,53 @@ for (const entry of site.entries) {
   }
   for (const link of entry.links || []) {
     if (!/^https:\/\//.test(link.url)) errors.push(`${entry.slug}: non-HTTPS link ${link.url}`);
+    if (typeof link.label === "string") {
+      if (!link.label.trim()) errors.push(`${entry.slug}: empty link label for ${link.url}`);
+    } else if (
+      !link.label?.fr?.trim() ||
+      !link.label?.en?.trim() ||
+      topKeys(link.label) !== "en,fr"
+    ) {
+      errors.push(`${entry.slug}: link label must be a string or provide FR and EN text (${link.url})`);
+    }
+  }
+  if (entry.media) {
+    const media = entry.media;
+    if (!["landscape", "portrait"].includes(media.layout)) {
+      errors.push(`${entry.slug}: media.layout must be landscape or portrait`);
+    }
+    if (!media.note?.fr?.trim() || !media.note?.en?.trim()) {
+      errors.push(`${entry.slug}: media.note must provide FR and EN text`);
+    }
+    if (!Array.isArray(media.items) || !media.items.length) {
+      errors.push(`${entry.slug}: media.items must be a non-empty array`);
+    }
+    for (const [index, item] of (media.items || []).entries()) {
+      const label = `${entry.slug}: media item ${index + 1}`;
+      if (!/^projects\/[a-z0-9-]+\/[a-z0-9._-]+\.(png|jpe?g|webp)$/i.test(item.src || "")) {
+        errors.push(`${label}: invalid src ${item.src}`);
+      }
+      for (const lang of ["fr", "en"]) {
+        if (!item.alt?.[lang]?.trim()) errors.push(`${label}: missing ${lang} alt`);
+        if (!item.caption?.[lang]?.trim()) errors.push(`${label}: missing ${lang} caption`);
+      }
+      if (item.src) {
+        const assetPath = path.join(dist, "assets", item.src);
+        const exists = await readFile(assetPath).then(() => true).catch(() => false);
+        if (!exists) errors.push(`${label}: missing asset ${item.src}`);
+      }
+    }
+  }
+  if (entry.demo) {
+    const demo = entry.demo;
+    if (!demo.embedUrl && !demo.externalUrl) {
+      errors.push(`${entry.slug}: demo requires embedUrl or externalUrl`);
+    }
+    for (const key of ["embedUrl", "externalUrl"]) {
+      if (demo[key] && !/^https:\/\//.test(demo[key])) {
+        errors.push(`${entry.slug}: demo.${key} must use HTTPS`);
+      }
+    }
   }
 }
 
@@ -74,13 +129,34 @@ const sensitiveStrings = [
   "Système de Gestion Foncière",
   "Système de Gestion Fonciere",
   "CV_Mouhamadou_Falilou_DIAGNE_Dec2026",
-  "assets/cv/",
 ];
+
+const publicCvFiles = new Set(
+  Object.entries(site.cvPdf || {}).map(([lang, file]) => {
+    if (!/^assets\/cv\/[A-Za-z0-9._-]+\.pdf$/.test(file || "")) {
+      errors.push(`site.cvPdf.${lang}: invalid public PDF path`);
+    }
+    return path.posix.basename(file || "");
+  }),
+);
+if (!site.cvPdf?.fr || !site.cvPdf?.en) errors.push("site.cvPdf must define fr and en PDFs");
 
 const cvDir = path.join(dist, "assets", "cv");
 const cvFiles = await readdir(cvDir).catch(() => []);
-if (cvFiles.length) {
-  errors.push(`dist/assets/cv must stay empty; found ${cvFiles.length} file(s)`);
+for (const name of cvFiles) {
+  if (!publicCvFiles.has(name)) {
+    errors.push(`dist/assets/cv contains an unauthorized file: ${name}`);
+  }
+}
+for (const name of publicCvFiles) {
+  if (!cvFiles.includes(name)) {
+    errors.push(`dist/assets/cv is missing the public CV PDF: ${name}`);
+  } else {
+    const pdf = await readFile(path.join(cvDir, name));
+    if (pdf.subarray(0, 5).toString() !== "%PDF-") {
+      errors.push(`dist/assets/cv/${name}: not a valid PDF file`);
+    }
+  }
 }
 
 for (const file of files) {
@@ -109,13 +185,37 @@ for (const file of files) {
   for (const term of sensitiveStrings) {
     if (html.includes(term)) errors.push(`${relative}: sensitive string "${term}" leaked into output`);
   }
-  if (/href="[^"]*\.pdf"/i.test(html)) errors.push(`${relative}: PDF link leaked into output`);
+  for (const match of html.matchAll(/<a\b[^>]*href="([^"]*\.pdf)"[^>]*>/gi)) {
+    const [tag, link] = match;
+    const name = path.posix.basename(link);
+    if (!publicCvFiles.has(name)) {
+      errors.push(`${relative}: unauthorized PDF link ${link}`);
+    }
+    if (!/\bdownload(?:\s|=|>)/i.test(tag)) {
+      errors.push(`${relative}: PDF link is missing the download attribute: ${link}`);
+    }
+    if (relative !== "fr/cv/index.html" && relative !== "en/cv/index.html") {
+      errors.push(`${relative}: PDF link is only allowed on the CV pages`);
+    }
+  }
+  if (relative === "fr/cv/index.html" && !html.includes("CV_Mouhamadou_Falilou_DIAGNE_FR.pdf")) {
+    errors.push("fr/cv/index.html: missing the French public CV PDF link");
+  }
+  if (relative === "en/cv/index.html" && !html.includes("CV_Mouhamadou_Falilou_DIAGNE_EN.pdf")) {
+    errors.push("en/cv/index.html: missing the English public CV PDF link");
+  }
 
   const hrefs = [...html.matchAll(/href="(\.[^"#?]+)"/g)].map((match) => match[1]);
   for (const href of hrefs) {
     const target = path.resolve(path.dirname(file), href);
     const exists = await readFile(target).then(() => true).catch(() => false);
     if (!exists) errors.push(`${relative}: broken local link ${href}`);
+  }
+  const sources = [...html.matchAll(/<img\b[^>]*\bsrc="(\.[^"#?]+)"/g)].map((match) => match[1]);
+  for (const src of sources) {
+    const target = path.resolve(path.dirname(file), src);
+    const exists = await readFile(target).then(() => true).catch(() => false);
+    if (!exists) errors.push(`${relative}: broken local image ${src}`);
   }
 }
 

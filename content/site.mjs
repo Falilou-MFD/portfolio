@@ -17,7 +17,10 @@ export const site = {
     huggingface: "https://huggingface.co/Falilou-MFD",
     linkedin: "https://linkedin.com/in/faliloumfd",
   },
-  lastUpdated: "2026-12-08",
+  cvPdf: {
+    fr: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf",
+    en: "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf",
+  },
 
   positioning: {
     fr: "Je conçois des solutions de données et des applications utiles, à la croisée de la data, de l'IA, de l'ingénierie et de la santé.",
@@ -168,7 +171,7 @@ export const site = {
       viewProject: "Voir le projet",
       viewEntry: "Voir l'expérience",
       viewDetails: "Voir la fiche",
-      selectedWork: "Projets sélectionnés",
+      selectedWork: "Projets & réalisations",
       relatedWork: "Travaux liés",
       experienceTeaser: "Expériences professionnelles",
       focusAreas: "Axes de travail",
@@ -195,9 +198,9 @@ export const site = {
       contactIntro:
         "Vous pouvez m'écrire directement par e-mail ou utiliser le formulaire ci-dessous. Mon profil LinkedIn reste disponible pour un premier échange.",
       cvIntro:
-        "Parcours, expériences, compétences et projets sélectionnés. La version en ligne est volontairement anonymisée pour l'expérience 2026.",
-      cvNote:
-        "Le PDF original n'est pas publié : il contient des informations couvertes par la confidentialité. L'impression du navigateur permet d'enregistrer cette page en PDF.",
+        "Parcours, expériences, compétences, projets et réalisations.",
+      cvNote: null,
+      downloadCv: "Télécharger le CV PDF",
       myContribution: "Ma contribution",
       projectStack: "Stack du projet",
       verifiedStack: "Technologies vérifiées",
@@ -209,7 +212,6 @@ export const site = {
       links: "Liens",
       status: "Statut",
       year: "Année",
-      updated: "Mis à jour le",
       period: "Période",
       domain: "Domaine",
       formation: "Formation",
@@ -222,7 +224,7 @@ export const site = {
       location: "Localisation",
       printCv: "Imprimer / PDF",
       printHint: "L'impression du navigateur permet d'enregistrer cette page en PDF.",
-      selectedProjects: "Projets sélectionnés",
+      selectedProjects: "Projets & réalisations",
       backToTop: "Haut de page",
       footerNav: "Navigation",
       footerOnline: "En ligne",
@@ -250,6 +252,18 @@ export const site = {
       external: "Lien externe",
       allFocus: "Data · Intelligence artificielle · Ingénierie · Santé",
       filterLabel: "Filtrer les projets",
+      projectPreview: "Aperçu du projet",
+      galleryLabel: "Captures du projet",
+      galleryView: "Afficher la capture",
+      galleryZoom: "Agrandir la capture",
+      galleryZoomHint: "Cliquez sur une capture pour l'agrandir.",
+      galleryClose: "Fermer l'aperçu",
+      galleryPrev: "Capture précédente",
+      galleryNext: "Capture suivante",
+      demoTitle: "Démo interactive",
+      demoLoad: "Charger la démo interactive",
+      demoOpen: "Ouvrir dans un nouvel onglet",
+      demoFrameTitle: "Démo interactive du projet",
     },
     en: {
       skip: "Skip to content",
@@ -272,7 +286,7 @@ export const site = {
       viewProject: "View project",
       viewEntry: "View experience",
       viewDetails: "View details",
-      selectedWork: "Selected work",
+      selectedWork: "Projects & Work",
       relatedWork: "Related work",
       experienceTeaser: "Professional experience",
       focusAreas: "Focus areas",
@@ -299,9 +313,9 @@ export const site = {
       contactIntro:
         "You can email me directly or use the form below. My LinkedIn profile is also available for a first conversation.",
       cvIntro:
-        "Background, experience, skills and selected projects. This online version is intentionally anonymized for the 2026 experience.",
-      cvNote:
-        "The original PDF is not published because it contains confidential information. Use your browser's print dialog to save this page as a PDF.",
+        "Background, experience, skills, projects and work.",
+      cvNote: null,
+      downloadCv: "Download CV PDF",
       myContribution: "My contribution",
       projectStack: "Project stack",
       verifiedStack: "Verified stack",
@@ -313,7 +327,6 @@ export const site = {
       links: "Links",
       status: "Status",
       year: "Year",
-      updated: "Updated",
       period: "Period",
       domain: "Domain",
       formation: "Education",
@@ -326,7 +339,7 @@ export const site = {
       location: "Location",
       printCv: "Print / PDF",
       printHint: "Use your browser's print dialog to save this page as a PDF.",
-      selectedProjects: "Selected projects",
+      selectedProjects: "Projects & Work",
       backToTop: "Back to top",
       footerNav: "Navigation",
       footerOnline: "Online",
@@ -354,6 +367,18 @@ export const site = {
       external: "External link",
       allFocus: "Data · Artificial intelligence · Engineering · Health",
       filterLabel: "Filter projects",
+      projectPreview: "Project preview",
+      galleryLabel: "Project screenshots",
+      galleryView: "View screenshot",
+      galleryZoom: "Enlarge screenshot",
+      galleryZoomHint: "Click a screenshot to enlarge it.",
+      galleryClose: "Close preview",
+      galleryPrev: "Previous screenshot",
+      galleryNext: "Next screenshot",
+      demoTitle: "Interactive demo",
+      demoLoad: "Load interactive demo",
+      demoOpen: "Open in a new tab",
+      demoFrameTitle: "Interactive project demo",
     },
   },
 
@@ -382,7 +407,181 @@ export const site = {
       year: "2026",
       filters: ["health", "data", "academic"],
       tags: ["Collectif", "Java", "PostgreSQL", "Santé"],
-      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/SangConnect" }],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/SangConnect_bis" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'application exécutée localement — comptes et données de démonstration synthétiques ; envoi de SMS simulé.",
+          en: "Captures from the locally running application — synthetic demo accounts and data; SMS sending is simulated.",
+        },
+        items: [
+          {
+            src: "projects/sangconnect/accueil.png",
+            alt: {
+              fr: "Page d'accueil de SangConnect avec sélection d'un produit et d'un groupe sanguin.",
+              en: "SangConnect home page with product and blood group selectors.",
+            },
+            caption: {
+              fr: "Accueil — recherche des banques par produit et groupe sanguin.",
+              en: "Home — find blood banks by product and blood group.",
+            },
+          },
+          {
+            src: "projects/sangconnect/comprendre-le-don.png",
+            alt: {
+              fr: "Page Comprendre le don de SangConnect avec les informations pratiques sur le don de sang.",
+              en: "SangConnect Understand Donation page with practical blood donation information.",
+            },
+            caption: {
+              fr: "Comprendre le don — informations pratiques sur le parcours de don.",
+              en: "Understand donation — practical information about the donation process.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banques.png",
+            alt: {
+              fr: "Carte des banques de sang partenaires au Sénégal.",
+              en: "Map of partner blood banks in Senegal.",
+            },
+            caption: {
+              fr: "Banques de sang — carte interactive et informations pratiques.",
+              en: "Blood banks — interactive map and practical information.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banques-liste.png",
+            alt: {
+              fr: "Liste des banques de sang affichée sous la carte avec type, zone et téléphone.",
+              en: "Blood bank list displayed below the map with type, area and phone number.",
+            },
+            caption: {
+              fr: "Annuaire des banques — liste des huit banques de sang connectées.",
+              en: "Blood bank directory — list of the eight connected blood banks.",
+            },
+          },
+          {
+            src: "projects/sangconnect/inscription.png",
+            alt: {
+              fr: "Formulaire d'inscription donneur SangConnect organisé en étapes identité, compte et consentement.",
+              en: "SangConnect donor registration form organized into identity, account and consent steps.",
+            },
+            caption: {
+              fr: "Inscription — création d'un compte donneur en trois étapes.",
+              en: "Registration — donor account creation in three steps.",
+            },
+          },
+          {
+            src: "projects/sangconnect/connexion.png",
+            alt: {
+              fr: "Écran de connexion SangConnect avec champs d'identifiant et de mot de passe.",
+              en: "SangConnect sign-in screen with identifier and password fields.",
+            },
+            caption: {
+              fr: "Connexion — authentification à l'espace personnel.",
+              en: "Sign in — authentication to the personal account area.",
+            },
+          },
+          {
+            src: "projects/sangconnect/tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord national d'administration de SangConnect.",
+              en: "SangConnect national administration dashboard.",
+            },
+            caption: {
+              fr: "Tableau de bord national — vue consolidée de la démonstration.",
+              en: "National dashboard — consolidated demonstration view.",
+            },
+          },
+          {
+            src: "projects/sangconnect/donneur-profil.png",
+            alt: {
+              fr: "Profil du donneur Awa Diop avec sa carte donneur à QR code et son historique protégé.",
+              en: "Donor profile for Awa Diop with a QR-code donor card and protected history.",
+            },
+            caption: {
+              fr: "Profil donneur — carte donneur avec QR code et historique protégé.",
+              en: "Donor profile — donor card with QR code and protected history.",
+            },
+          },
+          {
+            src: "projects/sangconnect/donneur-alertes.png",
+            alt: {
+              fr: "Écran des appels au don de SangConnect affichant une alerte critique compatible avec le groupe et la zone du donneur.",
+              en: "SangConnect donation call screen showing a critical alert matching the donor's blood group and area.",
+            },
+            caption: {
+              fr: "Alertes SOS donneur — appels au don compatibles avec le groupe et la zone.",
+              en: "Donor SOS alerts — donation calls matching blood group and area.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord de la banque CNTS (Fann) avec indicateurs de stock et graphique par groupe sanguin.",
+              en: "CNTS (Fann) blood bank dashboard with stock indicators and a chart by blood group.",
+            },
+            caption: {
+              fr: "Tableau de bord banque — indicateurs de stock et alertes du CNTS (Fann).",
+              en: "Blood bank dashboard — stock indicators and alerts for CNTS (Fann).",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-recherche-donneur.png",
+            alt: {
+              fr: "Recherche d'un donneur par numéro dans l'espace banque, avec le résultat Awa Diop pour le numéro 1000001.",
+              en: "Donor search by number in the blood bank area, showing Awa Diop for donor number 1000001.",
+            },
+            caption: {
+              fr: "Recherche donneur — résultat pour le numéro donneur 1000001 (compte de démonstration).",
+              en: "Donor search — result for donor number 1000001 (demo account).",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-stocks.png",
+            alt: {
+              fr: "Écran Stocks & mouvements du CNTS (Fann) avec niveaux par groupe sanguin et lots actifs.",
+              en: "CNTS (Fann) Stocks & movements screen with levels by blood group and active batches.",
+            },
+            caption: {
+              fr: "Stocks & mouvements — niveaux par groupe sanguin et lots actifs.",
+              en: "Stocks & movements — levels by blood group and active batches.",
+            },
+          },
+          {
+            src: "projects/sangconnect/banque-alertes-sos.png",
+            alt: {
+              fr: "Formulaire de nouvelle alerte SOS de la banque et suivi du cycle de vie des alertes.",
+              en: "Blood bank new SOS alert form and alert lifecycle tracking.",
+            },
+            caption: {
+              fr: "Alertes SOS banque — création d'une alerte et suivi de son cycle de vie.",
+              en: "Blood bank SOS alerts — alert creation and lifecycle tracking.",
+            },
+          },
+          {
+            src: "projects/sangconnect/admin-comptes.png",
+            alt: {
+              fr: "Écran Comptes & accès avec création de compte agent et liste des comptes existants.",
+              en: "Accounts & access screen with agent account creation and a list of existing accounts.",
+            },
+            caption: {
+              fr: "Comptes & accès — création de comptes agents et état des comptes existants.",
+              en: "Accounts & access — agent account creation and existing account status.",
+            },
+          },
+          {
+            src: "projects/sangconnect/admin-donneurs.png",
+            alt: {
+              fr: "Gestion des donneurs avec filtres, tableau des donneurs de démonstration et actions d'anonymisation.",
+              en: "Donor management with filters, a demo donor table and anonymization actions.",
+            },
+            caption: {
+              fr: "Gestion des donneurs — recherche, filtres et anonymisation.",
+              en: "Donor management — search, filters and anonymization.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "SangConnect",
         tagline: "Une plateforme de collecte de sang née du DIT Hackathon 2026.",
@@ -504,7 +703,6 @@ export const site = {
       tags: ["Python", "ML", "Hugging Face"],
       links: [
         { label: "Hugging Face", url: "https://huggingface.co/Falilou-MFD" },
-        { label: "ECG (GitHub)", url: "https://github.com/Falilou-MFD/projet_ecg" },
       ],
       fr: {
         title: "Data Lab",
@@ -520,15 +718,13 @@ export const site = {
           "État neuf/occasion d'un véhicule : classification XGBoost.",
           "Indice de performance d'un élève : régression XGBoost.",
           "Segmentation de vendeurs en ligne : KMeans, PCA et score de silhouette.",
-          "Classification d'images ECG : projet académique avec EfficientNetB0, non finalisé, sans résultat publié.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy", "TensorFlow/Keras", "OpenCV"],
+        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
         results: null,
         limitations: [
           "Aucun rapport d'évaluation chiffré n'est publié.",
           "Certains jeux de données n'ont pas de licence documentée.",
           "Les démonstrations utilisent l'offre gratuite Hugging Face : mise en veille et démarrage à froid.",
-          "Le projet ECG est un exercice académique incomplet, pas un dispositif médical.",
         ],
       },
       en: {
@@ -545,15 +741,13 @@ export const site = {
           "Vehicle condition (new/used): XGBoost classification.",
           "Student performance index: XGBoost regression.",
           "Online seller segmentation: KMeans, PCA and silhouette score.",
-          "ECG image classification: academic project with EfficientNetB0, unfinished, no published result.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy", "TensorFlow/Keras", "OpenCV"],
+        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
         results: null,
         limitations: [
           "No quantitative evaluation report is published.",
           "Some datasets have no documented license.",
           "Demos use the free Hugging Face tier: sleep mode and cold starts.",
-          "The ECG project is an unfinished academic exercise, not a medical device.",
         ],
       },
     },
@@ -566,45 +760,212 @@ export const site = {
       year: null,
       filters: ["health", "data", "academic"],
       tags: ["R", "Shiny", "Santé", "Licence 1"],
-      links: [],
+      links: [
+        { label: "GitHub", url: "https://github.com/Falilou-MFD/Covid_dashboard" },
+        {
+          label: { fr: "Démo Shiny", en: "Shiny demo" },
+          url: "https://faliloumfd.shinyapps.io/covid-dashboard/",
+        },
+      ],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de la démo Shiny publique sur shinyapps.io — données historiques du jeu de données du projet (type Our World in Data, arrêtées au 12/06/2022).",
+          en: "Captures from the public Shiny demo on shinyapps.io — historical data from the project dataset (Our World in Data type, ending 12/06/2022).",
+        },
+        items: [
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble.png",
+            alt: {
+              fr: "Vue d'ensemble du tableau de bord COVID-19 avec quatre indicateurs clés et la courbe des nouveaux cas au Sénégal.",
+              en: "COVID-19 dashboard overview with four key indicators and the new cases curve for Senegal.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — indicateurs clés et évolution des nouveaux cas au Sénégal.",
+              en: "Overview — key indicators and new cases trend for Senegal.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-lissage.png",
+            alt: {
+              fr: "Courbe des nouveaux cas au Sénégal lissée sur 7 jours (moyenne mobile) dans la vue d'ensemble.",
+              en: "Senegal new cases curve smoothed over 7 days (moving average) in the overview.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — lissage sur 7 jours activé.",
+              en: "Overview — 7-day smoothing enabled.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-analyses.png",
+            alt: {
+              fr: "Graphiques complémentaires du tableau de bord : nuage cas totaux/nouveaux cas, boîtes à moustaches par continent et facettes des nouveaux cas et décès.",
+              en: "Additional dashboard charts: total vs new cases scatter, box plots by continent and new cases/deaths facets.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — nuage de points, répartition par continent et facettes des nouveaux cas et décès.",
+              en: "Overview — scatter plot, distribution by continent and new cases/deaths facets.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-afrique-deces.png",
+            alt: {
+              fr: "Vue d'ensemble filtrée sur le continent Afrique avec la variable Nouveaux décès lissée pour le Sénégal.",
+              en: "Overview filtered to Africa with the smoothed New deaths variable for Senegal.",
+            },
+            caption: {
+              fr: "Filtres — continent Afrique, variable Nouveaux décès et lissage sur 7 jours.",
+              en: "Filters — Africa continent, New deaths variable and 7-day smoothing.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/vue-ensemble-deces-totaux.png",
+            alt: {
+              fr: "Vue d'ensemble avec la variable Décès totaux sélectionnée pour le Sénégal.",
+              en: "Overview with the Total deaths variable selected for Senegal.",
+            },
+            caption: {
+              fr: "Vue d'ensemble — variable Décès totaux sélectionnée.",
+              en: "Overview — Total deaths variable selected.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/tableau-donnees.png",
+            alt: {
+              fr: "Tableau des données paginé du tableau de bord COVID-19 pour le Sénégal, trié par date décroissante.",
+              en: "Paginated COVID-19 dashboard data table for Senegal, sorted by descending date.",
+            },
+            caption: {
+              fr: "Tableau des données — 801 entrées pour le Sénégal, pagination et tri.",
+              en: "Data table — 801 entries for Senegal, pagination and sorting.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/tableau-recherche.png",
+            alt: {
+              fr: "Tableau des données filtré avec le terme de recherche 2021 dans le tableau de bord COVID-19.",
+              en: "Filtered data table with the search term 2021 in the COVID-19 dashboard.",
+            },
+            caption: {
+              fr: "Tableau des données — recherche « 2021 » (365 entrées filtrées).",
+              en: "Data table — “2021” search (365 filtered entries).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays.png",
+            alt: {
+              fr: "Carte mondiale choroplèthe des cas cumulés de COVID-19 par pays.",
+              en: "World choropleth map of cumulative COVID-19 cases by country.",
+            },
+            caption: {
+              fr: "Carte par pays — cas cumulés par pays sur la période sélectionnée.",
+              en: "Country map — cumulative cases by country for the selected period.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays-infobulle.png",
+            alt: {
+              fr: "Carte mondiale des cas cumulés avec l'infobulle détaillée du Sénégal.",
+              en: "World map of cumulative cases with the detailed Senegal tooltip.",
+            },
+            caption: {
+              fr: "Carte par pays — infobulle du Sénégal (population, cas, décès et taux de létalité).",
+              en: "Country map — Senegal tooltip (population, cases, deaths and case fatality rate).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-pays-afrique.png",
+            alt: {
+              fr: "Carte mondiale des cas cumulés filtrée sur le continent Afrique ; seuls les pays africains sont colorés.",
+              en: "World map of cumulative cases filtered to the Africa continent; only African countries are colored.",
+            },
+            caption: {
+              fr: "Carte par pays — filtre continent Afrique appliqué.",
+              en: "Country map — Africa continent filter applied.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-continent.png",
+            alt: {
+              fr: "Carte mondiale choroplèthe des cas cumulés agrégés par continent.",
+              en: "World choropleth map of cumulative cases aggregated by continent.",
+            },
+            caption: {
+              fr: "Carte par continent — cas cumulés agrégés par continent.",
+              en: "Continent map — cumulative cases aggregated by continent.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/carte-continent-infobulle.png",
+            alt: {
+              fr: "Carte des continents avec l'infobulle agrégée de l'Afrique (41 pays).",
+              en: "Continent map with the aggregated Africa tooltip (41 countries).",
+            },
+            caption: {
+              fr: "Carte par continent — infobulle agrégée de l'Afrique (41 pays).",
+              en: "Continent map — aggregated Africa tooltip (41 countries).",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/analyses-croisees.png",
+            alt: {
+              fr: "Analyses croisées : décès pour 100 000 habitants comparés à la mortalité cardiovasculaire et à la prévalence du diabète, avec l'évolution pour le Sénégal.",
+              en: "Cross analyses: deaths per 100,000 inhabitants compared with cardiovascular mortality and diabetes prevalence, plus the trend for Senegal.",
+            },
+            caption: {
+              fr: "Analyses croisées — deux nuages de points par pays et évolution des décès pour 100 000 habitants au Sénégal.",
+              en: "Cross analyses — two country scatter plots and deaths per 100,000 inhabitants trend for Senegal.",
+            },
+          },
+          {
+            src: "projects/covid-19-dashboard/analyses-croisees-afrique.png",
+            alt: {
+              fr: "Analyses croisées filtrées sur le continent Afrique : nuages de points des pays africains et évolution pour le Sénégal.",
+              en: "Cross analyses filtered to Africa: scatter plots for African countries and trend for Senegal.",
+            },
+            caption: {
+              fr: "Analyses croisées — filtre continent Afrique appliqué aux nuages de points.",
+              en: "Cross analyses — Africa continent filter applied to the scatter plots.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "Tableau de bord de suivi de la COVID-19",
         tagline: "Un projet académique de visualisation avec R et R Shiny.",
         summary:
-          "Tableau de bord interactif développé avec R et R Shiny dans le cadre d'un projet académique individuel de Licence 1, destiné au suivi d'indicateurs liés à la COVID-19. Le projet est terminé et n'est pas encore redéployé en ligne.",
+          "Tableau de bord interactif développé avec R et R Shiny dans le cadre d'un projet académique individuel de Licence 1, destiné au suivi d'indicateurs liés à la COVID-19. Le projet est terminé et sa démonstration Shiny est accessible en ligne.",
         context:
           "Projet académique individuel, Licence 1, examen de langage R. Le jeu de données a été fourni dans le cadre du cours.",
         contribution: "Travail individuel : conception et développement de l'application R Shiny.",
         approach: [
-          "Application R Shiny organisée autour d'indicateurs et de visualisations interactives.",
-          "Packages utilisés : ggplot2, dplyr, leaflet, plotly et shinydashboard, entre autres.",
+          "Application R Shiny organisée en cinq vues : vue d'ensemble, tableau des données, cartes par pays et par continent, et analyses croisées.",
+          "Packages utilisés (V2) : shiny, shinydashboard, dplyr, ggplot2, plotly et DT.",
         ],
-        stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
+        stack: ["R", "R Shiny", "ggplot2", "dplyr", "plotly", "DT", "shinydashboard"],
         results: null,
         limitations: [
-          "Projet non déployé en production.",
-          "Lien de démonstration à rétablir.",
-          "Liste détaillée des indicateurs non publiée.",
+          "Démonstration publique Shiny hébergée sur shinyapps.io, sans usage de production.",
+          "Données historiques arrêtées au 12/06/2022 et non mises à jour automatiquement ; 122 pays couverts après nettoyage.",
         ],
       },
       en: {
         title: "COVID-19 Monitoring Dashboard",
         tagline: "An academic data visualization project built with R and R Shiny.",
         summary:
-          "An interactive dashboard developed with R and R Shiny for an individual first-year academic project, designed to monitor COVID-19-related indicators. The project is complete and is not yet redeployed online.",
+          "An interactive dashboard developed with R and R Shiny for an individual first-year academic project, designed to monitor COVID-19-related indicators. The project is complete and its Shiny demo is available online.",
         context:
           "Individual academic project, first year of university, R language exam. The dataset was provided as part of the course.",
         contribution: "Individual work: design and development of the R Shiny application.",
         approach: [
-          "An R Shiny application organized around indicators and interactive visualizations.",
-          "Packages used include ggplot2, dplyr, leaflet, plotly and shinydashboard, among others.",
+          "An R Shiny application organized into five views: overview, data table, country and continent maps, and cross analyses.",
+          "Packages used (V2): shiny, shinydashboard, dplyr, ggplot2, plotly and DT.",
         ],
-        stack: ["R", "R Shiny", "ggplot2", "dplyr", "leaflet", "plotly", "shinydashboard"],
+        stack: ["R", "R Shiny", "ggplot2", "dplyr", "plotly", "DT", "shinydashboard"],
         results: null,
         limitations: [
-          "Not deployed in production.",
-          "Demo link to be restored.",
-          "Detailed list of indicators not published.",
+          "Public Shiny demo hosted on shinyapps.io, not intended for production use.",
+          "Historical data ending 12/06/2022 and not updated automatically; 122 countries covered after cleaning.",
         ],
       },
     },
@@ -614,41 +975,799 @@ export const site = {
       order: 5,
       featured: false,
       status: ["in-progress"],
-      year: null,
+      year: "2026",
       filters: ["mobile"],
-      tags: ["Flutter", "Mobile", "Coran"],
-      links: [],
+      tags: ["Flutter", "Dart", "SQLite", "Coran"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/Hifz" }],
+      media: {
+        layout: "portrait",
+        note: {
+          fr: "Captures de la version web locale (build Flutter expérimental) — corpus embarqué, sans persistance des passages enregistrés.",
+          en: "Captures from the local experimental Flutter web build — bundled corpus, with no persistence for saved passages.",
+        },
+        items: [
+          {
+            src: "projects/hifz/accueil.png",
+            alt: {
+              fr: "Tableau de bord du MVP Hifz avec révisions dues et modules.",
+              en: "Hifz MVP dashboard with due reviews and modules.",
+            },
+            caption: {
+              fr: "Accueil — tableau de bord du MVP et accès aux modules.",
+              en: "Home — MVP dashboard and module access.",
+            },
+          },
+          {
+            src: "projects/hifz/bibliotheque.png",
+            alt: {
+              fr: "Bibliothèque des sourates Hifz avec sélection Hafs ou Warsh.",
+              en: "Hifz surah library with Hafs or Warsh selection.",
+            },
+            caption: {
+              fr: "Bibliothèque — sourates et riwāya (Hafs/Warsh).",
+              en: "Library — surahs and riwāya (Hafs/Warsh).",
+            },
+          },
+          {
+            src: "projects/hifz/bibliotheque-warsh.png",
+            alt: {
+              fr: "Bibliothèque Hifz avec la riwāya Warsh sélectionnée et la liste des sourates.",
+              en: "Hifz library with the Warsh riwāya selected and the list of surahs.",
+            },
+            caption: {
+              fr: "Bibliothèque — riwāya Warsh sélectionnée.",
+              en: "Library — Warsh riwāya selected.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture.png",
+            alt: {
+              fr: "Écran de lecture Hifz de la sourate 1 en arabe (Hafs) avec options de langue.",
+              en: "Hifz reading screen for surah 1 in Arabic (Hafs) with language options.",
+            },
+            caption: {
+              fr: "Lecture (Hafs) — sourate en arabe avec options de traduction, translittération et wolof.",
+              en: "Reading (Hafs) — surah in Arabic with translation, transliteration and Wolof options.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-warsh.png",
+            alt: {
+              fr: "Écran de lecture Hifz en riwāya Warsh avec l'avertissement sur les options de langue indisponibles.",
+              en: "Hifz reading screen in the Warsh riwāya with a notice that language options are unavailable.",
+            },
+            caption: {
+              fr: "Lecture (Warsh) — sourate 1 en arabe ; options de langue indisponibles pour cette riwāya.",
+              en: "Reading (Warsh) — surah 1 in Arabic; language options unavailable for this riwāya.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-francais.png",
+            alt: {
+              fr: "Lecture Hifz avec la traduction française affichée sous les versets arabes.",
+              en: "Hifz reading screen with the French translation displayed below the Arabic verses.",
+            },
+            caption: {
+              fr: "Lecture — traduction française activée.",
+              en: "Reading — French translation enabled.",
+            },
+          },
+          {
+            src: "projects/hifz/lecture-wolof.png",
+            alt: {
+              fr: "Lecture Hifz avec la traduction en wolof affichée sous les versets arabes.",
+              en: "Hifz reading screen with the Wolof translation displayed below the Arabic verses.",
+            },
+            caption: {
+              fr: "Lecture — traduction en wolof activée.",
+              en: "Reading — Wolof translation enabled.",
+            },
+          },
+          {
+            src: "projects/hifz/seance-guidee.png",
+            alt: {
+              fr: "Écran de séance guidée Hifz avec modes, riwāya et niveaux d'aide.",
+              en: "Hifz guided session screen with modes, riwāya and help levels.",
+            },
+            caption: {
+              fr: "Séance guidée — mode, riwāya, niveau d'aide et saisie des tentatives.",
+              en: "Guided session — mode, riwāya, help level and attempt entry.",
+            },
+          },
+          {
+            src: "projects/hifz/seance-guidee-tentative.png",
+            alt: {
+              fr: "Séance guidée Hifz avec une tentative ajoutée dans la session et le résultat proposé.",
+              en: "Hifz guided session with one attempt added to the session and the proposed result.",
+            },
+            caption: {
+              fr: "Séance guidée — tentative ajoutée dans la session et résultat proposé.",
+              en: "Guided session — attempt added to the session and proposed result.",
+            },
+          },
+          {
+            src: "projects/hifz/evaluation.png",
+            alt: {
+              fr: "Écran d'évaluation Hifz avec exactitude, fluidité et niveau sémantique.",
+              en: "Hifz evaluation screen with accuracy, fluency and semantic level.",
+            },
+            caption: {
+              fr: "Évaluation — exactitude, fluidité et niveau sémantique.",
+              en: "Evaluation — accuracy, fluency and semantic level.",
+            },
+          },
+          {
+            src: "projects/hifz/creer-passage.png",
+            alt: {
+              fr: "Formulaire Hifz de création d'un passage avec type de séance, riwāya, sourate et plage de versets.",
+              en: "Hifz passage creation form with session type, riwāya, surah and verse range.",
+            },
+            caption: {
+              fr: "Créer un passage — formulaire de configuration (non enregistré dans ce build web).",
+              en: "Create a passage — configuration form (not saved in this web build).",
+            },
+          },
+          {
+            src: "projects/hifz/banque-references.png",
+            alt: {
+              fr: "Écran Banque de références (Hafs) présentant le module d'enregistrement audio des premiers versets.",
+              en: "Reference library (Hafs) screen presenting the audio recording module for the first verses.",
+            },
+            caption: {
+              fr: "Banque de références (Hafs) — module d'enregistrement des références audio.",
+              en: "Reference library (Hafs) — audio reference recording module.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "Hifz",
-        tagline: "Une application mobile personnelle pour apprendre, réviser et réciter le Coran.",
+        tagline: "Une application Flutter personnelle pour lire, mémoriser et réviser le Coran.",
         summary:
-          "Hifz est une application mobile personnelle réalisée avec Flutter. La version actuelle permet de lire et d'écouter le Coran. Le projet est en cours et n'a pas de version publique.",
-        context: "Projet personnel, démarré il y a environ deux mois, sans feuille de route formalisée.",
-        contribution: "Conception et développement en solo.",
-        approach: ["Lecture du Coran.", "Écoute audio du Coran."],
-        stack: ["Flutter"],
+          "Hifz est une application Flutter personnelle en cours de développement. Le MVP actuel réunit une bibliothèque de passages (riwāyāt Hafs et Warsh), la lecture, des séances guidées, des évaluations et un suivi des passages suivis.",
+        context:
+          "Projet personnel développé en solo. Le dépôt public documente un MVP en développement actif ; aucune version mobile n'est publiée.",
+        contribution: "Conception, cadrage fonctionnel et développement en solo.",
+        approach: [
+          "Bibliothèque et lecture des sourates en arabe (Hafs/Warsh), avec options de traduction, translittération et wolof.",
+          "Séances guidées : mode apprentissage, consolidation ou révision, niveaux d'aide A0–A5 et saisie des tentatives.",
+          "Évaluation d'exactitude et de fluidité, avec niveaux sémantiques et notes.",
+          "Suivi des passages, des échéances et de l'état d'apprentissage.",
+          "Corpus local embarqué et stockage SQLite avec Drift pour l'usage hors ligne.",
+        ],
+        stack: ["Flutter", "Dart", "Drift", "SQLite"],
         results: null,
         limitations: [
-          "Application non publiée.",
-          "Versions Flutter/Dart et packages non figées.",
-          "Roadmap non définie.",
+          "MVP en cours : audio, synchronisation multi-appareils et modes de groupe ne sont pas encore implémentés.",
+          "Aucune version mobile publiée ; la version web expérimentale ne permet pas encore d'enregistrer un passage.",
         ],
       },
       en: {
         title: "Hifz",
-        tagline: "A personal mobile app to learn, review and recite the Quran.",
+        tagline: "A personal Flutter app to read, memorize and review the Quran.",
         summary:
-          "Hifz is a personal mobile app built with Flutter. The current version lets users read and listen to the Quran. The project is in progress and has no public release.",
-        context: "Personal project started about two months ago, without a formal roadmap.",
-        contribution: "Solo design and development.",
-        approach: ["Quran reading.", "Quran audio listening."],
-        stack: ["Flutter"],
+          "Hifz is a personal Flutter application under active development. The current MVP brings together a passage library (Hafs and Warsh riwāyāt), reading, guided sessions, evaluations and tracking of followed passages.",
+        context:
+          "Solo personal project. The public repository documents an MVP in active development; no mobile release is published.",
+        contribution: "Solo design, functional framing and development.",
+        approach: [
+          "Surah library and reading in Arabic (Hafs/Warsh), with translation, transliteration and Wolof options.",
+          "Guided sessions: learning, consolidation or review mode, A0–A5 help levels and attempt logging.",
+          "Accuracy and fluency evaluation, with semantic levels and notes.",
+          "Tracking of passages, due dates and learning status.",
+          "Bundled local corpus and SQLite storage with Drift for offline use.",
+        ],
+        stack: ["Flutter", "Dart", "Drift", "SQLite"],
         results: null,
         limitations: [
-          "Unpublished application.",
-          "Flutter/Dart versions and packages are not fixed.",
-          "No roadmap defined.",
+          "MVP in progress: audio, multi-device sync and group modes are not implemented yet.",
+          "No published mobile release; the experimental web build cannot yet save a passage.",
         ],
+      },
+    },
+    {
+      slug: "pass-tranquille",
+      type: "project",
+      order: 6,
+      featured: false,
+      status: ["academic", "prototype"],
+      year: "2026",
+      filters: ["web", "data", "academic"],
+      tags: ["React", "FastAPI", "PostgreSQL/PostGIS", "Transport"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/PassTranquille_Dakar_JOJ2026" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'application exécutée localement avec le jeu de démonstration 2026.12-demo.1 (réseau non officiel) et le fond de carte OpenStreetMap.",
+          en: "Captures from the locally running application with the 2026.12-demo.1 demo dataset (unofficial network) and the OpenStreetMap basemap.",
+        },
+        items: [
+          {
+            src: "projects/pass-tranquille/accueil-desktop.png",
+            alt: {
+              fr: "Page d'accueil desktop de Pass'Tranquille avec formulaire de calcul d'itinéraire et carte OpenStreetMap.",
+              en: "Pass'Tranquille desktop home page with a route search form and OpenStreetMap map.",
+            },
+            caption: {
+              fr: "Accueil desktop — formulaire de recherche, carte OpenStreetMap et calques du réseau.",
+              en: "Desktop home — search form, OpenStreetMap map and network layers.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/itineraire-alternatif-desktop.png",
+            alt: {
+              fr: "Carte Pass'Tranquille comparant deux itinéraires vers Pikine sur le fond OpenStreetMap.",
+              en: "Pass'Tranquille map comparing two itineraries to Pikine on the OpenStreetMap basemap.",
+            },
+            caption: {
+              fr: "Itinéraires alternatifs — deux propositions affichées simultanément vers Pikine.",
+              en: "Alternative itineraries — two proposals displayed together toward Pikine.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Gorée affiché sur la carte interactive OpenStreetMap de Pass'Tranquille.",
+              en: "Route to Gorée displayed on the Pass'Tranquille OpenStreetMap interactive map.",
+            },
+            caption: {
+              fr: "Carte vers Gorée — trajet Gare de Dakar → Gorée (débarcadère) sur OpenStreetMap.",
+              en: "Map to Gorée — Gare de Dakar → Gorée (ferry terminal) route on OpenStreetMap.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-etapes-desktop.png",
+            alt: {
+              fr: "Détail de l'itinéraire vers Gorée avec marche, attente et traversée en ferry, sous la carte.",
+              en: "Route detail to Gorée with walking, waiting and ferry crossing, below the map.",
+            },
+            caption: {
+              fr: "Détail vers Gorée — étapes de marche, d'attente et de ferry (démonstration).",
+              en: "Detail to Gorée — walking, waiting and ferry steps (demonstration).",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/diamniadio-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Diamniadio affiché sur la carte OpenStreetMap de Pass'Tranquille.",
+              en: "Route to Diamniadio displayed on the Pass'Tranquille OpenStreetMap map.",
+            },
+            caption: {
+              fr: "Itinéraire vers Diamniadio — trajet TER et calques du réseau sur la carte.",
+              en: "Route to Diamniadio — TER journey and network layers on the map.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/dakar-arena-desktop.png",
+            alt: {
+              fr: "Itinéraire vers Dakar Arena affiché sur la carte OpenStreetMap avec une correspondance.",
+              en: "Route to Dakar Arena displayed on the OpenStreetMap map with a transfer.",
+            },
+            caption: {
+              fr: "Itinéraire vers Dakar Arena — carte du trajet avec correspondance.",
+              en: "Route to Dakar Arena — journey map with a transfer.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/dakar-arena-etapes-desktop.png",
+            alt: {
+              fr: "Détail de l'itinéraire vers Dakar Arena avec un trajet TER puis une navette JOJ et une attente.",
+              en: "Route detail to Dakar Arena with a TER leg followed by a JOJ shuttle and a wait.",
+            },
+            caption: {
+              fr: "Détail vers Dakar Arena — TER puis navette JOJ, correspondance et attente.",
+              en: "Detail to Dakar Arena — TER then JOJ shuttle, transfer and wait.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/carte-bus-desktop.png",
+            alt: {
+              fr: "Carte Pass'Tranquille zoomée sur Dakar avec le calque des arrêts de bus DDD activé.",
+              en: "Pass'Tranquille map zoomed on Dakar with the DDD bus stop layer enabled.",
+            },
+            caption: {
+              fr: "Carte — calque des arrêts de bus DDD activé (jeu de démonstration).",
+              en: "Map — DDD bus stop layer enabled (demo dataset).",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/service-arrete-desktop.png",
+            alt: {
+              fr: "Message d'avertissement de Pass'Tranquille indiquant que le service est arrêté à cette heure.",
+              en: "Pass'Tranquille warning message indicating that service is closed at that time.",
+            },
+            caption: {
+              fr: "Service arrêté à cette heure — recherche à 02:00 hors de la plage de démonstration.",
+              en: "Service closed at this time — search at 02:00 outside the demo service window.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/validation-desktop.png",
+            alt: {
+              fr: "Message d'erreur Impossible de calculer l'itinéraire lorsque l'origine et la destination sont identiques.",
+              en: "Cannot compute itinerary error message when origin and destination are identical.",
+            },
+            caption: {
+              fr: "Validation — erreur affichée lorsque l'origine et la destination sont identiques.",
+              en: "Validation — error displayed when origin and destination are identical.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/donnees-methode-desktop.png",
+            alt: {
+              fr: "Section Données, méthode et limites de Pass'Tranquille avec provenance, licence et avertissements.",
+              en: "Pass'Tranquille Data, method and limitations section with provenance, license and warnings.",
+            },
+            caption: {
+              fr: "Données, méthode et limites — provenance du jeu de démonstration, licence et avertissements.",
+              en: "Data, method and limitations — demo dataset provenance, license and warnings.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/accueil-mobile.png",
+            alt: {
+              fr: "Page d'accueil mobile de Pass'Tranquille.",
+              en: "Pass'Tranquille mobile home page.",
+            },
+            caption: {
+              fr: "Accueil mobile — formulaire de recherche adapté au petit écran.",
+              en: "Mobile home — search form adapted to small screens.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/carte-mobile.png",
+            alt: {
+              fr: "Carte et résultats d'itinéraires Pass'Tranquille affichés sur mobile vers Pikine.",
+              en: "Pass'Tranquille map and itinerary results displayed on mobile toward Pikine.",
+            },
+            caption: {
+              fr: "Résultats mobiles — carte, calques et itinéraires proposés vers Pikine.",
+              en: "Mobile results — map, layers and proposed itineraries to Pikine.",
+            },
+          },
+          {
+            src: "projects/pass-tranquille/goree-mobile.png",
+            alt: {
+              fr: "Résultat d'itinéraire vers Gorée sur mobile, avec carte et étapes.",
+              en: "Route result to Gorée on mobile, with map and steps.",
+            },
+            caption: {
+              fr: "Résultat mobile vers Gorée — carte et étapes de l'itinéraire.",
+              en: "Mobile route result to Gorée — map and itinerary steps.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "Pass'Tranquille",
+        tagline: "Un calculateur d'itinéraires multimodaux pour un réseau de démonstration de Dakar.",
+        summary:
+          "Pass'Tranquille est une application web de calcul d'itinéraires en transport collectif pour un réseau de démonstration de Dakar (TER, BRT, bus, ferry et marche), avec carte interactive, points d'intérêt des JOJ 2026 et attentes explicites. Projet de cours construit autour de données générées ou illustratives.",
+        context:
+          "Projet de cours. Le dépôt public documente une application React/FastAPI/PostgreSQL/PostGIS conteneurisée avec Docker Compose ; le réseau de transport est un jeu de démonstration non officiel, sans GTFS officiel.",
+        contribution:
+          "Conception et développement de l'application : moteur d'itinéraires RAPTOR, API FastAPI, base PostgreSQL/PostGIS et interface React.",
+        approach: [
+          "Calcul horaire multimodal jusqu'à trois itinéraires, avec marche, attentes, correspondances et durée détaillée.",
+          "Carte interactive Leaflet : arrêts, lignes, itinéraires et points d'intérêt des JOJ Dakar 2026.",
+          "États d'erreur explicites et interface responsive, du mobile au bureau.",
+          "Pile conteneurisée : Nginx, FastAPI, PostgreSQL/PostGIS et moteur RAPTOR en mémoire.",
+        ],
+        stack: ["React 19", "TypeScript", "Vite", "React Leaflet", "FastAPI", "PostgreSQL", "PostGIS", "Docker Compose", "Nginx"],
+        results: null,
+        limitations: [
+          "Horaires, fréquences, lignes de bus, navettes et correspondances sont générés ou illustratifs.",
+          "Application non déployée en ligne ; exécution locale via Docker Compose.",
+          "Projet de cours, sans usage opérationnel.",
+        ],
+      },
+      en: {
+        title: "Pass'Tranquille",
+        tagline: "A multimodal route planner for a demonstration network in Dakar.",
+        summary:
+          "Pass'Tranquille is a web app that computes public transport itineraries on a demonstration network in Dakar (TER, BRT, bus, ferry and walking), with an interactive map, Dakar 2026 Youth Olympic Games points of interest and explicit waiting times. It is a course project built on generated or illustrative data.",
+        context:
+          "Course project. The public repository documents a React/FastAPI/PostgreSQL/PostGIS application containerized with Docker Compose; the transport network is an unofficial demonstration dataset, with no official GTFS feed.",
+        contribution:
+          "Design and development of the application: RAPTOR routing engine, FastAPI backend, PostgreSQL/PostGIS database and React interface.",
+        approach: [
+          "Time-dependent multimodal routing for up to three itineraries, with walking, waiting, transfers and detailed duration.",
+          "Interactive Leaflet map: stops, lines, routes and Dakar 2026 Youth Olympic Games points of interest.",
+          "Explicit error states and a responsive interface, from mobile to desktop.",
+          "Containerized stack: Nginx, FastAPI, PostgreSQL/PostGIS and an in-memory RAPTOR engine.",
+        ],
+        stack: ["React 19", "TypeScript", "Vite", "React Leaflet", "FastAPI", "PostgreSQL", "PostGIS", "Docker Compose", "Nginx"],
+        results: null,
+        limitations: [
+          "Schedules, frequencies, bus lines, shuttles and transfers are generated or illustrative.",
+          "Not deployed online; runs locally with Docker Compose.",
+          "Course project, with no operational use.",
+        ],
+      },
+      notice: {
+        fr: "Réseau de démonstration non officiel : aucune affiliation avec les organisateurs des JOJ Dakar 2026 ni avec les transporteurs. Ne pas utiliser cette application pour se déplacer réellement.",
+        en: "Unofficial demonstration network: not affiliated with the Dakar 2026 Youth Olympic Games organizers or transport operators. Do not use this application for actual travel.",
+      },
+    },
+    {
+      slug: "tam",
+      type: "project",
+      order: 7,
+      featured: false,
+      status: ["prototype", "in-progress"],
+      year: "2026",
+      filters: ["web", "health"],
+      tags: ["Java", "Spring Boot", "Angular", "PostgreSQL", "Keycloak"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/TAM" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'application exécutée localement — comptes et données de démonstration synthétiques.",
+          en: "Captures from the locally running application — synthetic demo accounts and data.",
+        },
+        items: [
+          {
+            src: "projects/tam/preinscription-publique.png",
+            alt: {
+              fr: "Formulaire public de préinscription TAM avec champs d'identité, de contact et de motivation.",
+              en: "TAM public pre-registration form with identity, contact and motivation fields.",
+            },
+            caption: {
+              fr: "Préinscription publique — formulaire d'adhésion bénévole.",
+              en: "Public pre-registration — volunteer membership form.",
+            },
+          },
+          {
+            src: "projects/tam/connexion-keycloak.png",
+            alt: {
+              fr: "Page de connexion Keycloak de Touba Assistance Médicale avec champs identifiant et mot de passe.",
+              en: "Touba Assistance Médicale Keycloak sign-in page with username and password fields.",
+            },
+            caption: {
+              fr: "Connexion — page d'authentification Keycloak.",
+              en: "Sign in — Keycloak authentication page.",
+            },
+          },
+          {
+            src: "projects/tam/tableau-de-bord.png",
+            alt: {
+              fr: "Tableau de bord TAM avec indicateurs des membres et des activités.",
+              en: "TAM dashboard with member and activity indicators.",
+            },
+            caption: {
+              fr: "Tableau de bord — vue consolidée du périmètre national.",
+              en: "Dashboard — consolidated view of the national scope.",
+            },
+          },
+          {
+            src: "projects/tam/membres.png",
+            alt: {
+              fr: "Annuaire des membres TAM avec filtres par statut et par zone.",
+              en: "TAM member directory with status and zone filters.",
+            },
+            caption: {
+              fr: "Membres — annuaire, recherche et filtres par zone et statut.",
+              en: "Members — directory, search and filters by zone and status.",
+            },
+          },
+          {
+            src: "projects/tam/membre-detail.png",
+            alt: {
+              fr: "Fiche détaillée du membre Cheikh Diop avec informations personnelles et adhésion.",
+              en: "Detailed member record for Cheikh Diop with personal information and membership details.",
+            },
+            caption: {
+              fr: "Fiche membre — informations personnelles et adhésion.",
+              en: "Member record — personal information and membership.",
+            },
+          },
+          {
+            src: "projects/tam/membre-nouveau.png",
+            alt: {
+              fr: "Formulaire Nouveau membre TAM avec sections identité, coordonnées et adhésion.",
+              en: "TAM New member form with identity, contact and membership sections.",
+            },
+            caption: {
+              fr: "Nouveau membre — formulaire de création d'une fiche membre.",
+              en: "New member — member record creation form.",
+            },
+          },
+          {
+            src: "projects/tam/preinscriptions.png",
+            alt: {
+              fr: "Liste des préinscriptions TAM avec filtres par statut et actions Valider ou Rejeter.",
+              en: "TAM pre-registration list with status filters and Validate or Reject actions.",
+            },
+            caption: {
+              fr: "Préinscriptions — liste des demandes à valider ou rejeter.",
+              en: "Pre-registrations — list of requests to validate or reject.",
+            },
+          },
+          {
+            src: "projects/tam/preinscriptions-detail.png",
+            alt: {
+              fr: "Demande de préinscription d'Aminata Fall dépliée avec adresse, motivation et actions.",
+              en: "Expanded pre-registration request for Aminata Fall with address, motivation and actions.",
+            },
+            caption: {
+              fr: "Préinscription détaillée — demande dépliée avec motif et actions.",
+              en: "Pre-registration detail — expanded request with motivation and actions.",
+            },
+          },
+          {
+            src: "projects/tam/activites.png",
+            alt: {
+              fr: "Liste des activités médicales TAM avec statuts et budgets.",
+              en: "TAM medical activity list with statuses and budgets.",
+            },
+            caption: {
+              fr: "Activités médicales — campagnes, missions et journées.",
+              en: "Medical activities — campaigns, missions and days.",
+            },
+          },
+          {
+            src: "projects/tam/activite-detail.png",
+            alt: {
+              fr: "Fiche de l'activité Mission nationale Thiès - Kaolack avec circuit de validation, participants et historique.",
+              en: "Mission nationale Thiès - Kaolack activity record with validation workflow, participants and history.",
+            },
+            caption: {
+              fr: "Fiche activité — mission nationale Thiès–Kaolack, validation et historique.",
+              en: "Activity record — Mission nationale Thiès–Kaolack, validation and history.",
+            },
+          },
+          {
+            src: "projects/tam/activite-nouvelle.png",
+            alt: {
+              fr: "Formulaire Nouvelle activité TAM avec informations générales, dates, lieu et budget.",
+              en: "TAM New activity form with general information, dates, location and budget.",
+            },
+            caption: {
+              fr: "Nouvelle activité — formulaire de création d'une activité médicale.",
+              en: "New activity — medical activity creation form.",
+            },
+          },
+          {
+            src: "projects/tam/notifications.png",
+            alt: {
+              fr: "Écran Notifications TAM listant les notifications de l'utilisateur.",
+              en: "TAM Notifications screen listing the user's notifications.",
+            },
+            caption: {
+              fr: "Notifications — liste des notifications de l'utilisateur.",
+              en: "Notifications — list of user notifications.",
+            },
+          },
+          {
+            src: "projects/tam/journal-audit.png",
+            alt: {
+              fr: "Journal d'audit TAM listant les opérations sensibles.",
+              en: "TAM audit log listing sensitive operations.",
+            },
+            caption: {
+              fr: "Journal d'audit — traçabilité des opérations sensibles.",
+              en: "Audit log — traceability of sensitive operations.",
+            },
+          },
+          {
+            src: "projects/tam/journal-audit-detail.png",
+            alt: {
+              fr: "Entrée du journal d'audit TAM dépliée avec acteur, ressource et détails de l'opération.",
+              en: "Expanded TAM audit log entry with actor, resource and operation details.",
+            },
+            caption: {
+              fr: "Détail d'audit — acteur, ressource et contexte d'une opération enregistrée.",
+              en: "Audit detail — actor, resource and context of a logged operation.",
+            },
+          },
+          {
+            src: "projects/tam/acces-refuse.png",
+            alt: {
+              fr: "Page Accès non autorisé de TAM avec boutons de retour au tableau de bord et de préinscription.",
+              en: "TAM Unauthorized access page with buttons to return to the dashboard or open pre-registration.",
+            },
+            caption: {
+              fr: "Accès refusé — page affichée pour un compte sans les droits requis.",
+              en: "Access denied — page displayed for an account without the required permissions.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "TAM — Touba Assistance Médicale",
+        tagline: "Un prototype de plateforme de gestion pour l'association Touba Assistance Médicale.",
+        summary:
+          "TAM est un prototype de plateforme web de gestion pour l'association Touba Assistance Médicale : membres, préinscriptions, activités médicales, notifications et journal d'audit, avec authentification et gestion des rôles.",
+        context:
+          "Projet en cours de développement. Le dépôt public associe une interface Angular, une API Spring Boot, PostgreSQL et Keycloak ; aucune version publique n'est déployée.",
+        contribution:
+          "Conception et développement du prototype : modèle de données, API Spring Boot, interface Angular et intégration de l'authentification Keycloak.",
+        approach: [
+          "Gestion des membres par zone et par statut.",
+          "Préinscriptions publiques et validation par les responsables.",
+          "Activités médicales : campagnes, missions et journées, avec suivi des statuts.",
+          "Rôles, périmètres et journal d'audit des opérations sensibles.",
+        ],
+        stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Angular 19", "Tailwind CSS", "Keycloak", "Docker Compose"],
+        results: null,
+        limitations: [
+          "Prototype en cours : le périmètre fonctionnel couvre les membres, préinscriptions, activités, notifications et audit.",
+          "Les modules patients, pharmacie, finances et stocks ne sont pas encore exposés.",
+          "Aucune version publique déployée ; les captures proviennent d'une base de démonstration.",
+        ],
+      },
+      en: {
+        title: "TAM — Touba Assistance Médicale",
+        tagline: "A management platform prototype for the Touba Assistance Médicale association.",
+        summary:
+          "TAM is a web management platform prototype for the Touba Assistance Médicale association: members, pre-registrations, medical activities, notifications and an audit log, with authentication and role management.",
+        context:
+          "Project under development. The public repository combines an Angular interface, a Spring Boot API, PostgreSQL and Keycloak; no public version is deployed.",
+        contribution:
+          "Design and development of the prototype: data model, Spring Boot API, Angular interface and Keycloak authentication integration.",
+        approach: [
+          "Member management by zone and status.",
+          "Public pre-registrations and validation by officers.",
+          "Medical activities: campaigns, missions and days, with status tracking.",
+          "Roles, scopes and an audit log of sensitive operations.",
+        ],
+        stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Angular 19", "Tailwind CSS", "Keycloak", "Docker Compose"],
+        results: null,
+        limitations: [
+          "Prototype in progress: the functional scope covers members, pre-registrations, activities, notifications and audit.",
+          "Patient, pharmacy, finance and inventory modules are not exposed yet.",
+          "No public deployment; captures come from a demo database.",
+        ],
+      },
+    },
+    {
+      slug: "ecg",
+      type: "project",
+      order: 8,
+      featured: false,
+      status: ["academic", "prototype"],
+      year: null,
+      filters: ["health", "ai", "academic"],
+      tags: ["Python", "Computer Vision", "TensorFlow/Keras", "OpenCV", "Grad-CAM"],
+      links: [
+        { label: "GitHub (V2)", url: "https://github.com/Falilou-MFD/projet_ecg/tree/V2" },
+        {
+          label: { fr: "Notebook Colab", en: "Colab notebook" },
+          url: "https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb",
+        },
+      ],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Figures issues de la branche V2 du dépôt GitHub public (entraînement, évaluation sur 71 images de test uniques et exemple de prédiction avec abstention) ; jeu de données source : Khan, Hussain & Malik (2021), CC BY 4.0. Les images brutes ne sont pas versionnées dans le dépôt.",
+          en: "Figures from the V2 branch of the public GitHub repository (training, evaluation on 71 unique test images and a prediction example with abstention); source dataset: Khan, Hussain & Malik (2021), CC BY 4.0. Raw images are not versioned in the repository.",
+        },
+        items: [
+          {
+            src: "projects/ecg/courbes-entrainement.png",
+            alt: {
+              fr: "Courbes d'entraînement V2 : perte, accuracy et macro-F1 pour l'entraînement et la validation, avec la limite entre les deux phases.",
+              en: "V2 training curves: loss, accuracy and macro-F1 for training and validation, with the boundary between the two phases.",
+            },
+            caption: {
+              fr: "Courbes d'entraînement — loss, accuracy et macro-F1 sur les phases 1 et 2.",
+              en: "Training curves — loss, accuracy and macro-F1 across phases 1 and 2.",
+            },
+          },
+          {
+            src: "projects/ecg/matrice-confusion.png",
+            alt: {
+              fr: "Matrice de confusion V2 sur les 71 images de test, avec les classes Normal, IDM, Antecedent_IDM et Arythmie.",
+              en: "V2 confusion matrix on the 71 test images, with the classes Normal, IDM, Antecedent_IDM and Arythmie.",
+            },
+            caption: {
+              fr: "Matrice de confusion — 41 images correctement classées sur 71 (accuracy 57,7 %).",
+              en: "Confusion matrix — 41 images correctly classified out of 71 (57.7% accuracy).",
+            },
+          },
+          {
+            src: "projects/ecg/courbes-roc.png",
+            alt: {
+              fr: "Courbes ROC un-contre-reste par classe sur le jeu de test V2.",
+              en: "One-vs-rest ROC curves per class on the V2 test set.",
+            },
+            caption: {
+              fr: "Courbes ROC — AUROC de 0,787 (Normal), 0,937 (IDM), 0,794 (Antecedent_IDM) et 0,928 (Arythmie).",
+              en: "ROC curves — AUROC of 0.787 (Normal), 0.937 (IDM), 0.794 (Antecedent_IDM) and 0.928 (Arythmie).",
+            },
+          },
+          {
+            src: "projects/ecg/calibration.png",
+            alt: {
+              fr: "Courbes de calibration avant et après calibration par température : ECE 0,132 avant, 0,142 après.",
+              en: "Calibration curves before and after temperature scaling: ECE 0.132 before, 0.142 after.",
+            },
+            caption: {
+              fr: "Calibration — ECE de 0,132 avant à 0,142 après calibration par température (T = 0,80).",
+              en: "Calibration — ECE from 0.132 before to 0.142 after temperature scaling (T = 0.80).",
+            },
+          },
+          {
+            src: "projects/ecg/grad-cam.png",
+            alt: {
+              fr: "Huit exemples de test avec cartes Grad-CAM superposées aux images ECG, indiquant la classe réelle et la prédiction.",
+              en: "Eight test examples with Grad-CAM maps overlaid on ECG images, showing the true class and the prediction.",
+            },
+            caption: {
+              fr: "Grad-CAM — zones du tracé utilisées par le modèle sur des exemples du jeu de test (inspection qualitative).",
+              en: "Grad-CAM — trace regions used by the model on test-set examples (qualitative inspection).",
+            },
+          },
+          {
+            src: "projects/ecg/exemple-prediction.png",
+            alt: {
+              fr: "Exemple de prédiction V2 : image ECG originale, version prétraitée en letterbox, probabilités calibrées et abstention à 57,3 % sous le seuil de 60 %.",
+              en: "V2 prediction example: original ECG image, letterbox-preprocessed version, calibrated probabilities and abstention at 57.3% below the 60% threshold.",
+            },
+            caption: {
+              fr: "Exemple de prédiction — abstention (confiance 57,3 % < seuil de 60 %) pour une image prédite Antécédent d'infarctus du myocarde.",
+              en: "Prediction example — abstention (57.3% confidence < 60% threshold) for an image predicted as Antecedent_IDM.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "Classification d'images ECG",
+        tagline: "Démonstrateur académique de vision par ordinateur pour la classification d'images ECG.",
+        summary:
+          "Projet académique de vision par ordinateur appliquée à l'imagerie médicale : classification d'images d'électrocardiogrammes 12 dérivations en quatre classes (Normal, IDM, Antécédent d'IDM, Arythmie). La V2 du dépôt public documente un pipeline complet — déduplication du jeu de données, split sans fuite, EfficientNetB0 avec fine-tuning, évaluation multi-métriques, calibration, abstention et Grad-CAM — avec un notebook exécutable dans Google Colab. Les résultats restent modestes et non validés cliniquement.",
+        context:
+          "Projet académique du cours de Computer Vision en L3 Big Data. La branche V2 du dépôt public contient le code, le notebook Colab, le modèle entraîné, les résultats sur le jeu de test et la documentation (rapport, fiche modèle, audit de la V1). Le jeu de données source est celui de Khan, Hussain & Malik (2021), publié sous licence CC BY 4.0 sur Mendeley Data (DOI 10.17632/gwbz3fsgp8.2) ; les images brutes ne sont pas versionnées dans le dépôt.",
+        contribution:
+          "Conception et implémentation du pipeline complet : téléchargement et déduplication des données, split stratifié sans fuite, prétraitement, modèle EfficientNetB0 en deux phases, évaluation et calibration, abstention, Grad-CAM, notebook Colab et tests pytest.",
+        approach: [
+          "Jeu de données : 928 fichiers source vérifiés par SHA-256, dédupliqués en 491 images uniques (437 doublons exacts), puis séparés de façon stratifiée en 350 entraînement / 70 validation / 71 test.",
+          "Prétraitement : niveaux de gris, letterbox 224 × 224 à ratio conservé et normalisation [0, 1] ; CLAHE et débruitage disponibles en ablation.",
+          "Modèle : EfficientNetB0 pré-entraîné sur ImageNet avec couche Rescaling(255) pour corriger l'échelle, couches denses et dropout, pondération des classes et augmentation douce.",
+          "Entraînement en deux phases (tête seule puis fine-tuning depuis block6a_expand_conv), sélection du checkpoint sur la perte de validation et graine fixée à 42.",
+          "Évaluation : accuracy, balanced accuracy, macro-F1, sensibilité et spécificité par classe, AUROC, intervalles de confiance bootstrap, calibration par température, abstention et baselines (classe majoritaire, régression logistique 32 × 32).",
+          "Explicabilité par cartes Grad-CAM, notebook exécutable dans Google Colab, tests pytest et documentation du modèle.",
+        ],
+        stack: ["Python", "Jupyter Notebook", "TensorFlow/Keras", "EfficientNetB0", "OpenCV", "scikit-learn", "NumPy", "Matplotlib", "pytest"],
+        results:
+          "Sur les 71 images de test uniques : accuracy 57,7 % (IC 95 % [46,5 ; 69,0]), balanced accuracy 55,2 %, macro-F1 0,540 et macro-AUROC 0,862. La régression logistique 32 × 32 obtient une meilleure accuracy (67,6 %) ; au seuil d'abstention 0,60, le modèle accepte 23 images sur 71 (32,4 %) avec une accuracy de 87,0 %.",
+        limitations: [
+          "491 images uniques seulement, dont 30 IDM (4 dans le test) : intervalles de confiance larges et conclusions par classe fragiles.",
+          "Biais de sélection possible : les classes proviennent de services différents dans le jeu source ; le modèle peut apprendre la mise en page ou l'acquisition plutôt que la morphologie ECG.",
+          "Pas de validation externe ni de données cliniques patients ; la calibration n'améliore pas l'ECE sur le test (0,132 → 0,142) et le CNN ne dépasse pas la régression logistique en accuracy.",
+          "Démonstrateur de recherche non validé cliniquement : ne constitue ni un diagnostic ni un dispositif médical.",
+        ],
+      },
+      en: {
+        title: "ECG Image Classification",
+        tagline: "An academic computer vision demonstrator for ECG image classification.",
+        summary:
+          "An academic computer vision project applied to medical imaging: classifying 12-lead electrocardiogram images into four classes (Normal, IDM, Antecedent_IDM, Arythmie). Version 2 of the public repository documents a full pipeline — dataset deduplication, leak-free split, EfficientNetB0 fine-tuning, multi-metric evaluation, calibration, abstention and Grad-CAM — with a notebook runnable in Google Colab. Results remain modest and are not clinically validated.",
+        context:
+          "Academic project for the Computer Vision course in the third year of the Big Data bachelor's program (L3 Big Data). The V2 branch of the public repository contains the code, the Colab notebook, the trained model, the test results and the documentation (report, model card, V1 audit). The source dataset is from Khan, Hussain & Malik (2021), published under CC BY 4.0 on Mendeley Data (DOI 10.17632/gwbz3fsgp8.2); raw images are not versioned in the repository.",
+        contribution:
+          "Designed and implemented the full pipeline: data download and deduplication, leak-free stratified split, preprocessing, two-phase EfficientNetB0 training, evaluation and calibration, abstention, Grad-CAM, Colab notebook and pytest tests.",
+        approach: [
+          "Dataset: 928 source files verified with SHA-256, deduplicated to 491 unique images (437 exact duplicates), then stratified into 350 training / 70 validation / 71 test images.",
+          "Preprocessing: grayscale, aspect-preserving 224 × 224 letterbox and [0, 1] normalization; CLAHE and denoising remain available for ablation.",
+          "Model: EfficientNetB0 pretrained on ImageNet with a Rescaling(255) layer to fix the scale, dense and dropout layers, class weighting and mild augmentation.",
+          "Two-phase training (head only, then fine-tuning from block6a_expand_conv), checkpoint selection on validation loss and random seed 42.",
+          "Evaluation: accuracy, balanced accuracy, macro-F1, per-class sensitivity and specificity, AUROC, bootstrap confidence intervals, temperature calibration, abstention and baselines (majority class, 32 × 32 logistic regression).",
+          "Grad-CAM explainability, a notebook runnable in Google Colab, pytest tests and model documentation.",
+        ],
+        stack: ["Python", "Jupyter Notebook", "TensorFlow/Keras", "EfficientNetB0", "OpenCV", "scikit-learn", "NumPy", "Matplotlib", "pytest"],
+        results:
+          "On the 71 unique test images: 57.7% accuracy (95% CI [46.5%, 69.0%]), 55.2% balanced accuracy, 0.540 macro-F1 and 0.862 macro-AUROC. The 32 × 32 logistic regression baseline achieves higher accuracy (67.6%); at the 0.60 abstention threshold, the model accepts 23 of 71 images (32.4%) with 87.0% accuracy.",
+        limitations: [
+          "Only 491 unique images, including 30 IDM images (4 in the test set): wide confidence intervals and fragile per-class conclusions.",
+          "Possible selection bias: classes come from different departments in the source dataset; the model may learn layout or acquisition rather than ECG morphology.",
+          "No external validation or full patient clinical data; calibration does not improve ECE on the test set (0.132 → 0.142), and the CNN does not outperform logistic regression in accuracy.",
+          "Research demonstrator not clinically validated: it is neither a diagnosis nor a medical device.",
+        ],
+      },
+      notice: {
+        fr: "Démonstrateur de recherche en vision par ordinateur, non validé cliniquement. Les figures et prédictions présentées ne constituent pas un diagnostic médical.",
+        en: "Research computer vision demonstrator, not clinically validated. The figures and predictions shown are not a medical diagnosis.",
       },
     },
     {
@@ -657,7 +1776,10 @@ export const site = {
       order: 1,
       featured: false,
       status: ["confidential"],
-      period: "24 mars – 31 décembre 2026 (fin prévue)",
+      period: {
+        fr: "24 mars – 31 décembre 2026 (fin prévue)",
+        en: "March 24 – December 31, 2026 (expected end)",
+      },
       domain: "Data Processing, Reporting & Digital Solutions",
       tags: ["PostgreSQL", "DuckDB", "Airflow", "Reflex", "Docker", "Keycloak"],
       filters: [],
@@ -722,7 +1844,10 @@ export const site = {
       order: 2,
       featured: true,
       status: ["professional"],
-      period: "4 – 29 août 2025 · 1 mois",
+      period: {
+        fr: "4 – 29 août 2025 · 1 mois",
+        en: "August 4–29, 2025 · 1 month",
+      },
       domain: "Business Intelligence — Oil & Gas",
       tags: ["Power BI", "SAP Analytics Cloud", "BI"],
       filters: [],
