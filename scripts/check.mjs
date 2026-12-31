@@ -39,7 +39,7 @@ async function walk(dir) {
 
 uiKeySets(site.ui);
 
-if (site.entries.length !== 11) errors.push(`Expected 11 entries, found ${site.entries.length}`);
+if (site.entries.length !== 12) errors.push(`Expected 12 entries, found ${site.entries.length}`);
 
 for (const entry of site.entries) {
   if (!localizedKeys(entry)) errors.push(`${entry.slug}: FR/EN block keys differ`);

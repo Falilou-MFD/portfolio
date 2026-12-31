@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.4 — owner review and deployment approval pending** |
+| Document status | **Implemented v0.5 — owner review and deployment approval pending** |
 | Owner | Mouhamadou Falilou DIAGNE |
 | Last updated | 2026-12-30 |
-| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, six project galleries (76 captures), optional demo mechanism, ECG V2 entry and new entries pending sign-off |
+| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, seven project galleries (96 captures), optional demo mechanism, ECG V2 and Chatbot-Gouvernement entries and new entries pending sign-off |
 
 > This file records the specification and its implementation state. Requirements marked **TODO** or **PENDING** remain owner decisions; implemented items are reflected in `PROJECT_STATUS.md`.
 
@@ -28,11 +28,11 @@ The portfolio is **content-first**: implementation began only after the content 
 
 | ID | Objective | Success criterion |
 |---|---|---|
-| O1 | Present 11 curated entries: 8 projects + 1 research focus + 2 professional experiences | Each entry has FR + EN content, verified stack, explicit contribution, explicit status |
+| O1 | Present 12 curated entries: 9 projects + 1 research focus + 2 professional experiences | Each entry has FR + EN content, verified stack, explicit contribution, explicit status |
 | O2 | Avoid misrepresentation | No invented metrics, awards, datasets, results, or technologies |
 | O3 | Protect confidentiality | No confidential employer / client / internal project name, screenshot, data or architecture is published; the named SAR experience is limited to owner-approved public facts |
 | O4 | Provide traceable content | Every claim is either verified in a public source or marked TODO; screenshot galleries state their provenance/demo-data status |
-| O5 | Deliver a static bilingual site | 35 generated pages, FR/EN parity, responsive layout and verified accessibility |
+| O5 | Deliver a static bilingual site | 37 generated pages, FR/EN parity, responsive layout and verified accessibility |
 
 ## 3. Non-objectives
 
@@ -164,7 +164,7 @@ Deployment does **not** start until:
 
 - the owner reviews the generated site and finals FR/EN copy,
 - the owner approves the anonymized 2026 experience wording and generic tool list,
-- the owner signs off the Pass'Tranquille, TAM, updated Hifz and ECG V2 wording plus the six screenshot galleries (ADR-021/022/024),
+- the owner signs off the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement wording plus the seven screenshot galleries (ADR-021/022/024/025),
 - the owner approves the online CV and sanitized downloadable PDFs (ADR-018),
 - the owner approves Vercel as final host, the domain, and explicitly authorizes deployment (ADR-020),
 - any interactive demo URL is separately authorized (ADR-019).
@@ -175,6 +175,7 @@ Deployment does **not** start until:
 - Sign-off on TAM public naming, association scope, role/contribution and status.
 - Sign-off on updated Hifz MVP wording and gallery captions.
 - Sign-off on ECG V2 entry year, contribution wording, six result figures, GitHub V2/Colab links and optional homepage/CV featuring.
+- Sign-off on Chatbot-Gouvernement status/year, contribution wording, GitHub-only link, 20 simulated-demo captures and explicit no-Gemini-key/no-affiliation disclosure.
 - Whether `Sante_Front` or `projet_fin` should be added later.
 - Whether any project gets an authorized public demo URL (none configured).
 - Whether the research page keeps its construction/maintenance notice.

@@ -26,7 +26,7 @@ test("href produces relative links", () => {
 });
 
 test("content source has required structure", () => {
-  assert.equal(site.entries.length, 11);
+  assert.equal(site.entries.length, 12);
   assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
   assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
   assert.equal(site.location.fr, "Dakar, Sénégal");
@@ -47,9 +47,18 @@ test("projects expose localized screenshot media", () => {
   const withMedia = site.entries.filter((entry) => entry.media);
   assert.deepEqual(
     withMedia.map((entry) => entry.slug).sort(),
-    ["covid-19-dashboard", "ecg", "hifz", "pass-tranquille", "sangconnect", "tam"],
+    [
+      "chatbot-gouvernement",
+      "covid-19-dashboard",
+      "ecg",
+      "hifz",
+      "pass-tranquille",
+      "sangconnect",
+      "tam",
+    ],
   );
   const expectedCounts = {
+    "chatbot-gouvernement": 20,
     "covid-19-dashboard": 14,
     ecg: 6,
     hifz: 12,
@@ -141,4 +150,35 @@ test("ECG entry is non-featured and reports verified V2 results only", () => {
   assert.doesNotMatch(ecgText, /Myocardite|Arrythmie|Ancienne/);
   const dataLab = site.entries.find((entry) => entry.slug === "data-lab");
   assert.equal(dataLab.links.some((link) => link.url.includes("projet_ecg")), false);
+});
+
+test("Chatbot-Gouvernement entry is non-featured and labels simulated demo captures", () => {
+  const chatbot = site.entries.find((entry) => entry.slug === "chatbot-gouvernement");
+  assert.ok(chatbot, "Chatbot-Gouvernement entry exists");
+  assert.equal(chatbot.type, "project");
+  assert.equal(chatbot.order, 9);
+  assert.equal(chatbot.featured, false);
+  assert.deepEqual(chatbot.status, ["prototype"]);
+  assert.equal(chatbot.year, "2026");
+  assert.deepEqual(chatbot.filters, ["ai", "data", "web"]);
+  assert.deepEqual(
+    chatbot.links.map((link) => link.url),
+    ["https://github.com/Falilou-MFD/Chatbot-Gouvernement"],
+  );
+  assert.equal(chatbot.media.layout, "landscape");
+  assert.equal(chatbot.media.items.length, 20);
+  assert.match(chatbot.media.note.fr, /backend de démonstration simulé/);
+  assert.match(chatbot.media.note.en, /simulated demo backend/);
+  assert.match(chatbot.media.note.fr, /scores de pertinence simulés/);
+  assert.match(chatbot.media.note.en, /9 corpus PDFs/);
+  assert.match(chatbot.notice.fr, /sans affiliation avec le Gouvernement du Sénégal/);
+  assert.match(chatbot.notice.en, /not affiliated with the Government of Senegal/);
+  assert.match(chatbot.fr.limitations.join(" "), /Aucune démo en ligne/);
+  assert.match(chatbot.en.limitations.join(" "), /No online demo/);
+  assert.match(chatbot.fr.summary, /9 PDF et 95 pages/);
+  assert.match(chatbot.en.summary, /9 PDFs and 95 pages/);
+  for (const item of chatbot.media.items) {
+    assert.match(item.caption.fr, /démonstration/i, `${item.src} FR caption must say démonstration`);
+    assert.match(item.caption.en, /\bdemo\b/i, `${item.src} EN caption must say demo`);
+  }
 });

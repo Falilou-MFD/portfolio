@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.6 — FR and EN built and parity-checked; neither language is formally approved** |
+| Status | **Implemented v0.7 — FR and EN built and parity-checked; neither language is formally approved** |
 | Last updated | 2026-12-30 |
 | Source language | French |
 | Target language | English (adapted, not literal) |
@@ -21,6 +21,7 @@
 | Pass'Tranquille | Draft | Draft | Aligned | Contribution/status wording and 14 local demo captures pending owner sign-off |
 | TAM — Touba Assistance Médicale | Draft | Draft | Aligned | Public naming/association scope, role/contribution and 15 synthetic demo captures pending owner sign-off |
 | ECG image classification | Ready for review | Ready for review | Aligned | V2 copy, 6 result figures, year (omitted), contribution wording and GitHub V2/Colab links pending owner sign-off (ADR-024) |
+| Chatbot-Gouvernement | Ready for review | Ready for review | Aligned | Status/year, contribution wording, GitHub-only link, 20 simulated-demo captures and no-Gemini-key/no-affiliation disclosure pending owner sign-off (ADR-025) |
 | Professional Experience (anonymized) | Ready for review | Ready for review | Aligned | Final sign-off on generic tool list |
 | SAR — Business Intelligence | Ready for review | Ready for review | Aligned | One-month discovery scope only |
 | Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim; ECG removed to its own entry |
@@ -51,7 +52,7 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
-| Project galleries | Built | Built | 6 galleries (76 captures) with localized alt/captions/provenance notes and UI labels |
+| Project galleries | Built | Built | 7 galleries (96 captures) with localized alt/captions/provenance notes and UI labels |
 | Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |
@@ -70,7 +71,7 @@ Status definitions:
 | French administrative names | "L3", "Master" | Keep the French label and add an explanation if needed |
 | Currency | "FCFA" | Keep "FCFA" (or "XOF" with explanation) |
 | Brand names | SENELEC, Woyofal | Never translate; add non-affiliation disclaimer |
-| Project names | SangConnect, Hifz, Data Lab, Pass'Tranquille, TAM | Never translate |
+| Project names | SangConnect, Hifz, Data Lab, Pass'Tranquille, TAM, Chatbot-Gouvernement | Never translate the product name; use the localized descriptive subtitle |
 | Confidentiality wording | "outils internes non divulgués" | Keep the same legal caution in EN |
 
 ---
@@ -159,6 +160,9 @@ Status definitions:
 | Démonstrateur de recherche | Research demonstrator | ECG project framing; not a medical device |
 | Capture d'écran | Screenshot | Gallery UI |
 | Données de démonstration synthétiques | Synthetic demo data | Gallery provenance note |
+| Backend de démonstration simulé | Simulated demo backend | Chatbot-Gouvernement gallery provenance note |
+| Scores de pertinence simulés | Simulated relevance scores | Chatbot-Gouvernement gallery provenance note |
+| Sans affiliation avec le Gouvernement du Sénégal | Not affiliated with the Government of Senegal | Chatbot-Gouvernement notice |
 
 ### UI strings (proposal)
 
@@ -227,6 +231,7 @@ Implemented:
 5. **Professional titles:** “Stagiaire — Données & Reporting” / “Data & Reporting Intern”; SAR described as a one-month immersion.
 6. **Section naming:** “Projets sélectionnés” replaced by “Projets & réalisations” / “Projects & Work” in section titles and CV; external link labels support FR/EN variants (e.g. “Démo Shiny” / “Shiny demo”, “Notebook Colab” / “Colab notebook”).
 7. **ECG V2 metrics parity:** FR uses decimal commas and EN decimal points; both carry the same 57.7% accuracy, 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC, 71 test images, baseline 67.6% and abstention 0.60 (23/71, 87.0%), with no stronger claim in EN.
+8. **Chatbot-Gouvernement parity and provenance:** both languages state 9 PDFs / 95 pages, the verified stack, 14 reference + 3 out-of-domain questions, the absence of online demo/numerical evaluation results/licence, and the simulated-demo provenance (local backend, no Gemini API key, answers/sources from corpus PDFs, simulated relevance scores) in the notice, gallery note, limitations and all 20 captions.
 
 Remaining owner review:
 
@@ -234,5 +239,6 @@ Remaining owner review:
 2. Final wording of the SangConnect team contribution.
 3. Pass'Tranquille/TAM contribution and status wording, plus updated Hifz MVP copy.
 4. ECG V2 FR/EN wording, year, contribution statement, six result figures and GitHub V2/Colab links.
-5. Gallery captions/provenance notes and optional demo wording (no demo URL configured).
-6. Final spelling/voice consistency check before deployment.
+5. Chatbot-Gouvernement FR/EN wording, status/year, contribution statement, GitHub-only link, 20 simulated-demo captures and no-Gemini-key/no-affiliation disclosure.
+6. Gallery captions/provenance notes (7 galleries / 96 captures) and optional demo wording (no demo URL configured).
+7. Final spelling/voice consistency check before deployment.

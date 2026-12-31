@@ -1771,6 +1771,334 @@ export const site = {
       },
     },
     {
+      slug: "chatbot-gouvernement",
+      type: "project",
+      order: 9,
+      featured: false,
+      status: ["prototype"],
+      year: "2026",
+      filters: ["ai", "data", "web"],
+      tags: ["Python", "FastAPI", "RAG", "Gemini", "FAISS", "BM25", "React", "Docker"],
+      links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/Chatbot-Gouvernement" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures de l'interface React exécutée localement avec un backend de démonstration simulé, sans clé API Gemini : les réponses et sources affichées sont construites à partir des 9 PDF du corpus, avec des scores de pertinence simulés ; elles ne proviennent pas d'appels réels à Gemini.",
+          en: "Captures from the React interface running locally with a simulated demo backend and no Gemini API key: the displayed answers and sources are built from the 9 corpus PDFs, with simulated relevance scores; they do not come from live Gemini calls.",
+        },
+        items: [
+          {
+            src: "projects/chatbot-gouvernement/accueil-desktop.png",
+            alt: {
+              fr: "Page d'accueil desktop de l'assistant documentaire avec badge « Service en ligne · 9 documents indexés », quatre questions suggérées et champ de saisie.",
+              en: "Desktop home of the document assistant with a “Service en ligne · 9 documents indexés” badge, four suggested questions and an input field.",
+            },
+            caption: {
+              fr: "Accueil desktop (démonstration) — questions suggérées et champ de saisie.",
+              en: "Desktop home (demo) — suggested questions and input field.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/accueil-mobile.png",
+            alt: {
+              fr: "Page d'accueil mobile de l'assistant documentaire avec questions suggérées et champ de saisie.",
+              en: "Mobile home of the document assistant with suggested questions and an input field.",
+            },
+            caption: {
+              fr: "Accueil mobile (démonstration) — mise en page responsive et questions suggérées.",
+              en: "Mobile home (demo) — responsive layout and suggested questions.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-7-janvier-decisions.png",
+            alt: {
+              fr: "Réponse de démonstration sur les décisions du Conseil des ministres du 7 janvier 2026, avec liste à puces et deux cartes de sources.",
+              en: "Demo answer about the decisions of the 7 January 2026 Council of Ministers, with a bulleted list and two source cards.",
+            },
+            caption: {
+              fr: "Démonstration — décisions du Conseil des ministres du 7 janvier 2026 et deux sources citées (pages 1 et 4).",
+              en: "Demo — decisions of the 7 January 2026 Council of Ministers and two cited sources (pages 1 and 4).",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-7-janvier-mobile.png",
+            alt: {
+              fr: "Vue mobile de la réponse de démonstration sur les décisions du Conseil des ministres du 7 janvier 2026.",
+              en: "Mobile view of the demo answer about the decisions of the 7 January 2026 Council of Ministers.",
+            },
+            caption: {
+              fr: "Démonstration mobile — décisions du 7 janvier 2026 et début de la réponse à puces.",
+              en: "Mobile demo — 7 January 2026 decisions and the beginning of the bulleted answer.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-7-janvier-mesures-individuelles.png",
+            alt: {
+              fr: "Réponse de démonstration listant les mesures individuelles du Conseil des ministres du 7 janvier 2026, avec une source page 4.",
+              en: "Demo answer listing the individual measures of the 7 January 2026 Council of Ministers, with a page 4 source.",
+            },
+            caption: {
+              fr: "Démonstration — mesures individuelles du 7 janvier 2026 (nominations) et source page 4.",
+              en: "Demo — individual measures of 7 January 2026 (appointments) and page 4 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-7-janvier-presidence.png",
+            alt: {
+              fr: "Réponse de démonstration indiquant la date et la présidence du Conseil des ministres du 7 janvier 2026, avec une source page 1.",
+              en: "Demo answer giving the date and chair of the 7 January 2026 Council of Ministers, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — date et présidence du Conseil des ministres du 7 janvier 2026, source page 1.",
+              en: "Demo — date and chair of the 7 January 2026 Council of Ministers, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-3-decembre-tirailleurs.png",
+            alt: {
+              fr: "Réponse de démonstration sur les Tirailleurs sénégalais : 81e anniversaire de Thiaroye, première Journée et Mémorial, avec une source page 1.",
+              en: "Demo answer about the Tirailleurs sénégalais: 81st anniversary of Thiaroye, first Day and memorial, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — Tirailleurs sénégalais : commémoration de Thiaroye et Mémorial, source page 1.",
+              en: "Demo — Tirailleurs sénégalais: Thiaroye commemoration and memorial, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-11-decembre-enseignement-superieur.png",
+            alt: {
+              fr: "Réponse de démonstration sur l'enseignement supérieur : Plan d'urgence, LMD, numérique et gestion 2026, avec une source page 1.",
+              en: "Demo answer about higher education: emergency plan, LMD, digitalization and 2026 management, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — enseignement supérieur : Plan d'urgence, LMD, numérique et gestion 2026, source page 1.",
+              en: "Demo — higher education: emergency plan, LMD, digitalization and 2026 management, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-12-novembre-forces-armees.png",
+            alt: {
+              fr: "Réponse de démonstration sur la Journée des Forces armées du 10 novembre 2025 et le thème des JOJ Dakar 2026, avec une source page 1.",
+              en: "Demo answer about the Armed Forces Day of 10 November 2025 and the Dakar 2026 Youth Olympics theme, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — Journée des Forces armées et JOJ Dakar 2026, source page 1.",
+              en: "Demo — Armed Forces Day and Dakar 2026 Youth Olympics, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-19-novembre-pacte-social.png",
+            alt: {
+              fr: "Réponse de démonstration sur le Pacte national de stabilité sociale et le point mensuel en Conseil des ministres, avec une source page 1.",
+              en: "Demo answer about the National Social Stability Pact and the monthly Council of Ministers update, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — Pacte national de stabilité sociale et point mensuel, source page 1.",
+              en: "Demo — National Social Stability Pact and monthly update, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-21-janvier-appel-layenes.png",
+            alt: {
+              fr: "Réponse de démonstration sur la 146e édition de l'Appel de Seydina Limamou Lahi, avec une source page 1.",
+              en: "Demo answer about the 146th edition of Seydina Limamou Lahi's Call, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — 146e édition de l'Appel de Seydina Limamou Lahi, source page 1.",
+              en: "Demo — 146th edition of Seydina Limamou Lahi's Call, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-26-decembre-voeux.png",
+            alt: {
+              fr: "Réponse de démonstration sur les vœux à la Communauté chrétienne pour Noël, avec une source page 1.",
+              en: "Demo answer about Christmas wishes to the Christian community, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — vœux à la Communauté chrétienne pour Noël, source page 1.",
+              en: "Demo — Christmas wishes to the Christian community, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/conseil-26-novembre-sunu-champion.png",
+            alt: {
+              fr: "Réponse de démonstration sur l'initiative « Sunu Champion » et Sénégal 2050, avec une source page 1.",
+              en: "Demo answer about the “Sunu Champion” initiative and Sénégal 2050, with a page 1 source.",
+            },
+            caption: {
+              fr: "Démonstration — initiative « Sunu Champion » et Sénégal 2050, source page 1.",
+              en: "Demo — “Sunu Champion” initiative and Sénégal 2050, page 1 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/budget-recettes-2026.png",
+            alt: {
+              fr: "Réponse de démonstration sur les recettes 2026 arrêtées à 6 188,8 milliards FCFA, avec une source page 3 du budget.",
+              en: "Demo answer about 2026 revenue set at 6,188.8 billion FCFA, with a page 3 budget source.",
+            },
+            caption: {
+              fr: "Démonstration — recettes 2026 arrêtées à 6 188,8 milliards FCFA, source page 3.",
+              en: "Demo — 2026 revenue set at 6,188.8 billion FCFA, page 3 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/budget-justice.png",
+            alt: {
+              fr: "Réponse de démonstration sur le budget 2026 du ministère de la Justice, avec une source page 5 du budget.",
+              en: "Demo answer about the 2026 budget of the Ministry of Justice, with a page 5 budget source.",
+            },
+            caption: {
+              fr: "Démonstration — budget 2026 du ministère de la Justice, source page 5.",
+              en: "Demo — 2026 budget of the Ministry of Justice, page 5 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/budget-interieur.png",
+            alt: {
+              fr: "Réponse de démonstration sur le budget 2026 du ministère de l'Intérieur et de la Sécurité publique, avec une source page 13 du budget.",
+              en: "Demo answer about the 2026 budget of the Ministry of the Interior and Public Security, with a page 13 budget source.",
+            },
+            caption: {
+              fr: "Démonstration — budget 2026 du ministère de l'Intérieur et de la Sécurité publique, source page 13.",
+              en: "Demo — 2026 budget of the Ministry of the Interior and Public Security, page 13 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/budget-integration-africaine.png",
+            alt: {
+              fr: "Réponse de démonstration sur le budget 2026 du ministère de l'Intégration africaine, des Affaires étrangères et des Sénégalais de l'Extérieur, avec une source page 9.",
+              en: "Demo answer about the 2026 budget of the Ministry of African Integration, Foreign Affairs and Senegalese Abroad, with a page 9 source.",
+            },
+            caption: {
+              fr: "Démonstration — budget 2026 du ministère de l'Intégration africaine, des Affaires étrangères et des Sénégalais de l'Extérieur, source page 9.",
+              en: "Demo — 2026 budget of the Ministry of African Integration, Foreign Affairs and Senegalese Abroad, page 9 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/budget-part-integration-africaine.png",
+            alt: {
+              fr: "Réponse de démonstration indiquant que 18 % des crédits sont destinés à la promotion de l'intégration africaine, avec une source page 10.",
+              en: "Demo answer stating that 18% of credits are allocated to promoting African integration, with a page 10 source.",
+            },
+            caption: {
+              fr: "Démonstration — 18 % des crédits pour l'intégration africaine, source page 10.",
+              en: "Demo — 18% of credits for African integration, page 10 source.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/multitour-interieur.png",
+            alt: {
+              fr: "Conversation de démonstration multi-tour : budget 2026 de la Justice puis question courte « Et pour l'Intérieur ? » et réponse associée, avec deux sources.",
+              en: "Multi-turn demo conversation: 2026 Justice budget, then the short follow-up “Et pour l’Intérieur ?” and its answer, with two sources.",
+            },
+            caption: {
+              fr: "Démonstration — conversation multi-tour : budget de la Justice puis « Et pour l'Intérieur ? ».",
+              en: "Demo — multi-turn conversation: Justice budget then “Et pour l’Intérieur ?”.",
+            },
+          },
+          {
+            src: "projects/chatbot-gouvernement/hors-corpus-refus.png",
+            alt: {
+              fr: "Réponse de démonstration de refus hors corpus à une question sur la météo à Dakar, sans carte de source.",
+              en: "Demo out-of-corpus refusal to a question about the weather in Dakar, with no source card.",
+            },
+            caption: {
+              fr: "Démonstration — refus hors corpus sur une question météo, sans source citée.",
+              en: "Demo — out-of-corpus refusal on a weather question, with no cited source.",
+            },
+          },
+        ],
+      },
+      fr: {
+        title: "Chatbot Gouvernement — assistant documentaire",
+        tagline:
+          "Assistant documentaire RAG pour interroger en langage naturel les communiqués du Conseil des ministres et la note sur le budget 2026.",
+        summary:
+          "Chatbot-Gouvernement est un assistant documentaire qui permet d'interroger en langage naturel un corpus de documents publics sénégalais : huit communiqués du Conseil des ministres (novembre 2025 – janvier 2026) et la note au public sur le budget 2026, soit 9 PDF et 95 pages. Le backend FastAPI combine recherche dense FAISS et lexicale BM25, génération ancrée avec citations de sources et refus hors corpus ; le frontend React affiche les réponses en streaming et les sources consultées. Le dépôt public fournit aussi un harnais d'évaluation du retrieval, des tests et un déploiement Docker.",
+        context:
+          "Projet personnel publié sur GitHub (branche main). Le corpus versionné dans Donnees/ contient 9 PDF — huit communiqués du Conseil des ministres de novembre 2025 à janvier 2026 et la note au public sur le budget 2026 — soit 95 pages. Aucune démo en ligne n'est publiée et le dépôt ne déclare pas de licence à ce jour.",
+        contribution:
+          "Conception et développement du projet : backend FastAPI (ingestion PyMuPDF, index FAISS + BM25, fusion RRF, orchestration RAG, streaming SSE, historique multi-tour), frontend React/TypeScript, harnais d'évaluation du retrieval, tests pytest, Docker et CI GitHub Actions.",
+        approach: [
+          "Corpus : 9 PDF (8 communiqués du Conseil des ministres de novembre 2025 à janvier 2026 et la note au public sur le budget 2026), soit 95 pages.",
+          "Ingestion hors ligne : extraction PyMuPDF, nettoyage des en-têtes et pieds répétitifs, découpage récursif (300 mots, chevauchement de 45) et enrichissement des chunks avec titre, date, type et page.",
+          "Recherche hybride : embeddings gemini-embedding-001 dans FAISS (cosinus) et BM25, fusionnés par Reciprocal Rank Fusion, avec seuil de pertinence pour refuser les questions hors corpus.",
+          "Génération ancrée : Gemini 2.5 Flash, température 0, prompt strict avec citations [n] et cartes de sources (document, page, extrait, score).",
+          "Multi-tour : historique en mémoire avec TTL et réécriture heuristique des questions courtes (par exemple « Et pour l'Intérieur ? ») ; streaming SSE avec événements sources, token, done et error.",
+          "Frontend React 19 et TypeScript : rendu Markdown assaini, questions suggérées, bouton d'arrêt, nouvelle conversation, badge d'état /ready et interface responsive ; Docker Compose (API non-root et nginx) et CI GitHub Actions.",
+          "Évaluation : golden set de 14 questions de référence et 3 questions hors domaine ; métriques Recall@1/3/5 et MRR.",
+        ],
+        stack: [
+          "Python",
+          "FastAPI",
+          "PyMuPDF",
+          "FAISS",
+          "BM25",
+          "Gemini",
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Docker",
+          "GitHub Actions",
+        ],
+        results:
+          "Le dépôt public contient le backend FastAPI, le frontend React, la configuration Docker et CI ainsi que le harnais d'évaluation ; aucune démo en ligne ni aucun résultat chiffré d'évaluation du retrieval ne sont publiés à ce jour.",
+        limitations: [
+          "Aucune démo en ligne : les captures du portfolio montrent l'interface locale avec un backend de démonstration simulé, sans clé API Gemini ; les réponses, sources et scores affichés ne proviennent pas d'appels réels à Gemini.",
+          "Aucun résultat chiffré de Recall@k ou de MRR n'est publié dans le dépôt ; le harnais d'évaluation nécessite un index construit et une clé API.",
+          "L'extraction linéaire des PDF avec PyMuPDF préserve le texte mais pas la structure des tableaux, ce qui limite certaines questions chiffrées.",
+          "Historique des conversations en mémoire (non partagé entre workers ou redémarrages), sans authentification ni limitation de débit ; pas de reranker ni d'évaluation de la fidélité de génération.",
+          "Corpus limité à 9 PDF (95 pages) et dépôt public sans licence explicite à ce jour.",
+        ],
+      },
+      en: {
+        title: "Government Chatbot — document assistant",
+        tagline:
+          "A RAG document assistant for asking questions in natural language about Council of Ministers communiqués and the 2026 budget note.",
+        summary:
+          "Chatbot-Gouvernement is a document assistant that lets users query a corpus of Senegalese public documents in natural language: eight Council of Ministers communiqués (November 2025 – January 2026) and the public note on the 2026 budget, 9 PDFs and 95 pages in total. The FastAPI backend combines dense FAISS retrieval with lexical BM25, grounded generation with source citations and out-of-corpus refusal; the React frontend streams answers and displays the retrieved sources. The public repository also provides a retrieval evaluation harness, tests and a Docker deployment.",
+        context:
+          "Personal project published on GitHub (main branch). The corpus versioned in Donnees/ contains 9 PDFs — eight Council of Ministers communiqués from November 2025 to January 2026 and the public note on the 2026 budget — 95 pages in total. No online demo is published and the repository declares no license to date.",
+        contribution:
+          "Designed and developed the project: FastAPI backend (PyMuPDF ingestion, FAISS + BM25 index, RRF fusion, RAG orchestration, SSE streaming, multi-turn history), React/TypeScript frontend, retrieval evaluation harness, pytest tests, Docker and GitHub Actions CI.",
+        approach: [
+          "Corpus: 9 PDFs (8 Council of Ministers communiqués from November 2025 to January 2026 and the public note on the 2026 budget), 95 pages in total.",
+          "Offline ingestion: PyMuPDF extraction, repeated header/footer cleanup, recursive chunking (300 words, 45-word overlap) and chunk metadata enrichment with title, date, type and page.",
+          "Hybrid retrieval: gemini-embedding-001 embeddings in FAISS (cosine) and BM25, merged with Reciprocal Rank Fusion, plus a relevance threshold to refuse out-of-corpus questions.",
+          "Grounded generation: Gemini 2.5 Flash, temperature 0, strict prompt with [n] citations and source cards (document, page, excerpt, score).",
+          "Multi-turn: in-memory history with TTL and heuristic rewrite of short follow-up questions (for example “Et pour l’Intérieur ?”); SSE streaming with sources, token, done and error events.",
+          "React 19 and TypeScript frontend: sanitized Markdown rendering, suggested questions, stop button, new conversation, /ready status badge and responsive interface; Docker Compose (non-root API and nginx) and GitHub Actions CI.",
+          "Evaluation: golden set of 14 reference questions and 3 out-of-domain questions; Recall@1/3/5 and MRR metrics.",
+        ],
+        stack: [
+          "Python",
+          "FastAPI",
+          "PyMuPDF",
+          "FAISS",
+          "BM25",
+          "Gemini",
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Docker",
+          "GitHub Actions",
+        ],
+        results:
+          "The public repository contains the FastAPI backend, React frontend, Docker and CI configuration and the evaluation harness; no online demo or numerical retrieval evaluation results are published to date.",
+        limitations: [
+          "No online demo: the portfolio screenshots show the local interface with a simulated demo backend and no Gemini API key; the displayed answers, sources and scores do not come from live Gemini calls.",
+          "No numerical Recall@k or MRR results are published in the repository; the evaluation harness requires a built index and an API key.",
+          "Linear PDF extraction with PyMuPDF preserves text but not table structure, which limits some numerical questions.",
+          "Conversation history is kept in memory (not shared across workers or restarts), with no authentication or rate limiting; no reranker or generation-faithfulness evaluation.",
+          "Corpus limited to 9 PDFs (95 pages) and the public repository has no explicit license to date.",
+        ],
+      },
+      notice: {
+        fr: "Projet personnel sans affiliation avec le Gouvernement du Sénégal. Les captures présentées proviennent d'une exécution locale avec un backend de démonstration simulé, sans clé API Gemini : les réponses affichées sont construites à partir des PDF du corpus avec des scores de pertinence simulés et ne sont pas les sorties d'un assistant officiel.",
+        en: "Personal project not affiliated with the Government of Senegal. The screenshots come from a local run with a simulated demo backend and no Gemini API key: the displayed answers are built from the corpus PDFs with simulated relevance scores and are not outputs of an official assistant.",
+      },
+    },
+    {
       slug: "professional-experience",
       type: "experience",
       order: 1,
