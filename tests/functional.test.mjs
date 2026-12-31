@@ -93,6 +93,8 @@ test("project pages render accessible screenshot galleries", async () => {
   const cases = [
     ["fr/projects/chatbot-gouvernement/index.html", "Démonstration — décisions du Conseil des ministres du 7 janvier 2026"],
     ["en/projects/chatbot-gouvernement/index.html", "Demo — decisions of the 7 January 2026 Council of Ministers"],
+    ["fr/projects/woyofal-xam-xam/index.html", "Simulation 50 000 FCFA"],
+    ["en/projects/woyofal-xam-xam/index.html", "50,000 CFA francs simulation"],
     ["fr/projects/covid-19-dashboard/index.html", "Tableau des données — 801 entrées"],
     ["en/projects/ecg/index.html", "Training curves"],
     ["fr/projects/sangconnect/index.html", "Accueil — recherche des banques"],

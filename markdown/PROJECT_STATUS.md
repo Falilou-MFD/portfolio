@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.7 — owner review and deployment pending** |
-| Last updated | 2026-12-30 |
-| Phase | Static site + seven project media galleries (96 captures) + ECG V2 and Chatbot-Gouvernement entries implemented, verified and ready for owner review |
+| Document status | **Implemented v0.8 — owner review and deployment pending** |
+| Last updated | 2026-12-31 |
+| Phase | Static site + eight project media galleries (110 captures) + ECG V2 and Chatbot-Gouvernement entries implemented, verified and ready for owner review |
 | Frontend | **Implemented** — React 19 SSR → 37 static HTML pages |
 | Content freeze | **Not reached** — final owner sign-off pending |
 | Deployment | **Staging test on Netlify** (owner-managed); Vercel selected for final hosting; production deployment and domain not yet authorized |
@@ -20,14 +20,14 @@
 | Languages | FR + EN, one content record per entry |
 | Generated HTML pages | 37 (18 localized pages per language + 1 root redirect) |
 | Featured projects | 3 (SangConnect, Woyofal Xam Xam, Data Lab) |
-| Project galleries | 7 (96 captures: Chatbot-Gouvernement 20, COVID-19 14, ECG 6, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15) |
+| Project galleries | 8 (110 captures: Woyofal Xam Xam 14, Chatbot-Gouvernement 20, COVID-19 14, ECG 6, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15) |
 | Configured live demo iframes | 0 — click-to-load embed support implemented, no public deployment authorized; COVID-19 dashboard has an outbound Shiny demo link; ECG links to GitHub V2 and its Colab notebook; Chatbot-Gouvernement links only to its GitHub repository (no online demo) |
 | Professional experiences | 2 (anonymized Mar–Dec 2026; SAR Aug 2025) |
-| Public CV PDFs | 2 sanitized PDFs (FR/EN), regenerated after the project-section label alignment; unchanged by the non-featured ECG and Chatbot-Gouvernement entries |
-| Automated tests | **Passing** — 21 unit/integration/functional + preview 1/1 + load |
+| Public CV PDFs | 2 sanitized PDFs (FR/EN), regenerated after the project-section label alignment; unchanged by the non-featured ECG and Chatbot-Gouvernement entries and by the Woyofal Xam Xam gallery (existing entry copy unchanged) |
+| Automated tests | **Passing** — 22 unit/integration/functional + preview 1/1 + load |
 | Build check | **Passing** — 12 entries, 37 pages, FR/EN parity, links, media and leaks valid |
 | Lighthouse | Previous 100/100/100 baseline on FR home and FR CV (before media additions); not rerun after media/new entries |
-| Responsive overflow | None on 36 FR/EN HTML pages at 320/390/768/1440 px (144 combinations, 0 overflow); all 14 FR/EN gallery pages covered |
+| Responsive overflow | None on 36 FR/EN HTML pages at 320/390/768/1440 px (144 combinations, 0 overflow); all 16 FR/EN gallery pages covered |
 | Deployment | Netlify staging test; Vercel final target (ADR-020 proposed) |
 
 ---
@@ -39,8 +39,9 @@
 - Audited public GitHub and Hugging Face profiles; documented evidence and security findings.
 - Consolidated owner answers from `MISSING_INFORMATION.md` into `content/site.mjs`.
 - Preserved the curated entries and added ECG as a non-featured academic project entry from the owner-supplied public GitHub V2 branch and Colab notebook (ADR-024), then Chatbot-Gouvernement as a non-featured prototype from its public GitHub repository with 20 simulated-demo captures (ADR-025); `Sante_Front` and `projet_fin` remain optional.
-- Applied ADR-003 (no fabricated metrics), ADR-004 (2026 confidentiality), ADR-008 (no repository changes), ADR-015 (two experiences), ADR-021 (screenshot galleries), ADR-022 (new entries), ADR-024 (ECG V2 entry) and ADR-025 (Chatbot-Gouvernement entry).
+- Applied ADR-003 (no fabricated metrics), ADR-004 (2026 confidentiality), ADR-008 (no repository changes), ADR-015 (two experiences), ADR-021 (screenshot galleries), ADR-022 (new entries), ADR-024 (ECG V2 entry), ADR-025 (Chatbot-Gouvernement entry) and ADR-026 (Woyofal Xam Xam local demo gallery).
 - Added the Chatbot-Gouvernement entry after a read-only audit of `https://github.com/Falilou-MFD/Chatbot-Gouvernement` (branch `main`, HEAD `d3fcd6c`): verified FastAPI RAG backend (PyMuPDF ingestion, FAISS + BM25 fused by RRF, Gemini 2.5 Flash generation, SSE streaming, multi-turn history), React 19/TypeScript/Vite frontend, 9-PDF / 95-page corpus (8 Council of Ministers communiqués from Nov 2025–Jan 2026 + 2026 budget note), evaluation harness with 14 reference + 3 out-of-domain questions, Docker/CI, no online demo, no numerical retrieval results and no declared licence. Because no Gemini API key was available, the 20 captures were produced from the built React frontend against a local simulated demo backend with answers/sources grounded in the PDF text and simulated relevance scores, explicitly labelled as demonstrations; no real RAG/LLM output is claimed.
+- Captured the Woyofal Xam Xam existing featured project from a read-only clone of `https://github.com/Falilou-MFD/Projet_DevOPS_L3` (default branch `travail-final`, HEAD `92f367d`, 2026-12-31): ran an isolated local Docker Compose stack (dedicated ports, fresh PostgreSQL volume, temporary local secrets) with synthetic demo accounts and demo purchases. Added a 14-capture gallery covering login/register desktop + mobile, simulation, individual/commercial/industrial tariffs, validation, history and recommendations; the gallery note states local demo provenance, historical obsolete tariff grid, demo data and non-affiliation with SENELEC. Existing Woyofal copy, stack, limitations, link and notice were retained; no public repository was modified.
 - Added the ECG V2 entry from a read-only review of branch `V2` (commit `cd8dfc0`): verified test metrics from `results/test_metrics.json` (71 unique test images, accuracy 57.7%, balanced accuracy 55.2%, macro-F1 0.540, macro-AUROC 0.862), dataset provenance (Khan, Hussain & Malik 2021, CC BY 4.0), model/results artifacts, limits and baselines; added six result figures with attribution and removed ECG from the Data Lab entry to avoid duplication.
 - Owner supplied the ECG V2 Colab notebook link (`https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb`) on 2026-12-30; the entry links to it and to the V2 GitHub branch.
 - Updated Hifz to the current public MVP scope (library, reading, guided sessions, evaluation, tracking; audio/sync/group modes absent; local web build cannot save passages).
@@ -59,7 +60,7 @@
 - `public/assets/styles.css` implements the editorial design system from `design/design-spec.html`, softened per owner UX feedback (ADR-023): off-white/slate paper/alt/ink/muted/line palette, desaturated blue accent, numbered sections, editorial bands, flat panels, light slate footer, responsive breakpoints and print rules. Dark mode uses deep slate neutrals.
 - Dark mode follows system preference or a stored choice; `aria-pressed` is kept correct.
 - Project filters exclude the research entry and expose an empty state.
-- Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption. The seven galleries now contain 96 captures with FR/EN captions and truthful provenance/data notes: 20 local Chatbot-Gouvernement captures against a simulated demo backend without Gemini API key (answers/sources from the 9 corpus PDFs, simulated relevance scores), 14 live public Shiny demo captures for COVID-19, 6 result figures from the ECG V2 repository (test set of 71 unique images, CC BY 4.0 source dataset), and 56 local captures for SangConnect, Hifz, Pass'Tranquille and TAM.
+- Screenshot galleries in `public/assets/projects/` render after the entry header, with localized captions/alt, provenance notes, thumbnails, arrows, counter and native `<dialog>` lightbox; no-JS falls back to the first image/caption. The eight galleries now contain 110 captures with FR/EN captions and truthful provenance/data notes: 14 local Docker Compose demo captures for Woyofal Xam Xam (demo PostgreSQL database, synthetic accounts, obsolete historical tariff grid, non-affiliation), 20 local Chatbot-Gouvernement captures against a simulated demo backend without Gemini API key (answers/sources from the 9 corpus PDFs, simulated relevance scores), 14 live public Shiny demo captures for COVID-19, 6 result figures from the ECG V2 repository (test set of 71 unique images, CC BY 4.0 source dataset), and 56 local captures across SangConnect, Hifz, Pass'Tranquille and TAM.
 - Optional `entry.demo` support renders a localized click-to-load iframe (`sandbox`, HTTPS validation); no demo URL is configured.
 - `public/assets/app.js` adds theme persistence, filters, gallery switching/lightbox, click-to-load demo, mailto composition and CV print.
 - Contact form composes a `mailto:` URL without a backend.
@@ -78,7 +79,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | # | Entry | Type | Evidence | FR | EN | State |
 |---|---|---|---|---|---|---|
 | 1 | SangConnect | Collective / academic | Public repo + owner-confirmed award | Ready | Ready | Conditional: final copy on team contribution; link updated to `SangConnect_bis`; 15-capture local demo gallery |
-| 2 | Woyofal Xam Xam | Academic prototype | Public repo + owner answers | Ready | Ready | Conditional: non-affiliation disclaimer retained |
+| 2 | Woyofal Xam Xam | Academic prototype | Public repo + owner answers + local Docker Compose run | Ready | Ready | Conditional: non-affiliation disclaimer retained; 14-capture local demo gallery and provenance note pending owner sign-off |
 | 3 | Data Lab | Personal / academic | Hugging Face Spaces + repo | Ready | Ready | Conditional: no metrics or dataset licence claim |
 | 4 | COVID-19 dashboard | Academic | Owner-stated + public GitHub V2 repository + live Shiny demo | Ready | Ready | Conditional: individual L1 scope retained; external demo link added; 14-capture public Shiny demo gallery and V2 stack/approach aligned |
 | 5 | Hifz | Personal | Public repo + local web build | Ready | Ready | Updated MVP copy and 12-capture portrait gallery pending owner sign-off |
@@ -105,7 +106,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | Confidential 2026 organization/project identifiers | None |
 | Public repository modifications | None (temporary clones only; never pushed) |
 | Third-party logos | None |
-| Project screenshot provenance | Labelled per gallery: live public Shiny demo with historical project dataset ending 12/06/2022 (COVID-19); V2 repository result figures on 71 unique test images, source dataset Khan, Hussain & Malik 2021 CC BY 4.0, raw images not versioned (ECG); local React interface with simulated demo backend and no Gemini API key, answers/sources from 9 corpus PDFs and simulated relevance scores (Chatbot-Gouvernement); local app/synthetic demo data (SangConnect, TAM); local experimental Flutter web build with bundled corpus and no passage persistence (Hifz); local app with demo dataset 2026.12-demo.1, unofficial network and OpenStreetMap basemap (Pass'Tranquille) |
+| Project screenshot provenance | Labelled per gallery: local Docker Compose run with demo PostgreSQL database, synthetic accounts, demo purchases and historical obsolete tariff grid, non-affiliated with SENELEC (Woyofal Xam Xam); live public Shiny demo with historical project dataset ending 12/06/2022 (COVID-19); V2 repository result figures on 71 unique test images, source dataset Khan, Hussain & Malik 2021 CC BY 4.0, raw images not versioned (ECG); local React interface with simulated demo backend and no Gemini API key, answers/sources from 9 corpus PDFs and simulated relevance scores (Chatbot-Gouvernement); local app/synthetic demo data (SangConnect, TAM); local experimental Flutter web build with bundled corpus and no passage persistence (Hifz); local app with demo dataset 2026.12-demo.1, unofficial network and OpenStreetMap basemap (Pass'Tranquille) |
 | Configured live demo iframes | None; no public app deployment authorized |
 | Credentials from TAM repo `.env` or SangConnect test-account file | Not copied into site/docs; flagged for owner hygiene |
 
@@ -117,12 +118,13 @@ Readiness now means “ready for final owner review”, not “technically block
 |---|---|---|
 | Build | `npm run build` | 37 pages generated |
 | Content/link check | `npm run check` | OK — 12 entries, 37 pages, parity, links, media and leak checks valid |
-| Test suite | `npm run test` | 21/21 passing |
+| Test suite | `npm run test` | 22/22 passing |
 | Preview build | `npm run test:preview` | `noindex` added in preview, absent in production (1/1 passing) |
-| Load test | `npm run test:load` | 7,739 requests in 10.02 s, 0 failures, 772.28 rps, p95 66.93 ms |
+| Load test | `npm run test:load` | 6,789 requests in 10.06 s, 0 failures (initial full `test:all` run while capture containers were up: 5,266 requests, 0 failures); 674.85 rps, p95 65.31 ms |
 | Accessibility | Lighthouse, FR home/CV (previous baseline) | 100/100/100 accessibility, best practices, SEO — not rerun after media additions |
 | Responsive overflow | Playwright viewport sweep at 320/390/768/1440 px | No horizontal overflow on 36 FR/EN pages x 4 widths (144 combinations); no failed HTTP responses |
-| Galleries | Playwright + DOM/unit tests | 7 galleries / 96 captures; all 14 FR/EN gallery pages checked at 320/390/768/1440 px: exact slide/thumb counts, first image loaded, localized note/alt, thumbnail and arrow switching, single visible slide, lightbox open/next/Escape verified; no failed requests |
+| Galleries | Playwright + DOM/unit tests | 8 galleries / 110 captures; all 16 FR/EN gallery pages checked at 320/390/768/1440 px: exact slide/thumb counts, first image loaded, localized note/alt, thumbnail and arrow switching, single visible slide, lightbox open/next/Escape verified; no failed requests |
+| Woyofal Xam Xam gallery | Read-only GitHub clone (`travail-final`, HEAD `92f367d`) + isolated local Docker Compose stack + Playwright + unit test | 14 demo captures validated in FR/EN gallery (local Docker Compose provenance, demo DB, synthetic accounts, obsolete tariff grid, non-affiliation); unit guard checks media note, exact 14 items and key captures; FR/EN project page inspected at desktop with 14 slides/thumbs, single GitHub link and simulator notice; no repository changes |
 | ECG V2 | Read-only GitHub inspection (commit `cd8dfc0`) + tests + Playwright | Verified `results/test_metrics.json`, split/dedup counts, model card, report and 6 result figures; entry reports 57.7% accuracy, 0.540 macro-F1, 0.862 macro-AUROC, limits and CC BY 4.0 attribution; GitHub V2 and Colab links verified; no V1 metrics or wrong taxonomy in output |
 | Chatbot-Gouvernement | Read-only GitHub audit (branch `main`, HEAD `d3fcd6c`) + local frontend build + simulated demo backend + tests + Playwright | Verified 9 PDFs / 95 pages, FastAPI/FAISS/BM25/RRF/React facts, 14 reference + 3 out-of-domain questions, no online demo, no numerical retrieval results, no declared licence; 20 local captures explicitly labelled simulated demo without Gemini API key (answers/sources from corpus PDFs, simulated relevance scores); unit guard checks notice, gallery note and all captions; no real-LLM-output claim |
 | Filters | Browser interaction | 9 project cards; `all` 9, `academic` 5, `health` 4, `data` 6, `web` 4, `mobile` 1, `ai` 3 (Data Lab + ECG + Chatbot-Gouvernement) |
@@ -130,7 +132,7 @@ Readiness now means “ready for final owner review”, not “technically block
 | CV print | Browser interaction with `window.print` stub | Handler fired |
 | CV PDFs | Chromium print-to-PDF from `/fr/cv/` and `/en/cv/` | Regenerated 2026-12-29 after section-label alignment; 3 A4 pages each; download links present |
 | PDF text audit | `pdftotext` + sensitive-string scan | 0 sensitive hits in both PDFs |
-| Palette / naming verification | Token contrast checks + Playwright computed-style and label sweep + browser capture review | Soft slate palette tokens active in light/dark; footer light in light mode; active filter accent-tinted; labels FR “Projets & réalisations” / EN “Projects & Work” across home/projects/CV; old labels absent from all 36 localized pages; COVID FR/EN links rendered; new Chatbot-Gouvernement page and gallery checked at desktop |
+| Palette / naming verification | Token contrast checks + Playwright computed-style and label sweep + browser capture review | Soft slate palette tokens active in light/dark; footer light in light mode; active filter accent-tinted; labels FR “Projets & réalisations” / EN “Projects & Work” across home/projects/CV; old labels absent from all 36 localized pages; COVID FR/EN links rendered; new Chatbot-Gouvernement and Woyofal Xam Xam pages and galleries checked at desktop |
 | Contact form | DOM inspection | `mailto:` action, four required fields, email present |
 | FR/EN alternates | DOM inspection | `hreflang` fr/en/x-default present |
 
@@ -160,11 +162,12 @@ Readiness now means “ready for final owner review”, not “technically block
 | ADR-018 | Sanitized downloadable CV PDFs | ACCEPTED — implemented |
 | ADR-019 | Interactive project demos without source exposure | IMPLEMENTED mechanism (click-to-load iframe); no demo URL configured, per-project scope pending |
 | ADR-020 | Final deployment target: Vercel | PROPOSED — Netlify staging remains temporary |
-| ADR-021 | Project screenshot galleries with data provenance | IMPLEMENTED — seven galleries / 96 captures; owner review pending |
+| ADR-021 | Project screenshot galleries with data provenance | IMPLEMENTED — eight galleries / 110 captures; owner review pending |
 | ADR-022 | Add Pass'Tranquille/TAM non-featured; update Hifz | IMPLEMENTED — owner sign-off on wording pending |
 | ADR-023 | Soften palette; rename project section; localize links | IMPLEMENTED — owner confirmation pending |
 | ADR-024 | Add ECG V2 academic project entry with result gallery | IMPLEMENTED — owner sign-off pending |
 | ADR-025 | Add Chatbot-Gouvernement non-featured entry with simulated-demo gallery | IMPLEMENTED — owner sign-off pending |
+| ADR-026 | Add Woyofal Xam Xam local demo capture gallery | IMPLEMENTED — owner sign-off on gallery note/captions/14 captures pending |
 
 ---
 
@@ -173,7 +176,7 @@ Readiness now means “ready for final owner review”, not “technically block
 1. Final FR/EN copy review and content freeze.
 2. Final sign-off on the anonymized 2026 experience wording and the generic tool list.
 3. Final sign-off on the Pass'Tranquille contribution/status wording, TAM ownership/association naming/scope/role, and updated Hifz copy (ADR-022).
-4. Approval of the seven screenshot galleries/captions/notes (ADR-021/024/025), including the COVID-19 Shiny demo captures, the 6 ECG V2 figures, the 20 Chatbot-Gouvernement simulated-demo captures and aligned V2/copy notices.
+4. Approval of the eight screenshot galleries/captions/notes (ADR-021/024/025/026), including the 14 Woyofal Xam Xam local demo captures and provenance note, the COVID-19 Shiny demo captures, the 6 ECG V2 figures, the 20 Chatbot-Gouvernement simulated-demo captures and aligned V2/copy notices.
 5. Final approval of the online CV pages and the two sanitized PDFs.
 6. Reviewer feedback from the protected Netlify staging deployment.
 7. **Vercel selected for final hosting** (ADR-020); domain and final deployment authorization still pending.
@@ -203,3 +206,4 @@ Readiness now means “ready for final owner review”, not “technically block
 | 2026-12-29 | Populated the COVID-19 dashboard gallery with 14 captures from the live public Shiny demo (historical project dataset ending 12/06/2022), aligned the entry's V2 approach/stack/limitations with the read-only V2 README/app, and updated counts to 5 galleries / 70 captures; owner review pending |
 | 2026-12-30 | Added ECG as a non-featured academic project entry (ADR-024) from the owner-supplied public GitHub V2 branch/Colab notebook; verified V2 results (57.7% accuracy, macro-F1 0.540, macro-AUROC 0.862 on 71 unique test images), dataset attribution, limits and six result figures; removed ECG from Data Lab; updated counts to 11 entries / 35 pages / 6 galleries / 76 captures and 20 tests; owner sign-off pending |
 | 2026-12-30 | Added Chatbot-Gouvernement as a non-featured prototype (ADR-025) from its public GitHub repository (9 PDFs / 95 pages, FastAPI/FAISS/BM25/RRF/React, no online demo, no numerical retrieval results, no declared licence); added 20 captures explicitly labelled as local simulated-demo runs without Gemini API key (answers/sources from corpus PDFs, simulated relevance scores); updated counts to 12 entries / 37 pages / 7 galleries / 96 captures and 21 tests; owner sign-off pending |
+| 2026-12-31 | Captured and added a 14-capture local Docker Compose demo gallery to existing featured Woyofal Xam Xam entry (ADR-026) from read-only `Projet_DevOPS_L3` branch `travail-final` HEAD `92f367d` with synthetic accounts, fresh demo PostgreSQL DB and obsolete historical tariff grid; added FR/EN alt/captions/provenance/non-affiliation note; preserved existing entry copy, links and CV PDFs; updated counts to 8 galleries / 110 captures (16 gallery pages) and 22 tests; owner sign-off pending |

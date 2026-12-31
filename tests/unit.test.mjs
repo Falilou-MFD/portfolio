@@ -55,6 +55,7 @@ test("projects expose localized screenshot media", () => {
       "pass-tranquille",
       "sangconnect",
       "tam",
+      "woyofal-xam-xam",
     ],
   );
   const expectedCounts = {
@@ -65,6 +66,7 @@ test("projects expose localized screenshot media", () => {
     "pass-tranquille": 14,
     sangconnect: 15,
     tam: 15,
+    "woyofal-xam-xam": 14,
   };
   for (const entry of withMedia) {
     assert.ok(["landscape", "portrait"].includes(entry.media.layout), entry.slug);
@@ -181,4 +183,24 @@ test("Chatbot-Gouvernement entry is non-featured and labels simulated demo captu
     assert.match(item.caption.fr, /démonstration/i, `${item.src} FR caption must say démonstration`);
     assert.match(item.caption.en, /\bdemo\b/i, `${item.src} EN caption must say demo`);
   }
+});
+
+test("Woyofal Xam Xam gallery documents local demo data and obsolete tariff grid", () => {
+  const woyofal = site.entries.find((entry) => entry.slug === "woyofal-xam-xam");
+  assert.ok(woyofal, "Woyofal entry exists");
+  assert.equal(woyofal.featured, true);
+  assert.equal(woyofal.media.layout, "landscape");
+  assert.equal(woyofal.media.items.length, 14);
+  assert.match(woyofal.media.note.fr, /Docker Compose/);
+  assert.match(woyofal.media.note.en, /Docker Compose/);
+  assert.match(woyofal.media.note.fr, /comptes synthétiques/);
+  assert.match(woyofal.media.note.en, /synthetic accounts/);
+  assert.match(woyofal.media.note.fr, /grille tarifaire historique du dépôt, aujourd'hui obsolète/);
+  assert.match(woyofal.media.note.en, /historical tariff grid, now outdated/);
+  assert.match(woyofal.media.note.fr, /aucune affiliation avec la SENELEC/);
+  assert.match(woyofal.media.note.en, /not affiliated with SENELEC/);
+  assert.equal(woyofal.media.items[0].src, "projects/woyofal-xam-xam/connexion-desktop.png");
+  assert.equal(woyofal.media.items[13].src, "projects/woyofal-xam-xam/recommandation-industriel-desktop.png");
+  assert.equal(woyofal.media.items.some((item) => item.src.includes("simulation-17-032-desktop")), true);
+  assert.equal(woyofal.media.items.some((item) => item.src.includes("simulation-erreur-minimum-desktop")), true);
 });

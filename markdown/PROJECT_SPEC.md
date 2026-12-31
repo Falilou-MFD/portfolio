@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.5 — owner review and deployment approval pending** |
+| Document status | **Implemented v0.6 — owner review and deployment approval pending** |
 | Owner | Mouhamadou Falilou DIAGNE |
-| Last updated | 2026-12-30 |
-| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, seven project galleries (96 captures), optional demo mechanism, ECG V2 and Chatbot-Gouvernement entries and new entries pending sign-off |
+| Last updated | 2026-12-31 |
+| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, eight project galleries (110 captures), optional demo mechanism, ECG V2 and Chatbot-Gouvernement entries and new entries pending sign-off |
 
 > This file records the specification and its implementation state. Requirements marked **TODO** or **PENDING** remain owner decisions; implemented items are reflected in `PROJECT_STATUS.md`.
 
@@ -107,7 +107,7 @@ Editorial position for the anonymized experience: role-level description of data
 | F11 | Filters by theme (Health, Data, Web, Mobile) | Could — implemented |
 | F12 | Dark mode | Could — implemented with persisted preference |
 | F13 | Experience section ordered most-recent first (Mar–Dec 2026, then Aug 2025) with organization/period/domain/summary/missions/tools per entry | Must |
-| F14 | Screenshot galleries with localized captions/alt, provenance/data notes, lightbox and no-JS fallback for projects with approved media | Should — implemented on 6 projects |
+| F14 | Screenshot galleries with localized captions/alt, provenance/data notes, lightbox and no-JS fallback for projects with approved media | Should — implemented on 8 projects |
 | F15 | Optional click-to-load demo iframe only for an owner-authorized public HTTPS app, with localized label and data note | Could — mechanism implemented; no URL configured |
 
 ## 7. Status taxonomy (implemented)
@@ -164,7 +164,7 @@ Deployment does **not** start until:
 
 - the owner reviews the generated site and finals FR/EN copy,
 - the owner approves the anonymized 2026 experience wording and generic tool list,
-- the owner signs off the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement wording plus the seven screenshot galleries (ADR-021/022/024/025),
+- the owner signs off the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement wording plus the eight screenshot galleries (ADR-021/022/024/025/026), including the Woyofal Xam Xam local demo gallery,
 - the owner approves the online CV and sanitized downloadable PDFs (ADR-018),
 - the owner approves Vercel as final host, the domain, and explicitly authorizes deployment (ADR-020),
 - any interactive demo URL is separately authorized (ADR-019).

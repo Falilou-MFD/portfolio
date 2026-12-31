@@ -637,6 +637,169 @@ export const site = {
       filters: ["web", "data", "academic"],
       tags: ["Django", "React", "DevOps", "Scrum"],
       links: [{ label: "GitHub", url: "https://github.com/Falilou-MFD/Projet_DevOPS_L3" }],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures d'une exécution locale avec Docker Compose, une base PostgreSQL de démonstration, des comptes synthétiques (demo_particulier, demo_commercial, demo_industriel) et la grille tarifaire historique du dépôt, aujourd'hui obsolète. Les montants, achats et recommandations affichés proviennent de cette base de démonstration ; aucune affiliation avec la SENELEC.",
+          en: "Captures from a local Docker Compose run with a demo PostgreSQL database, synthetic accounts (demo_particulier, demo_commercial, demo_industriel) and the repository's historical tariff grid, now outdated. The displayed amounts, purchases and recommendations come from this demo database; not affiliated with SENELEC.",
+        },
+        items: [
+          {
+            src: "projects/woyofal-xam-xam/connexion-desktop.png",
+            alt: {
+              fr: "Page de connexion desktop de Woyofal XAM-XAM avec le nom d'utilisateur synthétique demo_particulier, un mot de passe masqué et le bouton Se connecter.",
+              en: "Woyofal XAM-XAM desktop login page with the synthetic demo_particulier username, a masked password and the Se connecter button.",
+            },
+            caption: {
+              fr: "Connexion desktop — formulaire avec un compte synthétique et mot de passe masqué.",
+              en: "Desktop login — form with a synthetic account and masked password.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/connexion-mobile.png",
+            alt: {
+              fr: "Formulaire de connexion Woyofal XAM-XAM sur mobile avec le compte synthétique demo_particulier, un mot de passe masqué, le bouton Se connecter et le lien d'inscription.",
+              en: "Woyofal XAM-XAM login form on mobile with the synthetic demo_particulier account, masked password, Se connecter button and registration link.",
+            },
+            caption: {
+              fr: "Connexion mobile — formulaire adapté au petit écran.",
+              en: "Mobile login — form adapted to small screens.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/inscription-desktop.png",
+            alt: {
+              fr: "Formulaire d'inscription client Woyofal avec les valeurs synthétiques demo_utilisateur et demo.utilisateur@example.test, mot de passe masqué et profil Particulier sélectionné.",
+              en: "Woyofal customer registration form with synthetic demo_utilisateur and demo.utilisateur@example.test values, masked password and Particulier profile selected.",
+            },
+            caption: {
+              fr: "Inscription desktop — formulaire de démonstration avec pseudo, e-mail de démonstration, mot de passe masqué et choix du profil.",
+              en: "Desktop registration — demo form with synthetic username, email, masked password and profile selection.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/inscription-mobile.png",
+            alt: {
+              fr: "Formulaire d'inscription Woyofal sur mobile avec les champs pseudo, e-mail, mot de passe masqué et le rôle Particulier.",
+              en: "Woyofal registration form on mobile with username, email, masked password and Particulier role fields.",
+            },
+            caption: {
+              fr: "Inscription mobile — formulaire complet avec profil Particulier.",
+              en: "Mobile registration — complete form with Particulier profile.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-vide-desktop.png",
+            alt: {
+              fr: "Écran Simulation de Woyofal XAM-XAM avec le champ Montant en FCFA à recharger, le bouton Simuler l'Achat et la navigation Simulation, Historique et Recommandation.",
+              en: "Woyofal XAM-XAM Simulation screen with the FCFA recharge amount field, Simuler l'Achat button and Simulation, Historique and Recommandation navigation.",
+            },
+            caption: {
+              fr: "Simulation — formulaire initial avec montant en FCFA et navigation principale.",
+              en: "Simulation — initial FCFA amount form and main navigation.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-50-000-desktop.png",
+            alt: {
+              fr: "Résultat de simulation pour 50 000 FCFA avec 354,62 kWh, redevance fixe, taxe communale, TVA à 18 %, achat d'énergie HT et trois tranches tarifaires.",
+              en: "Simulation result for 50,000 CFA francs with 354.62 kWh, fixed fee, municipal tax, 18% VAT, energy purchase excl. tax and three tariff brackets.",
+            },
+            caption: {
+              fr: "Simulation 50 000 FCFA (profil Particulier) — 354,62 kWh et décomposition des frais et des trois tranches (T1, T2, T3).",
+              en: "50,000 CFA francs simulation (Individual profile) — 354.62 kWh with fee and three-bracket breakdown (T1, T2, T3).",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-17-032-desktop.png",
+            alt: {
+              fr: "Résultat de simulation pour 17 032 FCFA affichant 150 kWh exactement et une seule tranche T1 (0–150 kWh) à 91 FCFA/kWh HT.",
+              en: "Simulation result for 17,032 CFA francs showing exactly 150 kWh and a single T1 bracket (0–150 kWh) at 91 CFA francs/kWh excl. tax.",
+            },
+            caption: {
+              fr: "Simulation 17 032 FCFA — limite haute de la tranche T1 : 150 kWh exactement, une seule tranche.",
+              en: "17,032 CFA francs simulation — upper bound of bracket T1: exactly 150 kWh, single bracket.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-commercial-desktop.png",
+            alt: {
+              fr: "Résultat de simulation pour 10 000 FCFA avec le profil Commercial : 34,11 kWh, redevance fixe de 1 000 FCFA, taxe communale de 950 FCFA, TVA à 18 % et tarif unique de 200 FCFA/kWh HT.",
+              en: "Simulation result for 10,000 CFA francs with the Commercial profile: 34.11 kWh, 1,000 CFA francs fixed fee, 950 CFA francs municipal tax, 18% VAT and a single 200 CFA francs/kWh excl. tax rate.",
+            },
+            caption: {
+              fr: "Simulation 10 000 FCFA (profil Commercial) — 34,11 kWh et tarif unique de 200 FCFA/kWh HT.",
+              en: "10,000 CFA francs simulation (Commercial profile) — 34.11 kWh and single 200 CFA francs/kWh excl. tax rate.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-industriel-desktop.png",
+            alt: {
+              fr: "Résultat de simulation pour 30 000 FCFA avec le profil Industriel : 138,02 kWh, redevance fixe de 2 000 FCFA, taxe communale de 1 500 FCFA, TVA à 20 % et tarif unique de 160 FCFA/kWh HT.",
+              en: "Simulation result for 30,000 CFA francs with the Industrial profile: 138.02 kWh, 2,000 CFA francs fixed fee, 1,500 CFA francs municipal tax, 20% VAT and a single 160 CFA francs/kWh excl. tax rate.",
+            },
+            caption: {
+              fr: "Simulation 30 000 FCFA (profil Industriel) — 138,02 kWh et tarif unique de 160 FCFA/kWh HT.",
+              en: "30,000 CFA francs simulation (Industrial profile) — 138.02 kWh and single 160 CFA francs/kWh excl. tax rate.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/simulation-erreur-minimum-desktop.png",
+            alt: {
+              fr: "Formulaire de simulation avec 100 FCFA et le message d'erreur indiquant que le montant est insuffisant pour couvrir les frais fixes.",
+              en: "Simulation form with 100 CFA francs and the error message stating that the amount is insufficient to cover the fixed fees.",
+            },
+            caption: {
+              fr: "Validation — montant de 100 FCFA insuffisant pour couvrir les frais fixes.",
+              en: "Validation — 100 CFA francs insufficient to cover the fixed fees.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/historique-desktop.png",
+            alt: {
+              fr: "Historique des 3 achats du compte synthétique Particulier avec un montant total de 72 032,00 FCFA et 542,57 kWh achetés, puis trois achats détaillés.",
+              en: "Purchase history for the synthetic Individual account with a 72,032.00 CFA francs total and 542.57 kWh purchased, followed by three purchase details.",
+            },
+            caption: {
+              fr: "Historique desktop — trois achats de démonstration (5 000, 17 032 et 50 000 FCFA), total 72 032 FCFA et 542,57 kWh.",
+              en: "Desktop history — three demo purchases (5,000, 17,032 and 50,000 CFA francs), 72,032 CFA francs and 542.57 kWh total.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/recommandation-particulier-desktop.png",
+            alt: {
+              fr: "Recommandation d'achat pour le profil Particulier : 5 000 FCFA conseillés, environ 4 jours d'autonomie et message indiquant une durée estimée de 3,8 jours.",
+              en: "Purchase recommendation for the Individual profile: 5,000 CFA francs suggested, about 4 days of autonomy and a message stating an estimated 3.8 days.",
+            },
+            caption: {
+              fr: "Recommandation Particulier — règle conditionnelle : 5 000 FCFA conseillés, environ 4 jours.",
+              en: "Individual recommendation — rule-based output: 5,000 CFA francs suggested, about 4 days.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/recommandation-commercial-desktop.png",
+            alt: {
+              fr: "Recommandation d'achat pour le profil Commercial : 3 000 FCFA conseillés, environ 1 jour d'autonomie et message indiquant une durée estimée de 0,6 jour.",
+              en: "Purchase recommendation for the Commercial profile: 3,000 CFA francs suggested, about 1 day of autonomy and a message stating an estimated 0.6 day.",
+            },
+            caption: {
+              fr: "Recommandation Commercial — règle conditionnelle : 3 000 FCFA conseillés, environ 1 jour.",
+              en: "Commercial recommendation — rule-based output: 3,000 CFA francs suggested, about 1 day.",
+            },
+          },
+          {
+            src: "projects/woyofal-xam-xam/recommandation-industriel-desktop.png",
+            alt: {
+              fr: "Recommandation d'achat pour le profil Industriel : 25 000 FCFA conseillés, environ 3 jours d'autonomie et message indiquant une durée estimée de 2,8 jours.",
+              en: "Purchase recommendation for the Industrial profile: 25,000 CFA francs suggested, about 3 days of autonomy and a message stating an estimated 2.8 days.",
+            },
+            caption: {
+              fr: "Recommandation Industriel — règle conditionnelle : 25 000 FCFA conseillés, environ 3 jours.",
+              en: "Industrial recommendation — rule-based output: 25,000 CFA francs suggested, about 3 days.",
+            },
+          },
+        ],
+      },
       fr: {
         title: "Woyofal Xam Xam",
         tagline: "Un prototype de simulation de recharge électrique prépayée.",

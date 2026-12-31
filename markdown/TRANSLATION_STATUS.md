@@ -52,7 +52,7 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
-| Project galleries | Built | Built | 7 galleries (96 captures) with localized alt/captions/provenance notes and UI labels |
+| Project galleries | Built | Built | 8 galleries (110 captures) with localized alt/captions/provenance notes and UI labels |
 | Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |
@@ -232,6 +232,7 @@ Implemented:
 6. **Section naming:** “Projets sélectionnés” replaced by “Projets & réalisations” / “Projects & Work” in section titles and CV; external link labels support FR/EN variants (e.g. “Démo Shiny” / “Shiny demo”, “Notebook Colab” / “Colab notebook”).
 7. **ECG V2 metrics parity:** FR uses decimal commas and EN decimal points; both carry the same 57.7% accuracy, 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC, 71 test images, baseline 67.6% and abstention 0.60 (23/71, 87.0%), with no stronger claim in EN.
 8. **Chatbot-Gouvernement parity and provenance:** both languages state 9 PDFs / 95 pages, the verified stack, 14 reference + 3 out-of-domain questions, the absence of online demo/numerical evaluation results/licence, and the simulated-demo provenance (local backend, no Gemini API key, answers/sources from corpus PDFs, simulated relevance scores) in the notice, gallery note, limitations and all 20 captions.
+9. **Woyofal Xam Xam gallery parity and provenance:** both languages describe the local Docker Compose run, demo PostgreSQL database, synthetic accounts, historical obsolete tariff grid, demo amounts/purchases/recommendations and non-affiliation with SENELEC; all 14 alt texts and captions are localized and use consistent numerical results (50,000 FCFA → 354.62 kWh; 17,032 FCFA → 150 kWh; 10,000 FCFA commercial → 34.11 kWh; 30,000 FCFA industrial → 138.02 kWh; history total 72,032 FCFA / 542.57 kWh).
 
 Remaining owner review:
 
@@ -240,5 +241,5 @@ Remaining owner review:
 3. Pass'Tranquille/TAM contribution and status wording, plus updated Hifz MVP copy.
 4. ECG V2 FR/EN wording, year, contribution statement, six result figures and GitHub V2/Colab links.
 5. Chatbot-Gouvernement FR/EN wording, status/year, contribution statement, GitHub-only link, 20 simulated-demo captures and no-Gemini-key/no-affiliation disclosure.
-6. Gallery captions/provenance notes (7 galleries / 96 captures) and optional demo wording (no demo URL configured).
+6. Gallery captions/provenance notes (8 galleries / 110 captures, including the 14 Woyofal Xam Xam local demo captures and their provenance note) and optional demo wording (no demo URL configured).
 7. Final spelling/voice consistency check before deployment.

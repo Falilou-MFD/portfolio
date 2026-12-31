@@ -37,6 +37,7 @@ test("dist contains expected pages and assets", async () => {
   assert.ok(files.includes("assets/projects/hifz/evaluation.png"));
   assert.ok(files.includes("assets/projects/pass-tranquille/goree-mobile.png"));
   assert.ok(files.includes("assets/projects/tam/journal-audit.png"));
+  assert.ok(files.includes("assets/projects/woyofal-xam-xam/simulation-50-000-desktop.png"));
   const html = files.filter((f) => f.endsWith(".html"));
   assert.equal(html.length, 37);
 });

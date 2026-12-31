@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.6 — React SSR static generator, seven media galleries, ECG V2 and Chatbot-Gouvernement entries; owner review pending** |
+| Document status | **Implemented v0.7 — React SSR static generator, eight media galleries, ECG V2 and Chatbot-Gouvernement entries; owner review pending** |
 | Last updated | 2026-12-30 |
 | Technical stack | React 19 (`react-dom/server`) → static HTML in `dist/` |
 | Source of truth | `content/site.mjs` |
@@ -172,7 +172,7 @@ No silent fallback: a missing translation is treated as a build defect.
 - Dark mode follows `prefers-color-scheme` unless the visitor chooses a stored theme.
 - `prefers-reduced-motion` disables smooth scrolling.
 - Responsive breakpoints: 1080, 900, 720, 520 px.
-- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on all 36 localized HTML pages (144 combinations); all 14 FR/EN gallery pages, dark mode and lightbox are covered.
+- Verified with no horizontal overflow at 320, 390, 768 and 1440 px on all 36 localized HTML pages (144 combinations); all 16 FR/EN gallery pages, dark mode and lightbox are covered.
 - Lighthouse accessibility, best practices and SEO: 100/100/100 on the FR home and FR CV.
 
 ---
@@ -181,7 +181,7 @@ No silent fallback: a missing translation is treated as a build defect.
 
 | Command | Scope |
 |---|---|
-| `npm run test` | Build followed by 21 unit, integration and functional tests (Node test runner, no extra dependency) |
+| `npm run test` | Build followed by 22 unit, integration and functional tests (Node test runner, no extra dependency) |
 | `npm run test:preview` | Verifies `--preview` adds `noindex, nofollow` and the normal build removes it |
 | `npm run test:load` | 10-second load test on the local server, 25 concurrent clients, thresholds on error rate and throughput |
 | `npm run test:all` | Runs unit/integration/functional, preview and load checks |
@@ -245,7 +245,7 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 
 1. Final domain and explicit production deployment authorization on Vercel.
 2. Final owner sign-off on FR/EN copy and the anonymized experience.
-3. Owner sign-off on the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement contributions/status wording (ECG year omitted; Chatbot-Gouvernement simulated-demo disclosure; optional homepage/CV featuring pending).
+3. Owner sign-off on the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement contributions/status wording (ECG year omitted; Chatbot-Gouvernement simulated-demo disclosure; optional homepage/CV featuring pending), plus the 14-capture Woyofal Xam Xam local demo gallery and its provenance note.
 4. Whether a public demo deployment is authorized for any project (none configured yet).
 5. Whether optional projects (`Sante_Front`, `projet_fin`) should be added later.
 
@@ -256,7 +256,7 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 Implemented per the media system and ADR-019/ADR-021:
 
 - A `media` block on selected entries carries `layout` (`landscape` or `portrait`), provenance note and a list of localized screenshots (path, alt, caption). The build renders a gallery above the entry body, with first-image/no-JS fallback and JS-enhanced switching, thumbnails, arrows, counter and native `<dialog>` lightbox.
-- Current galleries (7 galleries, 96 captures total): Chatbot-Gouvernement (20 local captures of the React interface against a simulated demo backend with no Gemini API key: answers and sources built from the 9 corpus PDFs, simulated relevance scores, explicitly labelled demonstrations), COVID-19 dashboard (14 captures of the live public Shiny demo, historical project dataset of Our World in Data type ending 12/06/2022), ECG (6 result figures from the GitHub V2 branch on 71 unique test images, source dataset Khan, Hussain & Malik 2021 under CC BY 4.0, raw images not versioned), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus and no passage persistence), Pass'Tranquille (14 local captures, demo dataset 2026.12-demo.1, unofficial demonstration network, verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data).
+- Current galleries (8 galleries, 110 captures total): Woyofal Xam Xam (14 local captures from a Docker Compose run with a demo PostgreSQL database, synthetic accounts, historical obsolete tariff grid and explicit non-affiliation), Chatbot-Gouvernement (20 local captures of the React interface against a simulated demo backend with no Gemini API key: answers and sources built from the 9 corpus PDFs, simulated relevance scores, explicitly labelled demonstrations), COVID-19 dashboard (14 captures of the live public Shiny demo, historical project dataset of Our World in Data type ending 12/06/2022), ECG (6 result figures from the GitHub V2 branch on 71 unique test images, source dataset Khan, Hussain & Malik 2021 under CC BY 4.0, raw images not versioned), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus and no passage persistence), Pass'Tranquille (14 local captures, demo dataset 2026.12-demo.1, unofficial demonstration network, verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data).
 - A `demo` block supports an optional click-to-load iframe (`embedUrl`) and an external link (`externalUrl`), with localized labels and a data note. No demo URL is configured because no public deployment is authorized.
 - The iframe is created only on click with `sandbox`, `referrerpolicy` and lazy loading; this is an isolation precaution, not a claim that client code can be hidden. A demo must never include confidential data or code.
 - No GitHub/Hugging Face resource is created or modified (ADR-008). A serverless function would only be considered if logic/data must genuinely stay server-side.

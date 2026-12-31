@@ -272,9 +272,9 @@ Review gates:
 ## 10. Open content questions
 
 1. Sign off Pass'Tranquille and TAM (added non-featured in ADR-022), including TAM public naming/association scope and contribution wording.
-2. Sign off updated Hifz MVP copy and the seven screenshot galleries/captions/notes (96 captures; ADR-021/024/025), including the six ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures.
+2. Sign off updated Hifz MVP copy and the eight screenshot galleries/captions/notes (110 captures; ADR-021/024/025/026), including the 14 Woyofal Xam Xam local demo captures, the six ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures.
 3. Sign off on the anonymized 2026 experience wording and final FR/EN copy.
-4. Sign off the ECG V2 entry (year, contribution wording, optional homepage/CV featuring) added in ADR-024 and the Chatbot-Gouvernement entry (status/year, contribution wording, GitHub-only link, 20 captures and simulated-demo disclosure) added in ADR-025; decide whether `Sante_Front` or `projet_fin` should be added later.
+4. Sign off the ECG V2 entry (year, contribution wording, optional homepage/CV featuring) added in ADR-024, the Chatbot-Gouvernement entry (status/year, contribution wording, GitHub-only link, 20 captures and simulated-demo disclosure) added in ADR-025, and the Woyofal Xam Xam local demo gallery/provenance note added in ADR-026; decide whether `Sante_Front` or `projet_fin` should be added later.
 5. Should any project get an authorized public interactive demo URL? (none configured; ADR-019)
 6. Should the research page keep its construction/maintenance notice?
 7. Vercel configuration, domain and explicit production deployment authorization (ADR-020).
