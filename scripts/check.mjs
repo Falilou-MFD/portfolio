@@ -59,17 +59,40 @@ for (const entry of site.entries) {
   for (const status of entry.status || []) {
     if (!site.ui.fr.statusLabels[status]) errors.push(`${entry.slug}: unknown status ${status}`);
   }
-  for (const link of entry.links || []) {
-    if (!/^https:\/\//.test(link.url)) errors.push(`${entry.slug}: non-HTTPS link ${link.url}`);
+  const validateLink = (link, context) => {
+    if (!/^https:\/\//.test(link.url)) errors.push(`${context}: non-HTTPS link ${link.url}`);
     if (typeof link.label === "string") {
-      if (!link.label.trim()) errors.push(`${entry.slug}: empty link label for ${link.url}`);
+      if (!link.label.trim()) errors.push(`${context}: empty link label for ${link.url}`);
     } else if (
       !link.label?.fr?.trim() ||
       !link.label?.en?.trim() ||
       topKeys(link.label) !== "en,fr"
     ) {
-      errors.push(`${entry.slug}: link label must be a string or provide FR and EN text (${link.url})`);
+      errors.push(`${context}: link label must be a string or provide FR and EN text (${link.url})`);
     }
+    if (link.note && (!link.note.fr?.trim() || !link.note.en?.trim() || topKeys(link.note) !== "en,fr")) {
+      errors.push(`${context}: link note must provide FR and EN text (${link.url})`);
+    }
+  };
+  for (const link of entry.links || []) {
+    validateLink(link, entry.slug);
+  }
+  for (const [index, lab] of (entry.labs || []).entries()) {
+    const context = `${entry.slug}: lab ${lab.key || index + 1}`;
+    if (!/^[a-z0-9-]+$/.test(lab.key || "")) errors.push(`${context}: invalid key`);
+    if (!lab.title?.trim()) errors.push(`${context}: missing title`);
+    for (const field of ["task", "method", "result"]) {
+      if (!lab[field]?.fr?.trim() || !lab[field]?.en?.trim() || topKeys(lab[field]) !== "en,fr") {
+        errors.push(`${context}: ${field} must provide FR and EN text`);
+      }
+    }
+    if (lab.note && (!lab.note.fr?.trim() || !lab.note.en?.trim() || topKeys(lab.note) !== "en,fr")) {
+      errors.push(`${context}: note must provide FR and EN text`);
+    }
+    if (!Array.isArray(lab.links) || !lab.links.length) {
+      errors.push(`${context}: links must be a non-empty array`);
+    }
+    for (const link of lab.links || []) validateLink(link, context);
   }
   if (entry.media) {
     const media = entry.media;

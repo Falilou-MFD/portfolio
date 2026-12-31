@@ -209,6 +209,9 @@ export const site = {
       context: "Contexte",
       results: "Résultats",
       limitations: "Limites",
+      labExperiments: "Expérimentations",
+      labMethod: "Méthode",
+      labResult: "Résultat",
       links: "Liens",
       status: "Statut",
       year: "Année",
@@ -324,6 +327,9 @@ export const site = {
       context: "Context",
       results: "Results",
       limitations: "Limitations",
+      labExperiments: "Experiments",
+      labMethod: "Method",
+      labResult: "Result",
       links: "Links",
       status: "Status",
       year: "Year",
@@ -863,54 +869,448 @@ export const site = {
       status: ["prototype", "academic"],
       year: "2025–2026",
       filters: ["data", "ai"],
-      tags: ["Python", "ML", "Hugging Face"],
+      tags: ["Python", "ML", "scikit-learn", "XGBoost", "Gradio", "Colab"],
       links: [
+        { label: "GitHub", url: "https://github.com/Falilou-MFD" },
         { label: "Hugging Face", url: "https://huggingface.co/Falilou-MFD" },
       ],
       fr: {
         title: "Data Lab",
         tagline: "Expérimentations en analyse de données et machine learning.",
         summary:
-          "Data Lab rassemble mes expérimentations Python : préparation des données, entraînement, sérialisation, interfaces Gradio et publication de démonstrations sur Hugging Face.",
-        context:
-          "Travaux personnels et guidés menés entre 2025 et 2026. Les jeux de données proviennent de l'enseignant, de Kaggle ou ont été générés ; aucune licence n'est documentée.",
-        contribution:
-          "Expérimentations réalisées individuellement ; certains travaux étaient guidés.",
-        approach: [
-          "Prédiction du prix de vente d'un véhicule : forêt aléatoire et prédiction par CSV.",
-          "État neuf/occasion d'un véhicule : classification XGBoost.",
-          "Indice de performance d'un élève : régression XGBoost.",
-          "Segmentation de vendeurs en ligne : KMeans, PCA et score de silhouette.",
+          "Data Lab rassemble huit workflows Python en classification, régression, clustering et réduction de dimension, présentés sur des cartes distinctes même lorsque deux workflows partagent le même dépôt source, avec dépôts GitHub, notebooks Google Colab d'adaptation et espaces de démonstration Hugging Face lorsqu'ils existent.",
+        context: [
+          "Travaux personnels et guidés menés entre 2025 et 2026. Les jeux de données proviennent de l'enseignant, de Kaggle ou sont fournis avec les notebooks ; aucun fichier de licence n'est présent dans les six dépôts GitHub inspectés.",
+          "Les dépôts sources ont été inspectés en lecture seule ; les notebooks Colab sont hébergés dans le dépôt portfolio et clonent chaque dépôt source sans le modifier.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
-        results: null,
+        contribution:
+          "Expérimentations réalisées individuellement ; certains travaux étaient guidés. Les notebooks Colab du portfolio adaptent les notebooks sources et reproduisent leurs workflows principaux sans modifier les dépôts d'origine.",
+        approach: [
+          "Classification : état neuf/occasion de véhicules, état de téléphones et données tabulaires de diabète.",
+          "Régression : indice de performance d'étudiants et prix de vente automobile.",
+          "Clustering et réduction de dimension : publications Facebook Live, graines de blé et raisins secs.",
+          "Préparation des données, encodage, normalisation, entraînement, évaluation et sérialisation joblib ; notebooks Google Colab fournis pour chaque workflow.",
+        ],
+        stack: ["Python", "pandas", "NumPy", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "Matplotlib", "Google Colab", "Hugging Face"],
+        results: [
+          "Résultats de validation publiés dans les notebooks sources et repris dans les cartes ci-dessous ; ils ne constituent pas une validation externe.",
+          "Démo publique Hugging Face ClusterApp vérifiée en ligne : silhouette 0,7141 pour K=6.",
+        ],
         limitations: [
-          "Aucun rapport d'évaluation chiffré n'est publié.",
-          "Certains jeux de données n'ont pas de licence documentée.",
-          "Les démonstrations utilisent l'offre gratuite Hugging Face : mise en veille et démarrage à froid.",
+          "Résultats de validation uniquement, sans jeu de test indépendant ; certains notebooks ajustent encodage ou normalisation avant la séparation entraînement/validation (fuite potentielle) et les scores élevés doivent être lus avec prudence.",
+          "Les six dépôts GitHub inspectés ne comportent pas de fichier de licence ; trois espaces Hugging Face déclarent Apache-2.0 (Student Performance, Etat Voiture, Selling Price Prediction), ClusterApp n'en déclare pas, et les licences des jeux de données ne sont pas documentées.",
+          "Lors de la vérification en ligne, ClusterApp fonctionnait ; Student_Performance et Etat-voiture ont renvoyé une erreur à la soumission et selling-price-prediction était endormi (quota CPU gratuit). Les espaces n'ont pas été modifiés ; les notebooks Colab permettent de reproduire les workflows.",
+          "Aucun nouveau Space Hugging Face n'a été publié : les notebooks Colab sont fournis pour les workflows sans démonstration fonctionnelle.",
+          "Les expérimentations sont académiques et pédagogiques ; les travaux sur données de santé ne constituent pas un dispositif médical.",
+          "Les démonstrations Hugging Face utilisent l'offre gratuite : mise en veille et démarrage à froid ; les résultats peuvent varier légèrement selon les versions des bibliothèques et les graines aléatoires.",
         ],
       },
       en: {
         title: "Data Lab",
         tagline: "Data analysis and machine learning experiments.",
         summary:
-          "Data Lab gathers my Python experiments: data preparation, training, serialization, Gradio interfaces and published Hugging Face demos.",
-        context:
-          "Personal and guided work from 2025 to 2026. Datasets came from the instructor, Kaggle or were generated; no license is documented.",
-        contribution:
-          "Experiments carried out individually; some work was guided.",
-        approach: [
-          "Used car price prediction: random forest and CSV batch prediction.",
-          "Vehicle condition (new/used): XGBoost classification.",
-          "Student performance index: XGBoost regression.",
-          "Online seller segmentation: KMeans, PCA and silhouette score.",
+          "Data Lab brings together eight Python workflows in classification, regression, clustering and dimensionality reduction, presented on separate cards even when two workflows share the same source repository, with GitHub repositories, adapted Google Colab notebooks and Hugging Face demo Spaces where available.",
+        context: [
+          "Personal and guided work from 2025 to 2026. Datasets came from the instructor, Kaggle or are bundled with the notebooks; none of the six inspected GitHub repositories contains a license file.",
+          "The source repositories were inspected read-only; the Colab notebooks are hosted in the portfolio repository and clone each source repository without modifying it.",
         ],
-        stack: ["Python", "pandas", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "NumPy"],
-        results: null,
+        contribution:
+          "Experiments carried out individually; some work was guided. The portfolio Colab notebooks adapt the source notebooks and reproduce their main workflows without changing the original repositories.",
+        approach: [
+          "Classification: vehicle condition, phone condition and tabular diabetes data.",
+          "Regression: student performance index and used car selling price.",
+          "Clustering and dimensionality reduction: Facebook Live posts, wheat seeds and raisins.",
+          "Data preparation, encoding, scaling, training, evaluation and joblib serialization; Google Colab notebooks provided for every workflow.",
+        ],
+        stack: ["Python", "pandas", "NumPy", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "Matplotlib", "Google Colab", "Hugging Face"],
+        results: [
+          "Validation results published in the source notebooks and summarized in the cards below; they are not an external validation.",
+          "Public Hugging Face ClusterApp demo verified online: silhouette 0.7141 for K=6.",
+        ],
         limitations: [
-          "No quantitative evaluation report is published.",
-          "Some datasets have no documented license.",
-          "Demos use the free Hugging Face tier: sleep mode and cold starts.",
+          "Validation results only, without an independent test set; some notebooks fit encoding or scaling before the train/validation split (potential leakage), so high scores must be read cautiously.",
+          "The six inspected GitHub repositories contain no license file; three Hugging Face Spaces declare Apache-2.0 (Student Performance, Etat Voiture, Selling Price Prediction), ClusterApp declares none, and dataset licenses are not documented.",
+          "During the online check, ClusterApp worked; Student_Performance and Etat-voiture returned an error on submit and selling-price-prediction was sleeping (free CPU quota). The Spaces were not modified; the Colab notebooks can reproduce the workflows.",
+          "No new Hugging Face Space was published: Colab notebooks are provided for workflows without a working demo.",
+          "The experiments are academic and educational; health-related work is not a medical device.",
+          "Hugging Face demos use the free tier: sleep mode and cold starts; results may vary slightly with library versions and random seeds.",
+        ],
+      },
+      labs: [
+        {
+          key: "facebook-live-sellers",
+          title: "Facebook Live Sellers — clustering",
+          task: {
+            fr: "Segmenter 7 050 publications Facebook Live (4 types de contenu) à partir des réactions, commentaires, partages et autres compteurs d'engagement.",
+            en: "Segment 7,050 Facebook Live posts (4 content types) from reactions, comments, shares and other engagement counts.",
+          },
+          method: {
+            fr: "Encodage du type de publication, standardisation, ACP à 2 composantes (53,81 % de variance) et KMeans (k=7) avec score de silhouette.",
+            en: "Post type encoding, scaling, 2-component PCA (53.81% variance) and KMeans (k=7) with silhouette score.",
+          },
+          result: {
+            fr: "Notebook source : silhouette 0,55 pour k=7 (0,58 dans la variante commentée) ; démo publique ClusterApp vérifiée : silhouette 0,7141 pour K=6.",
+            en: "Source notebook: silhouette 0.55 for k=7 (0.58 in the commented variant); verified public ClusterApp demo: silhouette 0.7141 for K=6.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — facebook_live_sellers", en: "GitHub repository — facebook_live_sellers" },
+              url: "https://github.com/Falilou-MFD/facebook_live_sellers",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/facebook-live-sellers.ipynb",
+            },
+            {
+              label: { fr: "Démo Hugging Face — ClusterApp", en: "Hugging Face demo — ClusterApp" },
+              url: "https://huggingface.co/spaces/Falilou-MFD/ClusterApp",
+              note: { fr: "Démo publique fonctionnelle lors de la vérification", en: "Public demo working during verification" },
+            },
+          ],
+        },
+        {
+          key: "ml-diabetes",
+          title: "ML_diabetes — classification",
+          task: {
+            fr: "Classer 520 observations tabulaires de symptômes (16 variables) en deux classes.",
+            en: "Classify 520 tabular symptom observations (16 features) into two classes.",
+          },
+          method: {
+            fr: "Encodage, standardisation, séparation 80/10/10 et comparaison KNN, régression logistique et SVM RBF.",
+            en: "Encoding, scaling, 80/10/10 split and comparison of KNN, logistic regression and RBF SVM.",
+          },
+          result: {
+            fr: "Validation (52 exemples) : KNN 0,8846 ; régression logistique 0,9231 ; SVM RBF 1,0000 (accuracy et F1 micro).",
+            en: "Validation (52 examples): KNN 0.8846; logistic regression 0.9231; RBF SVM 1.0000 (accuracy and micro F1).",
+          },
+          note: {
+            fr: "Pas de Space public ; notebook Colab fourni. Scores élevés à lire avec prudence (petit jeu de validation, normalisation ajustée avant séparation).",
+            en: "No public Space; Colab notebook provided. High scores must be read cautiously (small validation set, scaling fitted before splitting).",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — ML_diabetes", en: "GitHub repository — ML_diabetes" },
+              url: "https://github.com/Falilou-MFD/ML_diabetes",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/ml-diabetes.ipynb",
+            },
+          ],
+        },
+        {
+          key: "clustering-wheat-seeds",
+          title: "Clustering_Wheat_seeds — KMeans",
+          task: {
+            fr: "Regrouper 199 graines de blé décrites par 7 variables morphologiques.",
+            en: "Group 199 wheat seeds described by 7 morphological features.",
+          },
+          method: {
+            fr: "ACP à 2 composantes (99,3 % de variance), courbe d'inertie et KMeans pour k=3, 6 et 8 ; score de silhouette.",
+            en: "2-component PCA (99.3% variance), inertia curve and KMeans for k=3, 6 and 8; silhouette score.",
+          },
+          result: {
+            fr: "Notebook source : silhouette 0,47 pour k=3 et 0,38 pour k=6 ; exécution de référence avec graine 42 : 0,48 et 0,39.",
+            en: "Source notebook: silhouette 0.47 for k=3 and 0.38 for k=6; reference run with seed 42: 0.48 and 0.39.",
+          },
+          note: {
+            fr: "Pas de Space public ; le dépôt contient un script Gradio générique (Gradipp.txt) non déployé.",
+            en: "No public Space; the repository contains a generic Gradio script (Gradipp.txt) that is not deployed.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — Clustering_Wheat_seeds", en: "GitHub repository — Clustering_Wheat_seeds" },
+              url: "https://github.com/Falilou-MFD/Clustering_Wheat_seeds",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/clustering-wheat-seeds.ipynb",
+            },
+          ],
+        },
+        {
+          key: "pca-raisin",
+          title: "PCA_raisin — réduction de dimension",
+          task: {
+            fr: "Réduire 900 échantillons de raisins secs (7 variables morphologiques, variétés Kecimen et Besni).",
+            en: "Reduce 900 raisin samples (7 morphological features, Kecimen and Besni varieties).",
+          },
+          method: {
+            fr: "Normalisation L2 par ligne, ACP à 2 composantes et projection des variétés ; le notebook source compare aussi une implémentation manuelle et scikit-learn.",
+            en: "Row-wise L2 normalization, 2-component PCA and variety projection; the source notebook also compares a manual implementation with scikit-learn.",
+          },
+          result: {
+            fr: "Deux composantes : 99,88 % de la variance expliquée (PC1 96,40 %, PC2 3,48 %).",
+            en: "Two components: 99.88% explained variance (PC1 96.40%, PC2 3.48%).",
+          },
+          note: {
+            fr: "Pas de Space public ; notebook Colab fourni. Source indiquée dans le notebook : archive UCI (dataset 850) ; licence non documentée dans le dépôt.",
+            en: "No public Space; Colab notebook provided. Source cited in the notebook: UCI archive (dataset 850); license not documented in the repository.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — PCA_raisin", en: "GitHub repository — PCA_raisin" },
+              url: "https://github.com/Falilou-MFD/PCA_raisin",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/pca-raisin.ipynb",
+            },
+          ],
+        },
+        {
+          key: "students-performance",
+          title: "Students-Performance — indice de performance",
+          task: {
+            fr: "Prédire l'indice de performance de 10 000 étudiants à partir de 5 variables explicatives (heures d'étude, scores antérieurs, activités extrascolaires, sommeil, sujets d'entraînement).",
+            en: "Predict the performance index of 10,000 students from 5 explanatory features (hours studied, previous scores, extracurricular activities, sleep hours, practice papers).",
+          },
+          method: {
+            fr: "Encodage de l'activité extrascolaire, normalisation, séparation 80/10/10 et comparaison de régressions linéaire, Ridge, Lasso, forêt aléatoire et XGBoost.",
+            en: "Extracurricular activity encoding, scaling, 80/10/10 split and comparison of linear, Ridge, Lasso, random forest and XGBoost regressions.",
+          },
+          result: {
+            fr: "Validation : R² 0,9892 pour les régressions linéaire/Ridge/Lasso et 0,9879 pour la forêt aléatoire et XGBoost (notebook source).",
+            en: "Validation: R² 0.9892 for linear/Ridge/Lasso regressions and 0.9879 for random forest and XGBoost (source notebook).",
+          },
+          note: {
+            fr: "Espace Hugging Face Student_Performance : erreur à la prédiction lors de la vérification ; le notebook Colab reproduit le workflow. Normalisation ajustée avant séparation dans le notebook source.",
+            en: "Hugging Face Space Student_Performance: prediction error during verification; the Colab notebook reproduces the workflow. Scaling fitted before splitting in the source notebook.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — Students-Performance", en: "GitHub repository — Students-Performance" },
+              url: "https://github.com/Falilou-MFD/Students-Performance",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/students-performance.ipynb",
+            },
+            {
+              label: { fr: "Espace Hugging Face — Student_Performance", en: "Hugging Face Space — Student_Performance" },
+              url: "https://huggingface.co/spaces/Falilou-MFD/Student_Performance",
+              note: { fr: "Erreur à la prédiction lors de la vérification", en: "Prediction error during verification" },
+            },
+          ],
+        },
+        {
+          key: "car-price-prediction",
+          title: "Students-Performance — prix de vente automobile",
+          task: {
+            fr: "Prédire le prix de vente de 5 861 véhicules à partir de 6 variables explicatives (kilométrage, prix actuel, carburant, vendeur, transmission, âge).",
+            en: "Predict the selling price of 5,861 vehicles from 6 explanatory features (kilometres driven, present price, fuel type, seller type, transmission, age).",
+          },
+          method: {
+            fr: "Remplacement des valeurs extrêmes par la médiane, encodage, normalisation et comparaison de régressions linéaire, Ridge, Lasso et forêt aléatoire.",
+            en: "Median replacement of outliers, encoding, scaling and comparison of linear, Ridge, Lasso and random forest regressions.",
+          },
+          result: {
+            fr: "Validation : R² 0,7967 pour la forêt aléatoire dans le notebook source (0,7893 avec graine 42 dans le notebook Colab) et 0,5796 pour les régressions linéaire/Ridge/Lasso.",
+            en: "Validation: R² 0.7967 for random forest in the source notebook (0.7893 with seed 42 in the Colab notebook) and 0.5796 for linear/Ridge/Lasso regressions.",
+          },
+          note: {
+            fr: "Espace Hugging Face selling-price-prediction : endormi (quota CPU gratuit) lors de la vérification ; le notebook Colab reproduit le workflow. Prétraitement ajusté avant séparation dans le notebook source.",
+            en: "Hugging Face Space selling-price-prediction: sleeping (free CPU quota) during verification; the Colab notebook reproduces the workflow. Preprocessing fitted before splitting in the source notebook.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — Students-Performance", en: "GitHub repository — Students-Performance" },
+              url: "https://github.com/Falilou-MFD/Students-Performance",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/car-price-prediction.ipynb",
+            },
+            {
+              label: { fr: "Espace Hugging Face — selling-price-prediction", en: "Hugging Face Space — selling-price-prediction" },
+              url: "https://huggingface.co/spaces/Falilou-MFD/selling-price-prediction",
+              note: { fr: "Espace endormi (quota CPU gratuit) lors de la vérification", en: "Sleeping Space (free CPU quota) during verification" },
+            },
+          ],
+        },
+        {
+          key: "car-condition-classification",
+          title: "ML_car_telephone — état des véhicules",
+          task: {
+            fr: "Classer 5 507 véhicules (5 341 après filtrage IQR k=3) en Occasion ou Venant à partir de 5 variables (marque, année, boîte de vitesses, prix, quartier).",
+            en: "Classify 5,507 vehicles (5,341 after IQR k=3 filtering) as Occasion or Venant from 5 features (brand, year, gearbox, price, neighbourhood).",
+          },
+          method: {
+            fr: "Extraction du quartier depuis l'adresse, filtrage IQR k=3, encodage, normalisation et comparaison KNN, régression logistique, SVM RBF, forêt aléatoire et XGBoost.",
+            en: "Neighbourhood extraction from address, IQR k=3 filtering, encoding, scaling and comparison of KNN, logistic regression, RBF SVM, random forest and XGBoost.",
+          },
+          result: {
+            fr: "Validation : XGBoost accuracy 0,863–0,865 et F1 classe Venant 0,873–0,874 selon l'exécution (notebook source et notebook Colab).",
+            en: "Validation: XGBoost accuracy 0.863–0.865 and Venant-class F1 0.873–0.874 depending on the run (source notebook and Colab notebook).",
+          },
+          note: {
+            fr: "Espace Hugging Face Etat-voiture : erreur à la prédiction lors de la vérification ; le notebook Colab reproduit le workflow.",
+            en: "Hugging Face Space Etat-voiture: prediction error during verification; the Colab notebook reproduces the workflow.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — ML_car_telephone", en: "GitHub repository — ML_car_telephone" },
+              url: "https://github.com/Falilou-MFD/ML_car_telephone",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/car-condition-classification.ipynb",
+            },
+            {
+              label: { fr: "Espace Hugging Face — Etat-voiture", en: "Hugging Face Space — Etat-voiture" },
+              url: "https://huggingface.co/spaces/Falilou-MFD/Etat-voiture",
+              note: { fr: "Erreur à la prédiction lors de la vérification", en: "Prediction error during verification" },
+            },
+          ],
+        },
+        {
+          key: "phone-condition-classification",
+          title: "ML_car_telephone — état des téléphones",
+          task: {
+            fr: "Classer 3 253 téléphones (2 176 après filtrage IQR k=3) en quatre catégories (Occasion, Neuf, Reconditionné, Venant) à partir de 6 variables (prix, adresse, marque, dimension d'écran, RAM, stockage).",
+            en: "Classify 3,253 phones (2,176 after IQR k=3 filtering) into four categories (Occasion, Neuf, Reconditionné, Venant) from 6 features (price, address, brand, screen size, RAM, storage).",
+          },
+          method: {
+            fr: "Encodage des variables catégorielles, filtrage IQR k=3, normalisation et comparaison KNN, régression logistique et SVM RBF.",
+            en: "Categorical encoding, IQR k=3 filtering, scaling and comparison of KNN, logistic regression and RBF SVM.",
+          },
+          result: {
+            fr: "Validation (218 exemples) : SVM RBF accuracy/F1 micro 0,8349 ; KNN 0,8303 ; régression logistique 0,7110 (notebook source).",
+            en: "Validation (218 examples): RBF SVM accuracy/micro F1 0.8349; KNN 0.8303; logistic regression 0.7110 (source notebook).",
+          },
+          note: {
+            fr: "Aucun Space Hugging Face public pour ce workflow ; notebook Colab fourni. Le notebook source signale 1 056 doublons sans les supprimer.",
+            en: "No public Hugging Face Space for this workflow; Colab notebook provided. The source notebook reports 1,056 duplicate rows without removing them.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — ML_car_telephone", en: "GitHub repository — ML_car_telephone" },
+              url: "https://github.com/Falilou-MFD/ML_car_telephone",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/phone-condition-classification.ipynb",
+            },
+          ],
+        },
+      ],
+      media: {
+        layout: "landscape",
+        note: {
+          fr: "Captures issues de la démo publique Hugging Face ClusterApp (vérifiée en ligne) et des sorties graphiques des notebooks sources (ACP, matrices de confusion, importance des variables). Les dépôts et espaces Hugging Face n'ont pas été modifiés.",
+          en: "Captures from the public Hugging Face ClusterApp demo (verified online) and graphical outputs from the source notebooks (PCA, confusion matrices, feature importance). The repositories and Hugging Face Spaces were not modified.",
+        },
+        items: [
+          {
+            src: "projects/data-lab/data-lab-clusterapp.png",
+            alt: {
+              fr: "Interface de la démo publique ClusterApp sur Hugging Face avec le graphique PCA coloré par clusters pour K=6 et le score de silhouette 0,7141.",
+              en: "Public ClusterApp demo interface on Hugging Face showing the PCA plot colored by clusters for K=6 and silhouette score 0.7141.",
+            },
+            caption: {
+              fr: "Démo publique Hugging Face ClusterApp — KMeans avec K=6 et silhouette 0,7141 (capture de la démo en ligne).",
+              en: "Public Hugging Face ClusterApp demo — KMeans with K=6 and silhouette 0.7141 (capture from the online demo).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-facebook-pca-kmeans.png",
+            alt: {
+              fr: "Nuage de points des deux composantes principales des publications Facebook Live, coloré par les clusters KMeans k=7 du notebook source.",
+              en: "Scatter plot of the two principal components of Facebook Live posts, colored by the source notebook's KMeans k=7 clusters.",
+            },
+            caption: {
+              fr: "Facebook Live Sellers — projection ACP 2D et clusters KMeans k=7 (sortie du notebook source).",
+              en: "Facebook Live Sellers — 2D PCA projection and KMeans k=7 clusters (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-wheat-elbow.png",
+            alt: {
+              fr: "Courbe d'inertie en fonction du nombre de clusters de 2 à 10 pour les graines de blé, issue du notebook source.",
+              en: "Inertia curve versus number of clusters from 2 to 10 for wheat seeds, from the source notebook.",
+            },
+            caption: {
+              fr: "Graines de blé — courbe d'inertie pour k=2 à 10 (sortie du notebook source).",
+              en: "Wheat seeds — inertia curve for k=2 to 10 (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-wheat-pca-kmeans.png",
+            alt: {
+              fr: "Projection PCA 2D des graines de blé colorée par les trois clusters KMeans, issue du notebook source.",
+              en: "2D PCA projection of wheat seeds colored by the three KMeans clusters, from the source notebook.",
+            },
+            caption: {
+              fr: "Graines de blé — clusters KMeans k=3 sur l'espace PCA 2D (sortie du notebook source).",
+              en: "Wheat seeds — KMeans k=3 clusters on the 2D PCA space (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-diabetes-confusion.png",
+            alt: {
+              fr: "Matrice de confusion du SVM RBF sur le jeu de validation du diabète, avec les classes Négatif et Positif.",
+              en: "RBF SVM confusion matrix on the diabetes validation set, with Negative and Positive classes.",
+            },
+            caption: {
+              fr: "ML_diabetes — matrice de confusion du SVM RBF sur la validation (sortie du notebook source).",
+              en: "ML_diabetes — RBF SVM confusion matrix on validation (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-raisin-pca.png",
+            alt: {
+              fr: "Projection des deux premières composantes principales des raisins secs, colorée par les variétés Kecimen et Besni.",
+              en: "Projection of the first two principal components of raisins, colored by the Kecimen and Besni varieties.",
+            },
+            caption: {
+              fr: "PCA_raisin — projection des variétés Kecimen et Besni sur les deux premières composantes (sortie du notebook source).",
+              en: "PCA_raisin — projection of Kecimen and Besni varieties on the first two components (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-students-importance.png",
+            alt: {
+              fr: "Graphique en barres de l'importance des variables de la forêt aléatoire pour l'indice de performance étudiante.",
+              en: "Bar chart of random forest feature importances for the student performance index.",
+            },
+            caption: {
+              fr: "Students-Performance — importance des variables de la forêt aléatoire pour l'indice de performance (sortie du notebook source).",
+              en: "Students-Performance — random forest feature importance for the performance index (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-car-price-importance.png",
+            alt: {
+              fr: "Graphique en barres de l'importance des variables de la forêt aléatoire pour le prix de vente automobile.",
+              en: "Bar chart of random forest feature importances for the car selling price.",
+            },
+            caption: {
+              fr: "Prix automobile — importance des variables de la forêt aléatoire (sortie du notebook source).",
+              en: "Car price — random forest feature importance (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-car-condition-confusion.png",
+            alt: {
+              fr: "Matrice de confusion XGBoost pour la classification Occasion/Venant des véhicules.",
+              en: "XGBoost confusion matrix for the Occasion/Venant vehicle classification.",
+            },
+            caption: {
+              fr: "ML_car_telephone — matrice de confusion XGBoost pour l'état neuf/occasion des véhicules (sortie du notebook source).",
+              en: "ML_car_telephone — XGBoost confusion matrix for vehicle new/used condition (source notebook output).",
+            },
+          },
+          {
+            src: "projects/data-lab/data-lab-phone-condition-confusion.png",
+            alt: {
+              fr: "Matrice de confusion SVM pour les quatre catégories d'état des téléphones : Occasion, Neuf, Reconditionné et Venant.",
+              en: "SVM confusion matrix for the four phone condition categories: Occasion, Neuf, Reconditionné and Venant.",
+            },
+            caption: {
+              fr: "ML_car_telephone — matrice de confusion SVM pour l'état des téléphones (Occasion, Neuf, Reconditionné, Venant ; sortie du notebook source).",
+              en: "ML_car_telephone — SVM confusion matrix for phone condition (Occasion, Neuf, Reconditionné, Venant; source notebook output).",
+            },
+          },
         ],
       },
     },

@@ -33,6 +33,7 @@ test("dist contains expected pages and assets", async () => {
   assert.ok(files.includes("assets/projects/sangconnect/banques.png"));
   assert.ok(files.includes("assets/projects/chatbot-gouvernement/conseil-7-janvier-decisions.png"));
   assert.ok(files.includes("assets/projects/covid-19-dashboard/vue-ensemble.png"));
+  assert.ok(files.includes("assets/projects/data-lab/data-lab-clusterapp.png"));
   assert.ok(files.includes("assets/projects/ecg/matrice-confusion.png"));
   assert.ok(files.includes("assets/projects/hifz/evaluation.png"));
   assert.ok(files.includes("assets/projects/pass-tranquille/goree-mobile.png"));

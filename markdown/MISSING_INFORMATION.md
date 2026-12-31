@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | **Owner answers integrated — final review and deployment approval pending** |
-| Last updated | 2026-12-31 (v0.8 - Woyofal Xam Xam local demo gallery; previous: media galleries, softened palette, ECG V2 and Chatbot-Gouvernement entries) |
+| Last updated | 2026-12-31 (v0.9 - Data Lab enrichment; previous: Woyofal Xam Xam local demo gallery, media galleries, softened palette, ECG V2 and Chatbot-Gouvernement entries) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. On 2026-12-30 the owner supplied the public ECG V2 branch and Colab notebook; ECG was added as a non-featured academic entry (ADR-024) with 6 verified V2 result figures. The owner also requested adding `Chatbot-Gouvernement` as a non-featured project with truthful screenshots; it was added (ADR-025) with 20 captures from a local React interface running against a simulated demo backend (no Gemini API key: answers/sources built from the 9 corpus PDFs, relevance scores simulated). On 2026-12-31 the owner asked to capture and add `Projet_DevOPS_L3` (Woyofal Xam Xam); because the project was already featured, a 14-capture local Docker Compose demo gallery (demo PostgreSQL database, synthetic accounts, obsolete historical tariff grid and non-affiliation note) was added (ADR-026), bringing the site to 12 entries, 37 pages and 8 galleries / 110 captures. New entries Pass'Tranquille, TAM, Hifz scope, ECG V2, Chatbot-Gouvernement and the Woyofal gallery await final owner sign-off (ADR-022/024/025/026).
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. On 2026-12-30 the owner supplied the public ECG V2 branch and Colab notebook; ECG was added as a non-featured academic entry (ADR-024) with 6 verified V2 result figures. The owner also requested adding `Chatbot-Gouvernement` as a non-featured project with truthful screenshots; it was added (ADR-025) with 20 captures from a local React interface running against a simulated demo backend (no Gemini API key: answers/sources built from the 9 corpus PDFs, relevance scores simulated). On 2026-12-31 the owner asked to capture and add `Projet_DevOPS_L3` (Woyofal Xam Xam); because the project was already featured, a 14-capture local Docker Compose demo gallery (demo PostgreSQL database, synthetic accounts, obsolete historical tariff grid and non-affiliation note) was added (ADR-026), bringing the site to 8 galleries / 110 captures. On 2026-12-31 Data Lab was enriched (ADR-027) after read-only inspection of six GitHub repositories and live verification of four existing Hugging Face Spaces: eight workflow cards (one per workflow), eight Colab notebooks under `notebooks/data-lab/`, GitHub/Colab/Space links with verification notes (ClusterApp working; Student_Performance and Etat-voiture error on prediction; selling-price-prediction sleeping under free CPU quota), verified results/limits and a 10-capture gallery. The site now has 12 entries, 37 pages, 9 galleries / 120 captures and 23 tests. New entries Pass'Tranquille, TAM, Hifz scope, ECG V2, Chatbot-Gouvernement, the Woyofal gallery and the Data Lab enrichment await final owner sign-off (ADR-022/024/025/026/027).
 
 ---
 
@@ -163,8 +163,8 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 |---|---|---|---|---|
 | DL-01 | **P0** | Dataset provenance and license for each experiment | Legal and scientific honesty | For some of them the teacher, Kaggle, Generated. No license |
 | DL-02 | **P0** | Were the experiments individual, guided, or team-based? | Contribution accuracy | Individual and Guided for the others |
-| DL-03 | **P0** | Confirm that no metric will be displayed (none is documented) | Prevent fabrication | ? 
-| DL-04 | **P1** | Should Space links be displayed (cold-start warning)? | UX | ?
+| DL-03 | **P0** | Confirm that no metric will be displayed (none is documented) | Prevent fabrication | **Implementation 2026-12-31 (ADR-027):** only verified source-notebook outputs and reference runs are published, with limits; owner sign-off on metrics/cards still pending (do not treat as approved by default).
+| DL-04 | **P1** | Should Space links be displayed (cold-start warning)? | UX | **Implementation 2026-12-31 (ADR-027):** four existing Spaces are linked with cold-start/quota and verification-status notes; no new Space published; owner sign-off pending.
 | DL-05 | **P1** | Should `projet_ecg` be a separate project instead of a Data Lab experiment? | Information architecture | Owner: "Why not? But this project was not complete, I failed to succeed it entirely." **Resolved 2026-12-30:** ECG was moved out of Data Lab into its own V2 entry (ADR-024). |
 | DL-06 | **P2** | Should `scraper` and `my_data_app` be included? (currently excluded) | Completeness | I think they are complete, what remain to be complete ?
 | DL-07 | **P2** | Add READMEs/model cards to the Spaces (owner action) | Public artifact quality | Ok I'll try
@@ -249,7 +249,8 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ### Added since the original open items (2026-12-29)
 
-- Project media/galleries (ADR-021/026): implemented and expanded to 110 captures across 8 galleries (Woyofal Xam Xam 14 local Docker Compose demo captures, Chatbot-Gouvernement 20, COVID-19 14, ECG 6 V2 result figures, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
+- Project media/galleries (ADR-021/026/027): implemented and expanded to 120 captures across 9 galleries (Woyofal Xam Xam 14 local Docker Compose demo captures, Chatbot-Gouvernement 20, COVID-19 14, Data Lab 10 public ClusterApp/source-notebook captures, ECG 6 V2 result figures, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
+- Data Lab enrichment (ADR-027): implemented 2026-12-31 on the existing featured entry with eight workflow cards (one per workflow), eight Colab notebooks in `notebooks/data-lab/` (all executed locally in temp), links to six GitHub repositories, eight notebooks and four existing Hugging Face Spaces with verification status notes, published source results/limits, and a 10-capture gallery; no repository/Space modified and no new Space; owner sign-off pending. Colab links point to branch `staging` and must be updated if the notebooks move to another branch.
 - Palette softening and project-section rename (ADR-023): implemented 2026-12-29, owner confirmation pending.
 - Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link; ECG links to GitHub V2 and its Colab notebook; Chatbot-Gouvernement links only to GitHub (no online demo).
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
@@ -271,7 +272,8 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 - [ ] Sign off updated Hifz MVP wording and gallery captions
 - [ ] Sign off ECG V2 entry year, contribution wording, status, GitHub V2/Colab links and 6 result figures; decide whether to feature it (ADR-024)
 - [ ] Sign off Chatbot-Gouvernement entry status/year, contribution wording, GitHub-only link, 20 captures and simulated-demo/no-affiliation disclosure; decide whether to feature it (ADR-025)
-- [ ] Approve all eight screenshot galleries and notes (110 captures; ADR-021/024/025/026), including the 14 Woyofal Xam Xam local demo captures, the COVID-19 Shiny demo captures, the ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures
+- [ ] Approve all nine screenshot galleries and notes (120 captures; ADR-021/024/025/026/027), including the 14 Woyofal Xam Xam local demo captures, the COVID-19 Shiny demo captures, the 10 Data Lab captures, the ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures
+- [ ] Sign off Data Lab enrichment (ADR-027): eight workflow cards (one per workflow), eight Colab notebooks/links on branch `staging`, GitHub/Colab/Hugging Face Space links and verification status notes, published source results/limits, and confirm branch strategy for Colab links
 - [ ] Decide whether any interactive demo URL is authorized (ADR-019)
 - [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
 - [ ] Re-run Lighthouse/overflow checks after media changes if desired
@@ -284,7 +286,7 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 - No repository was created, edited, archived, renamed, or deleted.
 - No public profile was modified.
-- No Space, model, or dataset was created.
+- No Space, model, or dataset was created, and no existing Hugging Face Space was modified; no fake public Gradio link was published.
 - No frontend code was written during the initial content/audit phase (implementation began only after owner authorization).
 - No metric, award, dataset, or technology was invented.
 - No confidential professional detail was requested beyond what the owner volunteers.
