@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | **Owner answers integrated — final review and deployment approval pending** |
-| Last updated | 2026-12-30 (v0.6 - media galleries, softened palette, COVID-19 gallery, ECG V2 entry) |
+| Last updated | 2026-12-31 (v0.8 - Woyofal Xam Xam local demo gallery; previous: media galleries, softened palette, ECG V2 and Chatbot-Gouvernement entries) |
 | Priority key | **P0** = blocks publication · **P1** = required before launch · **P2** = improvement |
 
-> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. On 2026-12-30 the owner supplied the public ECG V2 branch and Colab notebook; ECG was added as a non-featured academic entry (ADR-024) with 6 verified V2 result figures, bringing the site to 11 entries, 35 pages and 6 galleries / 76 captures. New entries Pass'Tranquille, TAM, Hifz scope and the ECG V2 copy await final owner sign-off (ADR-022/024).
+> Implementation note: the answers used by the site are now in `content/site.mjs`. For the CV, the owner asked for both languages; the original PDFs remain withheld per ADR-016, and two sanitized downloadable PDFs are generated from `/fr/cv/` and `/en/cv/` under ADR-018. Project screenshot galleries and optional click-to-load demo support were added on 2026-12-29 (ADR-019/021), then expanded to 70 captures (COVID-19 14, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15); the COVID-19 gallery comes from the live public Shiny demo with the historical project dataset ending 12/06/2022, and the V2 README/app were reviewed read-only. On 2026-12-30 the owner supplied the public ECG V2 branch and Colab notebook; ECG was added as a non-featured academic entry (ADR-024) with 6 verified V2 result figures. The owner also requested adding `Chatbot-Gouvernement` as a non-featured project with truthful screenshots; it was added (ADR-025) with 20 captures from a local React interface running against a simulated demo backend (no Gemini API key: answers/sources built from the 9 corpus PDFs, relevance scores simulated). On 2026-12-31 the owner asked to capture and add `Projet_DevOPS_L3` (Woyofal Xam Xam); because the project was already featured, a 14-capture local Docker Compose demo gallery (demo PostgreSQL database, synthetic accounts, obsolete historical tariff grid and non-affiliation note) was added (ADR-026), bringing the site to 12 entries, 37 pages and 8 galleries / 110 captures. New entries Pass'Tranquille, TAM, Hifz scope, ECG V2, Chatbot-Gouvernement and the Woyofal gallery await final owner sign-off (ADR-022/024/025/026).
 
 ---
 
@@ -97,7 +97,7 @@ These points are no longer open; they are recorded here for traceability.
 | WX-03 | **P0** | Approval of the non-affiliation disclaimer wording | Legal safety | I don' understand but just to clarify we didn't have any affiliation with SENELEC or the Ministery|
 | WX-04 | **P1** | Are the tariff values still current? | Avoid outdated figures | Tariff are now outdated, SENELC applied one update since|
 | WX-05 | **P1** | Confirm that the "recommendation" must be described as rule-based (not ML) | Honesty | YES i confirm |
-| WX-06 | **P1** | 1–2 screenshots (simulation screen, history, admin) | Media | I'll try to provide them |
+| WX-06 | **P1** | 1–2 screenshots (simulation screen, history, admin) | Media | I'll try to provide them. **Update 2026-12-31:** 14 local demo captures added from an isolated Docker Compose run with synthetic accounts and demo database (login/register, simulation, history, recommendations, validation); owner sign-off pending. |
 | WX-07 | **P1** | Display name: "Woyofal Xam Xam" or another name? | Title | Wyofal Xam xam|
 | WX-08 | **P2** | Add a root README to the repository (owner action) | Public repo quality |
 
@@ -192,6 +192,9 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 | OP-03 | **P1** | Add the ECG project as its own entry? | Health/ML narrative | **Added 2026-12-30** as non-featured V2 entry (ADR-024) after owner supplied the GitHub V2 branch and Colab notebook; verified results and 6 figures included; year/contribution/gallery/featured status await owner sign-off |
 | OP-09 | **P1** | Confirm ECG V2 entry year (currently omitted), contribution wording, `academic` + `prototype` status, six result figures and GitHub V2/Colab links | Entry accuracy/approval | Drafted from verified V2 repository artifacts; awaiting owner confirmation |
 | OP-10 | **P1** | Should ECG be featured on the homepage/CV (would require regenerating sanitized CV PDFs)? | Visibility | Currently non-featured and excluded from CV; owner decision pending |
+| OP-11 | **P1** | Confirm Chatbot-Gouvernement entry title, order (9), status (`prototype`), year (2026), contribution wording, GitHub-only link and 20 simulated-demo captures | Entry accuracy/approval | **Added 2026-12-30** as non-featured prototype (ADR-025); no online demo, no numerical retrieval results and no explicit licence; 20 captures clearly labelled as local simulated-demo demonstrations without Gemini API key; owner sign-off pending |
+| OP-12 | **P1** | Should Chatbot-Gouvernement be featured on the homepage/CV (would require regenerating sanitized CV PDFs)? | Visibility | Currently non-featured and excluded from CV; owner decision pending |
+| OP-13 | **P2** | Provide a Gemini key/index or authorize a self-hosted synthetic deployment to show real RAG output? | Demo authenticity | Not available (`GOOGLE_API_KEY`/`GEMINI_API_KEY` unset); existing captures are simulated demonstrations, no live LLM output claimed |
 | OP-04 | **P2** | Add `ges_abs_ret` (after repo cleanup and author confirmation)? | Extra proof of Flask/Docker | No |
 | OP-05 | **P2** | Add `Sante_Front` as a UI mockup? | Design evidence | Yes, deferred |
 | OP-06 | **P2** | Add `projet_fin` / `Back` (after security cleanup)? | Backend evidence | Yes, first-year final project — deferred pending cleanup |
@@ -239,18 +242,20 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 |---|---|
 | Frontend framework | Must follow content validation |
 | Hosting provider | Depends on framework and domain |
-| CMS | Not needed for 11 static entries |
+| CMS | Not needed for 12 static entries |
 | Analytics | Privacy decision, not requested |
 | Blog | Out of scope |
 | Dark mode | Implemented |
 
 ### Added since the original open items (2026-12-29)
 
-- Project media/galleries (ADR-021): implemented and expanded to 76 captures across 6 galleries (COVID-19 14, ECG 6 V2 result figures, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
+- Project media/galleries (ADR-021/026): implemented and expanded to 110 captures across 8 galleries (Woyofal Xam Xam 14 local Docker Compose demo captures, Chatbot-Gouvernement 20, COVID-19 14, ECG 6 V2 result figures, SangConnect 15, Hifz 12, Pass'Tranquille 14, TAM 15), owner approval pending.
 - Palette softening and project-section rename (ADR-023): implemented 2026-12-29, owner confirmation pending.
-- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link; ECG links to GitHub V2 and its Colab notebook.
+- Interactive demo iframe support (ADR-019): implemented click-to-load mechanism; no public iframe URL authorized. COVID-19 dashboard has an external Shiny demo link; ECG links to GitHub V2 and its Colab notebook; Chatbot-Gouvernement links only to GitHub (no online demo).
 - Pass'Tranquille/TAM entries and Hifz copy update (ADR-022): implemented pending owner sign-off.
-- ECG V2 entry (ADR-024): implemented 2026-12-30 as non-featured academic project (11 entries / 35 pages), with verified results (57.7% accuracy, macro-F1 0.540, macro-AUROC 0.862 on 71 unique test images), limits, CC BY 4.0 attribution and 6 result figures; owner sign-off pending.
+- ECG V2 entry (ADR-024): implemented 2026-12-30 as non-featured academic project, with verified results (57.7% accuracy, macro-F1 0.540, macro-AUROC 0.862 on 71 unique test images), limits, CC BY 4.0 attribution and 6 result figures; owner sign-off pending.
+- Chatbot-Gouvernement entry (ADR-025): implemented 2026-12-30 as non-featured prototype (12 entries / 37 pages), with verified 9-PDF/95-page corpus, FastAPI/FAISS/BM25/RRF/React facts, explicit no-online-demo/no-metrics/no-licence limits, 20 captures from a local simulated demo backend and explicit no-Gemini-key/no-affiliation disclosure; owner sign-off pending.
+- Woyofal Xam Xam gallery (ADR-026): implemented 2026-12-31 on the existing featured entry with 14 local Docker Compose captures, synthetic demo accounts, demo PostgreSQL data, obsolete historical tariff grid note and non-affiliation disclosure; owner sign-off pending. The read-only repository audit noted residual historical-secret rotation actions in `AUDIT.md`; no secret value was copied.
 - TAM and `SangConnect_bis` repository hygiene findings (SEC-11/SEC-12): flagged, untouched.
 
 ---
@@ -259,13 +264,14 @@ The main objectif this project was project mangament, Kubernetes, devOPS, Startu
 
 ### Final review before launch (initial implementation answers are integrated)
 
-- [ ] Review FR/EN copy for all 11 entries
+- [ ] Review FR/EN copy for all 12 entries
 - [ ] Confirm the softened slate palette and “Projets & réalisations” / “Projects & Work” naming (ADR-023)
 - [ ] Sign off Pass'Tranquille contribution/status wording and data note
 - [ ] Sign off TAM public naming/association scope, role/contribution and status
 - [ ] Sign off updated Hifz MVP wording and gallery captions
 - [ ] Sign off ECG V2 entry year, contribution wording, status, GitHub V2/Colab links and 6 result figures; decide whether to feature it (ADR-024)
-- [ ] Approve all six screenshot galleries and notes (76 captures; ADR-021/024), including the COVID-19 Shiny demo captures and the ECG V2 result figures
+- [ ] Sign off Chatbot-Gouvernement entry status/year, contribution wording, GitHub-only link, 20 captures and simulated-demo/no-affiliation disclosure; decide whether to feature it (ADR-025)
+- [ ] Approve all eight screenshot galleries and notes (110 captures; ADR-021/024/025/026), including the 14 Woyofal Xam Xam local demo captures, the COVID-19 Shiny demo captures, the ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures
 - [ ] Decide whether any interactive demo URL is authorized (ADR-019)
 - [ ] Confirm SEC-11/SEC-12 hygiene actions for TAM and `SangConnect_bis`
 - [ ] Re-run Lighthouse/overflow checks after media changes if desired

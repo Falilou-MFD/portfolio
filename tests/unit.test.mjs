@@ -26,7 +26,7 @@ test("href produces relative links", () => {
 });
 
 test("content source has required structure", () => {
-  assert.equal(site.entries.length, 11);
+  assert.equal(site.entries.length, 12);
   assert.equal(site.cvPdf.fr, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_FR.pdf");
   assert.equal(site.cvPdf.en, "assets/cv/CV_Mouhamadou_Falilou_DIAGNE_EN.pdf");
   assert.equal(site.location.fr, "Dakar, Sénégal");
@@ -47,15 +47,26 @@ test("projects expose localized screenshot media", () => {
   const withMedia = site.entries.filter((entry) => entry.media);
   assert.deepEqual(
     withMedia.map((entry) => entry.slug).sort(),
-    ["covid-19-dashboard", "ecg", "hifz", "pass-tranquille", "sangconnect", "tam"],
+    [
+      "chatbot-gouvernement",
+      "covid-19-dashboard",
+      "ecg",
+      "hifz",
+      "pass-tranquille",
+      "sangconnect",
+      "tam",
+      "woyofal-xam-xam",
+    ],
   );
   const expectedCounts = {
+    "chatbot-gouvernement": 20,
     "covid-19-dashboard": 14,
     ecg: 6,
     hifz: 12,
     "pass-tranquille": 14,
     sangconnect: 15,
     tam: 15,
+    "woyofal-xam-xam": 14,
   };
   for (const entry of withMedia) {
     assert.ok(["landscape", "portrait"].includes(entry.media.layout), entry.slug);
@@ -141,4 +152,55 @@ test("ECG entry is non-featured and reports verified V2 results only", () => {
   assert.doesNotMatch(ecgText, /Myocardite|Arrythmie|Ancienne/);
   const dataLab = site.entries.find((entry) => entry.slug === "data-lab");
   assert.equal(dataLab.links.some((link) => link.url.includes("projet_ecg")), false);
+});
+
+test("Chatbot-Gouvernement entry is non-featured and labels simulated demo captures", () => {
+  const chatbot = site.entries.find((entry) => entry.slug === "chatbot-gouvernement");
+  assert.ok(chatbot, "Chatbot-Gouvernement entry exists");
+  assert.equal(chatbot.type, "project");
+  assert.equal(chatbot.order, 9);
+  assert.equal(chatbot.featured, false);
+  assert.deepEqual(chatbot.status, ["prototype"]);
+  assert.equal(chatbot.year, "2026");
+  assert.deepEqual(chatbot.filters, ["ai", "data", "web"]);
+  assert.deepEqual(
+    chatbot.links.map((link) => link.url),
+    ["https://github.com/Falilou-MFD/Chatbot-Gouvernement"],
+  );
+  assert.equal(chatbot.media.layout, "landscape");
+  assert.equal(chatbot.media.items.length, 20);
+  assert.match(chatbot.media.note.fr, /backend de démonstration simulé/);
+  assert.match(chatbot.media.note.en, /simulated demo backend/);
+  assert.match(chatbot.media.note.fr, /scores de pertinence simulés/);
+  assert.match(chatbot.media.note.en, /9 corpus PDFs/);
+  assert.match(chatbot.notice.fr, /sans affiliation avec le Gouvernement du Sénégal/);
+  assert.match(chatbot.notice.en, /not affiliated with the Government of Senegal/);
+  assert.match(chatbot.fr.limitations.join(" "), /Aucune démo en ligne/);
+  assert.match(chatbot.en.limitations.join(" "), /No online demo/);
+  assert.match(chatbot.fr.summary, /9 PDF et 95 pages/);
+  assert.match(chatbot.en.summary, /9 PDFs and 95 pages/);
+  for (const item of chatbot.media.items) {
+    assert.match(item.caption.fr, /démonstration/i, `${item.src} FR caption must say démonstration`);
+    assert.match(item.caption.en, /\bdemo\b/i, `${item.src} EN caption must say demo`);
+  }
+});
+
+test("Woyofal Xam Xam gallery documents local demo data and obsolete tariff grid", () => {
+  const woyofal = site.entries.find((entry) => entry.slug === "woyofal-xam-xam");
+  assert.ok(woyofal, "Woyofal entry exists");
+  assert.equal(woyofal.featured, true);
+  assert.equal(woyofal.media.layout, "landscape");
+  assert.equal(woyofal.media.items.length, 14);
+  assert.match(woyofal.media.note.fr, /Docker Compose/);
+  assert.match(woyofal.media.note.en, /Docker Compose/);
+  assert.match(woyofal.media.note.fr, /comptes synthétiques/);
+  assert.match(woyofal.media.note.en, /synthetic accounts/);
+  assert.match(woyofal.media.note.fr, /grille tarifaire historique du dépôt, aujourd'hui obsolète/);
+  assert.match(woyofal.media.note.en, /historical tariff grid, now outdated/);
+  assert.match(woyofal.media.note.fr, /aucune affiliation avec la SENELEC/);
+  assert.match(woyofal.media.note.en, /not affiliated with SENELEC/);
+  assert.equal(woyofal.media.items[0].src, "projects/woyofal-xam-xam/connexion-desktop.png");
+  assert.equal(woyofal.media.items[13].src, "projects/woyofal-xam-xam/recommandation-industriel-desktop.png");
+  assert.equal(woyofal.media.items.some((item) => item.src.includes("simulation-17-032-desktop")), true);
+  assert.equal(woyofal.media.items.some((item) => item.src.includes("simulation-erreur-minimum-desktop")), true);
 });

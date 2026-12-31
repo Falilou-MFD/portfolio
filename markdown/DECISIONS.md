@@ -99,7 +99,8 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - The repository audit remains internal documentation.
 - Old exercises are not linked from the portfolio.
 - **Update (2026-12-29, ADR-022):** the curated list became 10 entries — 7 projects (SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 dashboard, Hifz, Pass'Tranquille, TAM), 1 research focus and 2 professional experiences. Pass'Tranquille and TAM were added as non-featured entries from public repository evidence; contribution/status wording awaits owner sign-off.
-- **Update (2026-12-30, ADR-024):** the curated list is now 11 entries — 8 projects (the seven above plus ECG), 1 research focus and 2 professional experiences. ECG was added as a non-featured academic entry from its owner-supplied GitHub V2 branch and Colab notebook; its final wording awaits owner sign-off. `Sante_Front` and `projet_fin` remain optional candidates.
+- **Update (2026-12-30, ADR-024):** the curated list became 11 entries — 8 projects (the seven above plus ECG), 1 research focus and 2 professional experiences. ECG was added as a non-featured academic entry from its owner-supplied GitHub V2 branch and Colab notebook; its final wording awaits owner sign-off. `Sante_Front` and `projet_fin` remain optional candidates.
+- **Update (2026-12-30, ADR-025):** the curated list is now 12 entries — 9 projects (the eight above plus Chatbot-Gouvernement), 1 research focus and 2 professional experiences. Chatbot-Gouvernement was added as a non-featured prototype from its owner-supplied public GitHub repository with 20 clearly labelled simulated-demo captures; its final wording awaits owner sign-off.
 
 ---
 
@@ -332,7 +333,7 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 
 ## ADR-021 — Project screenshot galleries with explicit data provenance
 
-**Status:** IMPLEMENTED (2026-12-29; expanded to 6 galleries / 76 captures on 2026-12-30) — owner review/sign-off of wording and entries pending
+**Status:** IMPLEMENTED (2026-12-29; expanded to 8 galleries / 110 captures on 2026-12-31) — owner review/sign-off of wording and entries pending
 
 **Context:** The owner wants immersive project previews, or multiple screenshots as a fallback when a reliable interactive demo is not available. Some projects have public repositories but no public deployment; local runs can display demo data.
 
@@ -341,7 +342,9 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Render galleries after the entry header and before the entry body. Provide a 16:10 (or portrait) matte viewport, captions, counter, arrows, thumbnails and a JS lightbox using a native `<dialog>`; keep the first image visible without JavaScript and hide gallery/demo extras in print.
 - Use real captures from the running app or captures supplied with the public repository. Label synthetic/demo data, local-web builds, demo databases and unofficial demonstration networks truthfully in the gallery note/captions.
 - Published galleries were expanded on 2026-12-29 at the owner's request for 10–15 screenshots per project: COVID-19 dashboard (14 captures of the live public Shiny demo on shinyapps.io, historical project dataset of Our World in Data type ending 12/06/2022), SangConnect (15 local captures, synthetic demo accounts/data, simulated SMS), Hifz (12 portrait captures, local experimental Flutter web build with bundled corpus; web build still lacks passage persistence), Pass'Tranquille (14 local captures with demo dataset 2026.12-demo.1, unofficial demonstration network and verified OpenStreetMap basemap), TAM (15 local captures, synthetic demo accounts/data) — 70 captures total, all with FR/EN alt text, captions and provenance notes.
-- **Update (2026-12-30, ADR-024):** added 6 result figures from the ECG V2 repository (`results/`: training curves, confusion matrix, ROC curves, calibration, Grad-CAM, prediction/abstention) with attribution to the CC BY 4.0 source dataset and a note that raw images are not versioned; total is now 6 galleries / 76 captures.
+- **Update (2026-12-30, ADR-024):** added 6 result figures from the ECG V2 repository (`results/`: training curves, confusion matrix, ROC curves, calibration, Grad-CAM, prediction/abstention) with attribution to the CC BY 4.0 source dataset and a note that raw images are not versioned; total became 6 galleries / 76 captures.
+- **Update (2026-12-30, ADR-025):** added 20 captures of Chatbot-Gouvernement's local React interface running against a simulated demo backend (no Gemini API key): answers and sources are built from the 9 corpus PDFs, while relevance scores are simulated. The gallery note, captions and entry notice explicitly state that these are demonstrations, not live Gemini output; total is now 7 galleries / 96 captures.
+- **Update (2026-12-31, ADR-026):** added 14 captures of the Woyofal Xam Xam local Docker Compose run with synthetic demo accounts, a demo PostgreSQL database and the repository's historical obsolete tariff grid; the gallery note and captions document the demo provenance and non-affiliation. Total is now 8 galleries / 110 captures.
 - Do not publish screenshots of the confidential 2026 experience or any third-party logo/media without approval.
 
 **Consequences:**
@@ -407,6 +410,45 @@ Status values: `ACCEPTED` (owner-validated), `IMPLEMENTED` (applied in code afte
 - Keep the year omitted (`null`) until owner confirmation; draft contribution wording is based on the public V2 repository and awaits sign-off.
 
 **Consequences:**
-- Catalog grows to 11 entries (8 projects) and 35 generated HTML pages (34 localized + root redirect); check/tests now enforce 11 entries, 35 pages, 6 galleries and 76 captures.
+- Catalog grew to 11 entries (8 projects) and 35 generated HTML pages (34 localized + root redirect); check/tests enforced 11 entries, 35 pages, 6 galleries and 76 captures at that step.
 - Read-only review respected ADR-008: the public repository was not modified; only source-derived result figures were copied into `public/assets/projects/ecg/`.
 - ECG V2 copy, six figures, contribution wording and optional homepage/CV featuring remain subject to owner confirmation.
+
+---
+
+## ADR-025 — Add Chatbot-Gouvernement as a non-featured prototype with simulated-demo captures
+
+**Status:** IMPLEMENTED (2026-12-30) — owner sign-off on wording, order/status/year and 20 captures pending
+
+**Context:** The owner asked to add `https://github.com/Falilou-MFD/Chatbot-Gouvernement` as a non-featured project with truthful screenshots, including simulated questions about the Council of Ministers. A read-only audit verified a public FastAPI retrieval-augmented assistant with a 9-PDF / 95-page corpus (eight Council of Ministers communiqués from November 2025 to January 2026 and the public note on the 2026 budget), FAISS + BM25 hybrid search fused by RRF, source citations, out-of-corpus refusal, streaming, a React 19/TypeScript/Vite frontend, Docker/CI and a retrieval evaluation harness (14 reference questions + 3 out-of-domain questions). No online demo, numerical evaluation results or explicit licence is published. Because no Gemini API key was available (`GOOGLE_API_KEY`/`GEMINI_API_KEY` unset), real RAG/LLM output could not be produced for screenshots.
+
+**Decision:**
+- Add **Chatbot-Gouvernement** (`/fr/projects/chatbot-gouvernement/`, `/en/projects/chatbot-gouvernement/`) as a non-featured project entry (`order: 9`, `featured: false`, status `prototype`, year `2026`, filters `ai`, `data`, `web`) with a GitHub link only.
+- State verified facts only: 9 PDFs / 95 pages, verified stack and pipeline components, 14 reference + 3 out-of-domain questions, pytest tests, Docker/CI; publish no exact test count, no retrieval metric values, no real-LLM output claim, no production-ready claim and no online-demo claim. Note the absence of an explicit licence.
+- Add a 20-capture landscape gallery produced by running the built React frontend locally against a simulated demo backend with deterministic SSE answers grounded in the actual PDF text and simulated relevance scores.
+- Label every capture explicitly as a demonstration, and state in the entry notice, gallery note, limitations and tests that: there is no Gemini API key, answers/sources are built from the corpus PDFs, relevance scores are simulated, the screenshots are not live Gemini outputs, and the personal project is not affiliated with the Government of Senegal.
+
+**Consequences:**
+- Catalog grows to 12 entries (9 projects) and 37 generated HTML pages (36 localized + root redirect); check/tests now enforce 12 entries, 37 pages, 7 galleries and 96 captures, plus explicit simulated-demo provenance guards.
+- Read-only review respected ADR-008: the public repository was not modified; only screenshots captured from the local demo run were added to `public/assets/projects/chatbot-gouvernement/`.
+- No iframe demo is configured; a real RAG demonstration would require an owner-authorized deployment and/or owner-supplied key/index (ADR-019).
+- Entry wording, contribution statement, status/year, 20 captures and simulated-demo disclosure remain subject to owner confirmation.
+
+---
+
+## ADR-026 — Add a local demo capture gallery to Woyofal Xam Xam
+
+**Status:** IMPLEMENTED (2026-12-31) — owner sign-off on gallery note, captions and 14 captures pending
+
+**Context:** The owner asked to capture and add the existing Woyofal Xam Xam project from `https://github.com/Falilou-MFD/Projet_DevOPS_L3`. The project was already a featured entry at `/fr/projects/woyofal-xam-xam/` and `/en/projects/woyofal-xam-xam/`, but had no screenshot gallery. The public default branch is `travail-final` (HEAD `92f367d`, 2026-12-31); its README/AUDIT document an application fix and Docker Compose deployment, while the repository remains an educational prototype with an obsolete historical tariff grid and a rule-based recommendation module, not a trained model. No public online demo exists.
+
+**Decision:**
+- Keep the existing entry metadata, copy, link, featured status, status badges, filters and notice unchanged; add a `media` block with `layout: "landscape"` and 14 captures under `public/assets/projects/woyofal-xam-xam/`.
+- Produce the captures from a read-only clone executed in an isolated local Docker Compose project (dedicated ports and fresh PostgreSQL database), with synthetic demo accounts (`demo_particulier`, `demo_commercial`, `demo_industriel`) and demo purchase data; do not modify the inspected repository or copy any secret.
+- Cover login (desktop and mobile), registration (desktop and mobile), initial simulation, individual results at 50,000 and 17,032 CFA francs, commercial and industrial tariff results, insufficient-amount validation, purchase history and the three profile-based recommendations, all with localized alt text and captions.
+- State in the gallery note and captions that captures come from a local Docker Compose demo database with synthetic accounts and the historical obsolete tariff grid; display only demo amounts/purchases/recommendations and retain the non-affiliation notice with SENELEC.
+
+**Consequences:**
+- Catalog counts remain 12 entries and 37 HTML pages; galleries grow from 7 galleries / 96 captures to 8 galleries / 110 captures, with 16 FR/EN gallery pages.
+- No entry copy, CV content or sanitized CV PDF needs to change because the project was already featured; the gallery and provenance note await owner sign-off.
+- Read-only review respected ADR-008: temporary clone, local containers, demo database and capture scripts remain outside the portfolio repository; only the 14 captures were added.

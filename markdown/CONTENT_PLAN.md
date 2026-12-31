@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Implemented v0.5 — owner review and deployment approval pending** |
+| Status | **Implemented v0.6 — owner review and deployment approval pending** |
 | Last updated | 2026-12-30 |
 | Source of project facts | `content/site.mjs` + owner answers in `MISSING_INFORMATION.md` |
 | Rule | No unverified fact is published; unresolved items are omitted rather than invented |
@@ -67,6 +67,7 @@ Each experience displays: organization (when publishable), descriptive title, pe
 | 6 | Pass'Tranquille | Course prototype, unofficial demo network |
 | 7 | TAM — Touba Assistance Médicale | Personal prototype in development |
 | 8 | ECG image classification | Academic computer vision research demonstrator (V2) |
+| 9 | Chatbot-Gouvernement | Personal RAG document assistant prototype, non-featured |
 
 Research Interests positions the health/data narrative on its own `/research/` page and is excluded from the projects index.
 
@@ -91,7 +92,7 @@ Research Interests positions the health/data narrative on its own `/research/` p
 ### 4.2 Projects index (`/projects`)
 
 - Intro sentence (1–2 lines).
-- Eight project records: SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 Dashboard, Hifz, Pass'Tranquille, TAM and ECG; the Research entry is excluded from the project index.
+- Nine project records: SangConnect, Woyofal Xam Xam, Data Lab, COVID-19 Dashboard, Hifz, Pass'Tranquille, TAM, ECG and Chatbot-Gouvernement; the Research entry is excluded from the project index.
 - Implemented filters: All / Data / AI / Health / Web / Mobile / Academic, with an empty state.
 - No repository count, no "32 projects" claim.
 
@@ -198,6 +199,7 @@ Each entry page is "ready" only when:
 | Woyofal | Woyofal Xam Xam — Simulation de recharge | Woyofal Xam Xam — Recharge Simulation | Prototype académique |
 | Data Lab | Data Lab — Expérimentations ML | Data Lab — ML Experiments | Démos publiques |
 | ECG | Classification d'images ECG | ECG Image Classification | Démonstrateur académique de vision par ordinateur |
+| Chatbot-Gouvernement | Chatbot Gouvernement — assistant documentaire | Government Chatbot — Document Assistant | Assistant documentaire RAG (démonstration locale simulée) |
 | Research | Intérêts de recherche | Research Interests | Santé computationnelle |
 
 Requirements:
@@ -270,9 +272,9 @@ Review gates:
 ## 10. Open content questions
 
 1. Sign off Pass'Tranquille and TAM (added non-featured in ADR-022), including TAM public naming/association scope and contribution wording.
-2. Sign off updated Hifz MVP copy and the six screenshot galleries/captions/notes (76 captures; ADR-021/024), including the six ECG V2 result figures.
+2. Sign off updated Hifz MVP copy and the eight screenshot galleries/captions/notes (110 captures; ADR-021/024/025/026), including the 14 Woyofal Xam Xam local demo captures, the six ECG V2 result figures and the 20 Chatbot-Gouvernement simulated-demo captures.
 3. Sign off on the anonymized 2026 experience wording and final FR/EN copy.
-4. Sign off the ECG V2 entry (year, contribution wording, optional homepage/CV featuring) added in ADR-024; decide whether `Sante_Front` or `projet_fin` should be added later.
+4. Sign off the ECG V2 entry (year, contribution wording, optional homepage/CV featuring) added in ADR-024, the Chatbot-Gouvernement entry (status/year, contribution wording, GitHub-only link, 20 captures and simulated-demo disclosure) added in ADR-025, and the Woyofal Xam Xam local demo gallery/provenance note added in ADR-026; decide whether `Sante_Front` or `projet_fin` should be added later.
 5. Should any project get an authorized public interactive demo URL? (none configured; ADR-019)
 6. Should the research page keep its construction/maintenance notice?
 7. Vercel configuration, domain and explicit production deployment authorization (ADR-020).

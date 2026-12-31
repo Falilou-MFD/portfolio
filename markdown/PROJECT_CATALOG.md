@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Status | **Historical reference v0.4 — implemented content lives in `content/site.mjs`; final owner review pending** |
-| Last updated | 2026-12-30 |
+| Last updated | 2026-12-31 (Woyofal Xam Xam local demo gallery noted; historical entries unchanged) |
 | Languages | French (canonical) + English equivalent |
 | Rule | No metric, award, dataset or technology is published unless verified or explicitly marked TODO |
 
-> The generated site reads from `content/site.mjs`. This catalog preserves the initial 8-entry content review/source trace and has **not** been rewritten for the later additions (Pass'Tranquille, TAM, updated Hifz scope, galleries, and the 2026-12-30 ECG V2 entry moved out of Data Lab; see ADR-024 and `REPOSITORY_AUDIT.md` §13). Where details differ, `content/site.mjs` is what is actually rendered; see `PROJECT_STATUS.md`, `REPOSITORY_AUDIT.md` §12–13 and ADR-021/022/024.
+> The generated site reads from `content/site.mjs`. This catalog preserves the initial 8-entry content review/source trace and has **not** been rewritten for the later additions (Pass'Tranquille, TAM, updated Hifz scope, galleries, the 2026-12-30 ECG V2 entry moved out of Data Lab, the 2026-12-30 Chatbot-Gouvernement entry, and the 2026-12-31 Woyofal Xam Xam local demo gallery; see ADR-024/025/026 and `REPOSITORY_AUDIT.md` §13–15). Where details differ, `content/site.mjs` is what is actually rendered; see `PROJECT_STATUS.md`, `REPOSITORY_AUDIT.md` §12–15 and ADR-021/022/024/025/026.
 
 ## How to read this document
 

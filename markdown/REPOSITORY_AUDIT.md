@@ -7,7 +7,7 @@
 | Method | Public REST APIs, raw README files, repository file trees, language statistics, Space metadata and source files |
 | Mutations | **None.** No repository, Space, dataset or profile was modified |
 | Scope limits | Public data only; no private repositories; no build, test or runtime execution; no award verification |
-| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged. **2026-12-29 — read-only follow-up in §12 covers Hifz, `SangConnect_bis`, updated Pass'Tranquille evidence and TAM; no repository, Space, model, dataset or profile was modified.** **2026-12-30 — read-only follow-up in §13 covers the owner-supplied `projet_ecg` V2 branch and Colab notebook; no repository, Space, model, dataset or profile was modified.** |
+| Update note | 2026-12-07 — professional experiences added to the portfolio scope; no new public artifact exists for them, so this audit is unchanged. **2026-12-29 — read-only follow-up in §12 covers Hifz, `SangConnect_bis`, updated Pass'Tranquille evidence and TAM; no repository, Space, model, dataset or profile was modified.** **2026-12-30 — read-only follow-up in §13 covers the owner-supplied `projet_ecg` V2 branch and Colab notebook, and §14 covers `Chatbot-Gouvernement`; no repository, Space, model, dataset or profile was modified.** |
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### Overall recommendation
 
-Present the **8 validated entries** at the time of the initial audit, now **11 curated entries** after the 2026-12-30 follow-up (8 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), the four Hugging Face Spaces (grouped under Data Lab), the COVID-19 V2 Shiny dashboard, and the ECG V2 branch (verified test metrics, model card, report, tests and result figures, though with modest performance and explicit clinical limits). Hifz and TAM now have public repositories; the owner supplied the public COVID-19 dashboard V2 repository and live Shiny demo on 2026-12-29 and the ECG V2 branch/Colab notebook on 2026-12-30. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
+Present the **8 validated entries** at the time of the initial audit, now **12 curated entries** after the 2026-12-30 follow-ups (9 projects, 1 research focus, 2 experiences), with 3 featured project cards and a separate Experience section. The strongest technical evidence is `SangConnect`/`SangConnect_bis` (project quality), `PassTranquille` (architecture and README), `Projet_DevOPS_L3`/Woyofal (full-stack + DevOps), the four Hugging Face Spaces (grouped under Data Lab), the COVID-19 V2 Shiny dashboard, the ECG V2 branch (verified test metrics, model card, report, tests and result figures, though with modest performance and explicit clinical limits), and `Chatbot-Gouvernement` (FastAPI/FAISS/BM25/RRF retrieval backend, React frontend, 9-PDF/95-page corpus and evaluation harness, with no online demo, published numerical results or declared licence). Hifz and TAM also have public repositories; the owner supplied the public COVID-19 dashboard V2 repository and live Shiny demo on 2026-12-29, the ECG V2 branch/Colab notebook on 2026-12-30, and the public `Chatbot-Gouvernement` repository on 2026-12-30. The two professional experiences have **no public evidence by design**: SAR is owner-stated and publishable at organization level; the 2026 experience is confidential.
 
 ---
 
@@ -484,7 +484,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 4. Add root READMEs to `Projet_DevOPS_L3`, `projet_fin`, `Back`, `Front_RH`, `Sante_Front`.
 5. Add LICENSE files where reuse is intended.
 6. Add descriptions and topics to the 4 flagship repositories.
-7. Add screenshots (with mock data) to SangConnect and Woyofal when available (the COVID-19 Shiny demo gallery and ECG V2 result figures are now populated).
+7. Add screenshots (with mock data) to SangConnect and Woyofal when available (SangConnect, Woyofal, the COVID-19 Shiny demo and the ECG V2 result figures are now populated).
 
 ### Profile
 
@@ -498,7 +498,7 @@ All four Spaces use Gradio, the free `cpu-basic` hardware, and are in `SLEEPING`
 
 - GitHub REST API was used **unauthenticated**; only public resources were visible.
 - No commit-level authorship analysis was performed (contribution percentages cannot be inferred).
-- For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; the 2026-12-30 ECG V2 follow-up (see §13) used the public GitHub API/raw files downloaded to a temporary folder and did not execute the model; no public repository was modified.
+- For the original 2026-12-07 audit, no repository was cloned, built, or executed, and no live application was tested. The 2026-12-29 follow-up (see §12) used temporary local clones/runs only; the 2026-12-30 ECG V2 follow-up (see §13) used the public GitHub API/raw files downloaded to a temporary folder and did not execute the model; the 2026-12-30 Chatbot-Gouvernement and 2026-12-31 Woyofal follow-ups (see §14–15) used temporary clones, local runs and simulated/demo data; no public repository was modified.
 - Screenshots were initially inferred from file names/README references, not visually reviewed; the follow-up inspected/captured local runs, repository captures and the public Shiny demo.
 - Award claims could not be verified.
 - Hugging Face Spaces were inspected through metadata and source files, not executed.
@@ -541,3 +541,35 @@ The owner supplied `https://github.com/Falilou-MFD/projet_ecg` and the V2 Colab 
 | Security / licensing | MIT licence for code; source dataset CC BY 4.0 attribution required and retained in README/entry; model card and README repeat non-medical-device disclaimer; no credentials observed in inspected V2 files | Entry retains research-demonstrator / not-a-medical-device notice, dataset citation and limits; no repository changes made |
 
 **Portfolio decision:** added ECG as a non-featured academic entry (`/fr/projects/ecg/`, `/en/projects/ecg/`) with links to GitHub V2 and the Colab notebook, six result figures and owner-sign-off pending (ADR-024). Data Lab no longer links to `projet_ecg`. The owner's Colab URL was verified as the V2 notebook link.
+
+---
+
+## 14. Follow-up inspection — 2026-12-30 (`Chatbot-Gouvernement`, read-only)
+
+The owner asked to add `https://github.com/Falilou-MFD/Chatbot-Gouvernement` as a non-featured project with many truthful screenshots, including simulated questions such as “Quelles sont les décisions du Conseil des ministres du 7 janvier 2026 ?”. The repository was inspected read-only (branch `main`, HEAD `d3fcd6c`, created/pushed 2026-12-30; all 3 commits by Mouhamadou Falilou DIAGNE). All 9 corpus PDFs were extracted page-by-page to temporary text files for verification; the source repository was not modified (ADR-008).
+
+| Area | Verified evidence | Portfolio outcome |
+|---|---|---|
+| Repository metadata | Public repository, default branch `main`, HEAD `d3fcd6c`; 3 commits all by the owner; no declared licence; no homepage or online demo URL | Entry states personal project, GitHub-only link, no online demo and no explicit licence to date; no production-readiness claim |
+| Corpus | 9 PDFs in `Gouvernement-Senegal/Donnees/` — 8 Council of Ministers communiqués (November 2025 – January 2026) and the public note on the 2026 budget — 95 pages total; extracted page-by-page (9 PDFs / 95 pages verified) | Entry states 9 PDFs / 95 pages and the corpus composition; gallery answers reference verified passages/pages from the extracted PDFs |
+| Backend | FastAPI modular backend; PyMuPDF ingestion with header/footer cleanup, recursive chunking (300 words, 45-word overlap) and metadata enrichment; `gemini-embedding-001` embeddings in FAISS `IndexFlatIP` cosine + BM25 fused by RRF; relevance threshold (`MIN_RELEVANCE_SCORE=0.74`); `gemini-2.5-flash` generation at temperature 0 with `[n]` citations; in-memory multi-turn history with TTL and heuristic rewrite; SSE events `sources`/`token`/`done`/`error` | Entry approach/stack reflect these verified components; no claim of deployed production service or measured performance |
+| Frontend and operations | React 19 / TypeScript / Vite frontend with Markdown rendering (`rehype-sanitize`), suggested questions, stop/new-conversation controls, `/ready` status badge, responsive layout; Docker Compose (non-root API + nginx) and GitHub Actions CI | Entry stack/approach reflect frontend and Docker/CI; 20 captures include desktop/mobile layouts, source cards, refusal and multi-turn follow-up |
+| Evaluation and tests | `eval/golden_set.json` contains 14 reference questions + 3 out-of-domain questions; README documents a Recall@k/MRR retrieval harness and 50 tests (static count found 55 test functions; no exact test count published); no results file with numerical Recall@k/MRR was found in the repository | Entry states the evaluation harness and 14+3 set without publishing exact test count or any numerical retrieval score; states no numerical evaluation results are published to date |
+| Simulated-demo captures | No Gemini API key was available (`GOOGLE_API_KEY`/`GEMINI_API_KEY` unset). The built React frontend was run locally against a temporary `demo-server.mjs` on `http://127.0.0.1:5180` serving deterministic SSE answers grounded in the extracted PDF text, conversation IDs, multi-turn follow-up, refusal and simulated relevance scores. 20 screenshots were captured with headless Chromium and visually reviewed, then copied to `public/assets/projects/chatbot-gouvernement/` | Gallery note, entry notice, limitations and all 20 captions explicitly label captures as demonstrations from a local simulated demo backend without Gemini API key, with answers/sources built from the 9 corpus PDFs and simulated relevance scores; no real RAG/LLM output is claimed |
+
+**Portfolio decision:** added Chatbot-Gouvernement as a non-featured prototype entry (`/fr/projects/chatbot-gouvernement/`, `/en/projects/chatbot-gouvernement/`) with a 20-capture landscape gallery and explicit simulated-demo/no-affiliation disclosure; owner sign-off pending (ADR-025). Catalog counts became 12 entries / 37 pages / 7 galleries / 96 captures. The local demo frontend/server and extracted PDF text remain temporary verification artifacts outside the repository.
+
+---
+
+## 15. Follow-up inspection — 2026-12-31 (`Projet_DevOPS_L3` Woyofal Xam Xam, read-only)
+
+The owner asked to capture and add `https://github.com/Falilou-MFD/Projet_DevOPS_L3` (Woyofal Xam Xam). The project was already a featured entry in the portfolio. The repository was cloned to a temporary folder and inspected/run read-only: default branch `travail-final`, HEAD `92f367d` (2026-12-31 09:39 UTC, “Corrige l'application et le deploiement DevOps”, authored by Mouhamadou Falilou DIAGNE). No public repository was modified (ADR-008), and no credential value was copied into the portfolio or docs.
+
+| Area | Verified evidence | Portfolio outcome |
+|---|---|---|
+| Repository | README and `AUDIT.md` describe the React 18 frontend, Django 5.2 / DRF / SimpleJWT API, PostgreSQL 15, Nginx, Gunicorn, Docker Compose, Kubernetes manifests and CI workflows; `AUDIT.md` documents corrections to API routes, hardcoded frontend URL, missing migrations/tariff seed, bracket calculation, recommendation persistence and deployment configuration, plus residual secret-rotation/TLS/image-push actions | Existing Woyofal entry copy, stack, limitations (`academic` + `prototype`), GitHub link and SENELEC non-affiliation notice retained unchanged; no production-readiness, accuracy or new metric claim added |
+| Local run | An isolated `woyofal-capture` Docker Compose project was started on dedicated ports (frontend 3100, backend 8100, PostgreSQL 55432) with a fresh database volume and temporary local secrets; health endpoints `/api/health/` and `/api/health/ready/` returned OK | Captures come from a local Docker Compose run, not a public deployment; no iframe/demo URL configured |
+| Demo accounts and data | Synthetic accounts (`demo_particulier`, `demo_commercial`, `demo_industriel`) were created through the public API on the fresh demo database with demo purchases; the historical tariff grid from repository migrations remains obsolete and the recommendation module remains rule-based, not a trained model | 14 captures cover login/register desktop and mobile, simulation empty state, 50,000 and 17,032 FCFA individual results, commercial 10,000 FCFA, industrial 30,000 FCFA, insufficient-amount validation, three-purchase history and three profile recommendations; FR/EN gallery note documents local Docker Compose provenance, synthetic accounts, demo database, obsolete historical grid and non-affiliation |
+| Security / hygiene | `AUDIT.md` notes historical committed secrets and residual rotation actions; only the public files were reviewed, and no secret values were copied or rendered | No credentials published; owner should complete secret rotation and history cleanup before any public reuse of the repository |
+
+**Portfolio decision:** added a 14-capture landscape gallery to the existing Woyofal Xam Xam entry (`/fr/projects/woyofal-xam-xam/`, `/en/projects/woyofal-xam-xam/`) under `public/assets/projects/woyofal-xam-xam/`, with localized alt/captions and a provenance note stating local Docker Compose demo database, synthetic accounts, obsolete historical tariff grid and non-affiliation with SENELEC; owner sign-off pending (ADR-026). Catalog counts became 12 entries / 37 pages / 8 galleries / 110 captures (16 FR/EN gallery pages). The temporary clone, isolated containers, demo database and capture scripts remain outside the portfolio repository.
