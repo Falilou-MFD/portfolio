@@ -93,6 +93,8 @@ test("project pages render accessible screenshot galleries", async () => {
   const cases = [
     ["fr/projects/chatbot-gouvernement/index.html", "Démonstration — décisions du Conseil des ministres du 7 janvier 2026"],
     ["en/projects/chatbot-gouvernement/index.html", "Demo — decisions of the 7 January 2026 Council of Ministers"],
+    ["fr/projects/data-lab/index.html", "Démo publique Hugging Face ClusterApp"],
+    ["en/projects/data-lab/index.html", "Public Hugging Face ClusterApp demo"],
     ["fr/projects/woyofal-xam-xam/index.html", "Simulation 50 000 FCFA"],
     ["en/projects/woyofal-xam-xam/index.html", "50,000 CFA francs simulation"],
     ["fr/projects/covid-19-dashboard/index.html", "Tableau des données — 801 entrées"],
@@ -111,8 +113,14 @@ test("project pages render accessible screenshot galleries", async () => {
     assert.match(page, /data-gallery-zoom=""/, file);
     assert.match(page, /loading="lazy"/, file);
   }
-  const noMedia = await html("fr/projects/data-lab/index.html");
-  assert.doesNotMatch(noMedia, /data-gallery=/);
+  const dataLabFr = await html("fr/projects/data-lab/index.html");
+  const dataLabEn = await html("en/projects/data-lab/index.html");
+  assert.equal((dataLabFr.match(/class="lab-card"/g) || []).length, 6);
+  assert.equal((dataLabEn.match(/class="lab-card"/g) || []).length, 6);
+  assert.equal((dataLabFr.match(/colab\.research\.google\.com/g) || []).length >= 8, true);
+  assert.equal((dataLabEn.match(/colab\.research\.google\.com/g) || []).length >= 8, true);
+  assert.match(dataLabFr, /Expérimentations/);
+  assert.match(dataLabEn, /Experiments/);
 });
 
 test("no original CV PDF name leaks into HTML", async () => {

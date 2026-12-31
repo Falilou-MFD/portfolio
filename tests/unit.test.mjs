@@ -50,6 +50,7 @@ test("projects expose localized screenshot media", () => {
     [
       "chatbot-gouvernement",
       "covid-19-dashboard",
+      "data-lab",
       "ecg",
       "hifz",
       "pass-tranquille",
@@ -61,6 +62,7 @@ test("projects expose localized screenshot media", () => {
   const expectedCounts = {
     "chatbot-gouvernement": 20,
     "covid-19-dashboard": 14,
+    "data-lab": 10,
     ecg: 6,
     hifz: 12,
     "pass-tranquille": 14,
@@ -183,6 +185,71 @@ test("Chatbot-Gouvernement entry is non-featured and labels simulated demo captu
     assert.match(item.caption.fr, /démonstration/i, `${item.src} FR caption must say démonstration`);
     assert.match(item.caption.en, /\bdemo\b/i, `${item.src} EN caption must say demo`);
   }
+});
+
+test("Data Lab lists six projects with Colab notebooks, verified limits and labelled captures", () => {
+  const dataLab = site.entries.find((entry) => entry.slug === "data-lab");
+  assert.ok(dataLab, "Data Lab entry exists");
+  assert.equal(dataLab.featured, true);
+  assert.equal(dataLab.labs.length, 6);
+  assert.deepEqual(
+    dataLab.labs.map((lab) => lab.key),
+    [
+      "facebook-live-sellers",
+      "ml-diabetes",
+      "clustering-wheat-seeds",
+      "pca-raisin",
+      "students-performance",
+      "ml-car-telephone",
+    ],
+  );
+  const repoUrls = [
+    "https://github.com/Falilou-MFD/facebook_live_sellers",
+    "https://github.com/Falilou-MFD/ML_diabetes",
+    "https://github.com/Falilou-MFD/Clustering_Wheat_seeds",
+    "https://github.com/Falilou-MFD/PCA_raisin",
+    "https://github.com/Falilou-MFD/Students-Performance",
+    "https://github.com/Falilou-MFD/ML_car_telephone",
+  ];
+  for (const url of repoUrls) {
+    assert.equal(
+      dataLab.labs.some((lab) => lab.links.some((link) => link.url === url)),
+      true,
+      `missing repository link ${url}`,
+    );
+  }
+  const colabLinks = dataLab.labs.flatMap((lab) => lab.links).filter((link) => link.url.includes("colab.research.google.com"));
+  assert.equal(colabLinks.length, 8);
+  for (const link of colabLinks) {
+    assert.match(
+      link.url,
+      /^https:\/\/colab\.research\.google\.com\/github\/Falilou-MFD\/portfolio\/blob\/staging\/notebooks\/data-lab\/[a-z0-9-]+\.ipynb$/,
+    );
+  }
+  const demoUrls = dataLab.labs.flatMap((lab) => lab.links).filter((link) => link.url.includes("huggingface.co/spaces"));
+  assert.deepEqual(
+    demoUrls.map((link) => link.url).sort(),
+    [
+      "https://huggingface.co/spaces/Falilou-MFD/ClusterApp",
+      "https://huggingface.co/spaces/Falilou-MFD/Etat-voiture",
+      "https://huggingface.co/spaces/Falilou-MFD/Student_Performance",
+      "https://huggingface.co/spaces/Falilou-MFD/selling-price-prediction",
+    ],
+  );
+  assert.match(dataLab.labs.find((lab) => lab.key === "facebook-live-sellers").result.fr, /0,7141/);
+  assert.match(dataLab.labs.find((lab) => lab.key === "ml-car-telephone").result.en, /0\.8349/);
+  assert.match(dataLab.fr.limitations.join(" "), /ne constituent pas un dispositif médical/);
+  assert.match(dataLab.en.limitations.join(" "), /not a medical device/);
+  assert.match(dataLab.fr.limitations.join(" "), /ont renvoyé une erreur à la soumission/);
+  assert.match(dataLab.en.limitations.join(" "), /returned an error on submit/);
+  assert.match(dataLab.fr.limitations.join(" "), /Aucun nouveau Space Hugging Face n'a été publié/);
+  assert.match(dataLab.en.limitations.join(" "), /No new Hugging Face Space was published/);
+  assert.equal(dataLab.media.layout, "landscape");
+  assert.equal(dataLab.media.items.length, 10);
+  assert.match(dataLab.media.note.fr, /démo publique Hugging Face ClusterApp/);
+  assert.match(dataLab.media.note.en, /public Hugging Face ClusterApp demo/);
+  assert.match(dataLab.media.note.fr, /sorties graphiques des notebooks sources/);
+  assert.match(dataLab.media.note.en, /graphical outputs from the source notebooks/);
 });
 
 test("Woyofal Xam Xam gallery documents local demo data and obsolete tariff grid", () => {

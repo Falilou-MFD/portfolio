@@ -24,7 +24,7 @@
 | Chatbot-Gouvernement | Ready for review | Ready for review | Aligned | Status/year, contribution wording, GitHub-only link, 20 simulated-demo captures and no-Gemini-key/no-affiliation disclosure pending owner sign-off (ADR-025) |
 | Professional Experience (anonymized) | Ready for review | Ready for review | Aligned | Final sign-off on generic tool list |
 | SAR — Business Intelligence | Ready for review | Ready for review | Aligned | One-month discovery scope only |
-| Data Lab | Ready for review | Ready for review | Aligned | No metrics or licence claim; ECG removed to its own entry |
+| Data Lab | Ready for review | Ready for review | Aligned | Six lab cards, eight Colab notebooks, GitHub/Space status notes, verified source results/limits and 10 captures pending owner sign-off (ADR-027); no repository licence claim |
 | Research Interests | Ready for review | Ready for review | Aligned | Construction notice retained |
 
 Status definitions:
@@ -52,7 +52,7 @@ Status definitions:
 | Research | Built | Built | No publications claimed |
 | Contact | Built | Built | Direct email + `mailto:` form |
 | CV | Built | Built | Sanitized online CV, printable |
-| Project galleries | Built | Built | 8 galleries (110 captures) with localized alt/captions/provenance notes and UI labels |
+| Project galleries | Built | Built | 9 galleries (120 captures) with localized alt/captions/provenance notes and UI labels |
 | Optional demo UI strings | Built | Built | Localized labels/checks; no demo URL configured |
 | Navigation / footer | Built | Built | Same key set in both dictionaries |
 | Meta titles / descriptions | Built | Built | Per-route localized metadata |
@@ -233,6 +233,7 @@ Implemented:
 7. **ECG V2 metrics parity:** FR uses decimal commas and EN decimal points; both carry the same 57.7% accuracy, 55.2% balanced accuracy, 0.540 macro-F1, 0.862 macro-AUROC, 71 test images, baseline 67.6% and abstention 0.60 (23/71, 87.0%), with no stronger claim in EN.
 8. **Chatbot-Gouvernement parity and provenance:** both languages state 9 PDFs / 95 pages, the verified stack, 14 reference + 3 out-of-domain questions, the absence of online demo/numerical evaluation results/licence, and the simulated-demo provenance (local backend, no Gemini API key, answers/sources from corpus PDFs, simulated relevance scores) in the notice, gallery note, limitations and all 20 captions.
 9. **Woyofal Xam Xam gallery parity and provenance:** both languages describe the local Docker Compose run, demo PostgreSQL database, synthetic accounts, historical obsolete tariff grid, demo amounts/purchases/recommendations and non-affiliation with SENELEC; all 14 alt texts and captions are localized and use consistent numerical results (50,000 FCFA → 354.62 kWh; 17,032 FCFA → 150 kWh; 10,000 FCFA commercial → 34.11 kWh; 30,000 FCFA industrial → 138.02 kWh; history total 72,032 FCFA / 542.57 kWh).
+10. **Data Lab parity and provenance (ADR-027):** both languages provide the same six experiment cards, localised task/method/result/note fields, GitHub/Colab/Hugging Face Space links with per-Space verification notes, explicit limitations (validation-only results, potential preprocessing leakage, no repository licence, health data not a medical device, ClusterApp working, Student_Performance and Etat-voiture errors, selling-price-prediction sleeping/quota) and 10 captions distinguishing the ClusterApp live demo from source-notebook graphical outputs; FR decimal commas and EN decimal points are equivalent.
 
 Remaining owner review:
 
@@ -241,5 +242,6 @@ Remaining owner review:
 3. Pass'Tranquille/TAM contribution and status wording, plus updated Hifz MVP copy.
 4. ECG V2 FR/EN wording, year, contribution statement, six result figures and GitHub V2/Colab links.
 5. Chatbot-Gouvernement FR/EN wording, status/year, contribution statement, GitHub-only link, 20 simulated-demo captures and no-Gemini-key/no-affiliation disclosure.
-6. Gallery captions/provenance notes (8 galleries / 110 captures, including the 14 Woyofal Xam Xam local demo captures and their provenance note) and optional demo wording (no demo URL configured).
-7. Final spelling/voice consistency check before deployment.
+6. Gallery captions/provenance notes (9 galleries / 120 captures, including the 14 Woyofal Xam Xam local demo captures and the 10 Data Lab captures with their provenance notes) and optional demo wording (no demo URL configured).
+7. Data Lab enrichment (ADR-027): six lab cards, eight Colab notebooks/links on branch `staging`, Space links and verification status notes, source results/limits and 10 captures.
+8. Final spelling/voice consistency check before deployment.

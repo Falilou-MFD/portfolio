@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Document status | **Implemented v0.6 — owner review and deployment approval pending** |
+| Document status | **Implemented v0.7 — owner review and deployment approval pending** |
 | Owner | Mouhamadou Falilou DIAGNE |
 | Last updated | 2026-12-31 |
-| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, eight project galleries (110 captures), optional demo mechanism, ECG V2 and Chatbot-Gouvernement entries and new entries pending sign-off |
+| Scope of this version | Implemented static portfolio, content rules, design system, CV sanitization, nine project galleries (120 captures), optional demo mechanism, Data Lab enrichment, ECG V2 and Chatbot-Gouvernement entries and new entries pending sign-off |
 
 > This file records the specification and its implementation state. Requirements marked **TODO** or **PENDING** remain owner decisions; implemented items are reflected in `PROJECT_STATUS.md`.
 
@@ -62,7 +62,7 @@ The portfolio distinguishes four natures: **professional experiences**, **person
 |---|---|---|---|
 | 1 | SangConnect | DIT Hackathon 2026 collective project (award) | GitHub repository `SangConnect_bis` (code), no award documentation |
 | 2 | Woyofal Xam Xam | Academic prototype (prepaid electricity simulation) | GitHub repository `Projet_DevOPS_L3` |
-| 3 | Data Lab | Python data analysis / ML experiments | Hugging Face Spaces; the ECG project moved to its own entry on 2026-12-30 |
+| 3 | Data Lab | Python data analysis / ML experiments | Six GitHub repositories + four existing Hugging Face Spaces + eight Colab notebooks in the portfolio + 10 labelled captures (ADR-027); the ECG project moved to its own entry on 2026-12-30 |
 | 4 | COVID-19 Monitoring Dashboard | Completed academic project (R / R Shiny) | Public GitHub V2 repository + live Shiny demo (owner-supplied, 2026-12-29) |
 | 5 | Hifz | Personal Flutter application, in development | Public repository + local Flutter web build (updated 2026-12-29) |
 | 6 | Pass'Tranquille | Academic/course prototype, unofficial demonstration network | Public repository + 14 local demo captures with OpenStreetMap basemap; owner confirmed course/generated data; wording pending sign-off |

@@ -136,7 +136,7 @@ Palette notes:
 - Accessible names include visible labels (brand and language switch fixes applied).
 - Gallery images have localized alt text; controls/thumbs/lightbox buttons have localized accessible labels.
 - Dark mode contrast checked by Lighthouse; text badges avoid colour-only status; gallery matte and lightbox adapt to dark tokens.
-- No horizontal scroll on 36 FR/EN pages at 320/390/768/1440 px (144 combinations) verified after the palette update, ECG V2 addition, Chatbot-Gouvernement addition and Woyofal Xam Xam gallery; all 16 gallery pages tested with the lightbox and controls.
+- No horizontal scroll on 36 FR/EN pages at 320/390/768/1440 px (144 combinations) verified after the palette update, Data Lab enrichment, ECG V2 addition, Chatbot-Gouvernement addition and Woyofal Xam Xam gallery; all 18 gallery pages tested with the lightbox and controls.
 
 ---
 

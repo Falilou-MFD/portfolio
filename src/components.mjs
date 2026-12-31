@@ -1147,6 +1147,70 @@ function ProjectMedia({ current, lang, entry }) {
   );
 }
 
+function ProjectLabs({ lang, entry, ui }) {
+  if (!entry.labs?.length) return null;
+  return h(
+    "section",
+    { className: "block lab-section" },
+    h("h2", null, ui.labExperiments),
+    h(
+      "div",
+      { className: "lab-grid" },
+      ...entry.labs.map((lab, index) =>
+        h(
+          "article",
+          { className: "lab-card", key: lab.key },
+          h(
+            "div",
+            { className: "lab-head" },
+            h("p", { className: "lab-index" }, String(index + 1).padStart(2, "0")),
+            h("h3", null, lab.title),
+          ),
+          h("p", { className: "lab-task" }, lab.task[lang]),
+          h(
+            "dl",
+            { className: "lab-details" },
+            h(
+              "div",
+              null,
+              h("dt", null, ui.labMethod),
+              h("dd", null, lab.method[lang]),
+            ),
+            h(
+              "div",
+              null,
+              h("dt", null, ui.labResult),
+              h("dd", null, lab.result[lang]),
+            ),
+          ),
+          lab.note?.[lang] ? h("p", { className: "lab-note" }, lab.note[lang]) : null,
+          h(
+            "ul",
+            { className: "lab-links" },
+            ...(lab.links || []).map((link) => {
+              const label = typeof link.label === "string" ? link.label : link.label?.[lang];
+              return h(
+                "li",
+                { key: link.url },
+                h(
+                  "a",
+                  { href: link.url, target: "_blank", rel: "noopener noreferrer" },
+                  label,
+                  " ↗",
+                  h("span", { className: "sr-only" }, ` ${ui.external}`),
+                ),
+                link.note?.[lang]
+                  ? h("span", { className: "lab-link-note" }, link.note[lang])
+                  : null,
+              );
+            }),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 export function EntryPage({ current, lang, entry, embedded = false }) {
   const ui = site.ui[lang];
   const data = entry[lang];
@@ -1231,6 +1295,7 @@ export function EntryPage({ current, lang, entry, embedded = false }) {
         h(ListBlock, { items: data.context, heading: ui.context }),
         h(ListBlock, { items: data.contribution, heading: ui.myContribution }),
         h(ListBlock, { items: data.approach, heading: ui.approach }),
+        h(ProjectLabs, { lang, entry, ui }),
         stack,
         h(ListBlock, { items: data.results, heading: ui.results }),
         h(ListBlock, { items: data.limitations, heading: ui.limitations }),
