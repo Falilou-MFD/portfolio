@@ -878,7 +878,7 @@ export const site = {
         title: "Data Lab",
         tagline: "Expérimentations en analyse de données et machine learning.",
         summary:
-          "Data Lab rassemble six expérimentations Python en classification, régression, clustering et réduction de dimension, avec dépôts GitHub sources, notebooks Google Colab d'adaptation et espaces de démonstration Hugging Face lorsqu'ils existent.",
+          "Data Lab rassemble huit workflows Python en classification, régression, clustering et réduction de dimension, présentés sur des cartes distinctes même lorsque deux workflows partagent le même dépôt source, avec dépôts GitHub, notebooks Google Colab d'adaptation et espaces de démonstration Hugging Face lorsqu'ils existent.",
         context: [
           "Travaux personnels et guidés menés entre 2025 et 2026. Les jeux de données proviennent de l'enseignant, de Kaggle ou sont fournis avec les notebooks ; aucun fichier de licence n'est présent dans les six dépôts GitHub inspectés.",
           "Les dépôts sources ont été inspectés en lecture seule ; les notebooks Colab sont hébergés dans le dépôt portfolio et clonent chaque dépôt source sans le modifier.",
@@ -889,7 +889,7 @@ export const site = {
           "Classification : état neuf/occasion de véhicules, état de téléphones et données tabulaires de diabète.",
           "Régression : indice de performance d'étudiants et prix de vente automobile.",
           "Clustering et réduction de dimension : publications Facebook Live, graines de blé et raisins secs.",
-          "Préparation des données, encodage, normalisation, entraînement, évaluation et sérialisation joblib ; notebooks Google Colab fournis pour chaque dépôt.",
+          "Préparation des données, encodage, normalisation, entraînement, évaluation et sérialisation joblib ; notebooks Google Colab fournis pour chaque workflow.",
         ],
         stack: ["Python", "pandas", "NumPy", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "Matplotlib", "Google Colab", "Hugging Face"],
         results: [
@@ -909,7 +909,7 @@ export const site = {
         title: "Data Lab",
         tagline: "Data analysis and machine learning experiments.",
         summary:
-          "Data Lab brings together six Python experiments in classification, regression, clustering and dimensionality reduction, with source GitHub repositories, adapted Google Colab notebooks and Hugging Face demo Spaces where available.",
+          "Data Lab brings together eight Python workflows in classification, regression, clustering and dimensionality reduction, presented on separate cards even when two workflows share the same source repository, with GitHub repositories, adapted Google Colab notebooks and Hugging Face demo Spaces where available.",
         context: [
           "Personal and guided work from 2025 to 2026. Datasets came from the instructor, Kaggle or are bundled with the notebooks; none of the six inspected GitHub repositories contains a license file.",
           "The source repositories were inspected read-only; the Colab notebooks are hosted in the portfolio repository and clone each source repository without modifying it.",
@@ -920,7 +920,7 @@ export const site = {
           "Classification: vehicle condition, phone condition and tabular diabetes data.",
           "Regression: student performance index and used car selling price.",
           "Clustering and dimensionality reduction: Facebook Live posts, wheat seeds and raisins.",
-          "Data preparation, encoding, scaling, training, evaluation and joblib serialization; Google Colab notebooks provided for every repository.",
+          "Data preparation, encoding, scaling, training, evaluation and joblib serialization; Google Colab notebooks provided for every workflow.",
         ],
         stack: ["Python", "pandas", "NumPy", "scikit-learn", "XGBoost", "joblib", "Gradio", "Plotly", "Matplotlib", "Google Colab", "Hugging Face"],
         results: [
@@ -1060,22 +1060,22 @@ export const site = {
         },
         {
           key: "students-performance",
-          title: "Students-Performance — régressions",
+          title: "Students-Performance — indice de performance",
           task: {
-            fr: "Deux workflows : indice de performance de 10 000 étudiants et prix de vente de 5 861 véhicules.",
-            en: "Two workflows: performance index of 10,000 students and selling price of 5,861 vehicles.",
+            fr: "Prédire l'indice de performance de 10 000 étudiants à partir de 5 variables explicatives (heures d'étude, scores antérieurs, activités extrascolaires, sommeil, sujets d'entraînement).",
+            en: "Predict the performance index of 10,000 students from 5 explanatory features (hours studied, previous scores, extracurricular activities, sleep hours, practice papers).",
           },
           method: {
-            fr: "Comparaison de régressions linéaire, Ridge, Lasso, forêt aléatoire et XGBoost, avec encodage et normalisation.",
-            en: "Comparison of linear, Ridge, Lasso, random forest and XGBoost regressions, with encoding and scaling.",
+            fr: "Encodage de l'activité extrascolaire, normalisation, séparation 80/10/10 et comparaison de régressions linéaire, Ridge, Lasso, forêt aléatoire et XGBoost.",
+            en: "Extracurricular activity encoding, scaling, 80/10/10 split and comparison of linear, Ridge, Lasso, random forest and XGBoost regressions.",
           },
           result: {
-            fr: "Validation — performance étudiante : R² 0,9892 (linéaire/Ridge/Lasso) et 0,9879 (forêt aléatoire/XGBoost) ; prix automobile : R² 0,7967 (forêt aléatoire, notebook source ; 0,7893 avec graine 42 dans le notebook Colab) contre 0,5796 pour les régressions linéaires.",
-            en: "Validation — student performance: R² 0.9892 (linear/Ridge/Lasso) and 0.9879 (random forest/XGBoost); car price: R² 0.7967 (random forest, source notebook; 0.7893 with seed 42 in the Colab notebook) versus 0.5796 for linear regressions.",
+            fr: "Validation : R² 0,9892 pour les régressions linéaire/Ridge/Lasso et 0,9879 pour la forêt aléatoire et XGBoost (notebook source).",
+            en: "Validation: R² 0.9892 for linear/Ridge/Lasso regressions and 0.9879 for random forest and XGBoost (source notebook).",
           },
           note: {
-            fr: "Deux espaces Hugging Face existants n'ont pas abouti lors de la vérification (voir liens) ; aucun fichier de licence dans le dépôt.",
-            en: "Two existing Hugging Face Spaces did not succeed during verification (see links); no license file in the repository.",
+            fr: "Espace Hugging Face Student_Performance : erreur à la prédiction lors de la vérification ; le notebook Colab reproduit le workflow. Normalisation ajustée avant séparation dans le notebook source.",
+            en: "Hugging Face Space Student_Performance: prediction error during verification; the Colab notebook reproduces the workflow. Scaling fitted before splitting in the source notebook.",
           },
           links: [
             {
@@ -1083,17 +1083,43 @@ export const site = {
               url: "https://github.com/Falilou-MFD/Students-Performance",
             },
             {
-              label: { fr: "Notebook Colab — performance étudiante", en: "Colab notebook — student performance" },
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
               url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/students-performance.ipynb",
-            },
-            {
-              label: { fr: "Notebook Colab — prix automobile", en: "Colab notebook — car price" },
-              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/car-price-prediction.ipynb",
             },
             {
               label: { fr: "Espace Hugging Face — Student_Performance", en: "Hugging Face Space — Student_Performance" },
               url: "https://huggingface.co/spaces/Falilou-MFD/Student_Performance",
               note: { fr: "Erreur à la prédiction lors de la vérification", en: "Prediction error during verification" },
+            },
+          ],
+        },
+        {
+          key: "car-price-prediction",
+          title: "Students-Performance — prix de vente automobile",
+          task: {
+            fr: "Prédire le prix de vente de 5 861 véhicules à partir de 6 variables explicatives (kilométrage, prix actuel, carburant, vendeur, transmission, âge).",
+            en: "Predict the selling price of 5,861 vehicles from 6 explanatory features (kilometres driven, present price, fuel type, seller type, transmission, age).",
+          },
+          method: {
+            fr: "Remplacement des valeurs extrêmes par la médiane, encodage, normalisation et comparaison de régressions linéaire, Ridge, Lasso et forêt aléatoire.",
+            en: "Median replacement of outliers, encoding, scaling and comparison of linear, Ridge, Lasso and random forest regressions.",
+          },
+          result: {
+            fr: "Validation : R² 0,7967 pour la forêt aléatoire dans le notebook source (0,7893 avec graine 42 dans le notebook Colab) et 0,5796 pour les régressions linéaire/Ridge/Lasso.",
+            en: "Validation: R² 0.7967 for random forest in the source notebook (0.7893 with seed 42 in the Colab notebook) and 0.5796 for linear/Ridge/Lasso regressions.",
+          },
+          note: {
+            fr: "Espace Hugging Face selling-price-prediction : endormi (quota CPU gratuit) lors de la vérification ; le notebook Colab reproduit le workflow. Prétraitement ajusté avant séparation dans le notebook source.",
+            en: "Hugging Face Space selling-price-prediction: sleeping (free CPU quota) during verification; the Colab notebook reproduces the workflow. Preprocessing fitted before splitting in the source notebook.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — Students-Performance", en: "GitHub repository — Students-Performance" },
+              url: "https://github.com/Falilou-MFD/Students-Performance",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/car-price-prediction.ipynb",
             },
             {
               label: { fr: "Espace Hugging Face — selling-price-prediction", en: "Hugging Face Space — selling-price-prediction" },
@@ -1103,23 +1129,23 @@ export const site = {
           ],
         },
         {
-          key: "ml-car-telephone",
-          title: "ML_car_telephone — classifications",
+          key: "car-condition-classification",
+          title: "ML_car_telephone — état des véhicules",
           task: {
-            fr: "Deux workflows : état neuf/occasion de 5 507 véhicules (5 341 après filtrage) et état de 3 253 téléphones (2 176 après filtrage).",
-            en: "Two workflows: new/used condition of 5,507 vehicles (5,341 after filtering) and condition of 3,253 phones (2,176 after filtering).",
+            fr: "Classer 5 507 véhicules (5 341 après filtrage IQR k=3) en Occasion ou Venant à partir de 5 variables (marque, année, boîte de vitesses, prix, quartier).",
+            en: "Classify 5,507 vehicles (5,341 after IQR k=3 filtering) as Occasion or Venant from 5 features (brand, year, gearbox, price, neighbourhood).",
           },
           method: {
-            fr: "Encodage, filtrage IQR k=3, normalisation et comparaison KNN, régression logistique, SVM, forêt aléatoire et XGBoost.",
-            en: "Encoding, IQR k=3 filtering, scaling and comparison of KNN, logistic regression, SVM, random forest and XGBoost.",
+            fr: "Extraction du quartier depuis l'adresse, filtrage IQR k=3, encodage, normalisation et comparaison KNN, régression logistique, SVM RBF, forêt aléatoire et XGBoost.",
+            en: "Neighbourhood extraction from address, IQR k=3 filtering, encoding, scaling and comparison of KNN, logistic regression, RBF SVM, random forest and XGBoost.",
           },
           result: {
-            fr: "Validation — véhicules : XGBoost accuracy 0,863–0,865 et F1 classe Venant 0,873–0,874 selon l'exécution ; téléphones : SVM accuracy/F1 micro 0,8349 (KNN 0,8303 ; régression logistique 0,7110).",
-            en: "Validation — vehicles: XGBoost accuracy 0.863–0.865 and Venant-class F1 0.873–0.874 depending on the run; phones: SVM accuracy/micro F1 0.8349 (KNN 0.8303; logistic regression 0.7110).",
+            fr: "Validation : XGBoost accuracy 0,863–0,865 et F1 classe Venant 0,873–0,874 selon l'exécution (notebook source et notebook Colab).",
+            en: "Validation: XGBoost accuracy 0.863–0.865 and Venant-class F1 0.873–0.874 depending on the run (source notebook and Colab notebook).",
           },
           note: {
-            fr: "L'espace Hugging Face Etat-voiture a renvoyé une erreur à la prédiction lors de la vérification ; aucun Space public pour les téléphones.",
-            en: "The Etat-voiture Hugging Face Space returned a prediction error during verification; no public Space for phones.",
+            fr: "Espace Hugging Face Etat-voiture : erreur à la prédiction lors de la vérification ; le notebook Colab reproduit le workflow.",
+            en: "Hugging Face Space Etat-voiture: prediction error during verification; the Colab notebook reproduces the workflow.",
           },
           links: [
             {
@@ -1127,17 +1153,43 @@ export const site = {
               url: "https://github.com/Falilou-MFD/ML_car_telephone",
             },
             {
-              label: { fr: "Notebook Colab — état des véhicules", en: "Colab notebook — car condition" },
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
               url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/car-condition-classification.ipynb",
-            },
-            {
-              label: { fr: "Notebook Colab — état des téléphones", en: "Colab notebook — phone condition" },
-              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/phone-condition-classification.ipynb",
             },
             {
               label: { fr: "Espace Hugging Face — Etat-voiture", en: "Hugging Face Space — Etat-voiture" },
               url: "https://huggingface.co/spaces/Falilou-MFD/Etat-voiture",
               note: { fr: "Erreur à la prédiction lors de la vérification", en: "Prediction error during verification" },
+            },
+          ],
+        },
+        {
+          key: "phone-condition-classification",
+          title: "ML_car_telephone — état des téléphones",
+          task: {
+            fr: "Classer 3 253 téléphones (2 176 après filtrage IQR k=3) en quatre catégories (Occasion, Neuf, Reconditionné, Venant) à partir de 6 variables (prix, adresse, marque, dimension d'écran, RAM, stockage).",
+            en: "Classify 3,253 phones (2,176 after IQR k=3 filtering) into four categories (Occasion, Neuf, Reconditionné, Venant) from 6 features (price, address, brand, screen size, RAM, storage).",
+          },
+          method: {
+            fr: "Encodage des variables catégorielles, filtrage IQR k=3, normalisation et comparaison KNN, régression logistique et SVM RBF.",
+            en: "Categorical encoding, IQR k=3 filtering, scaling and comparison of KNN, logistic regression and RBF SVM.",
+          },
+          result: {
+            fr: "Validation (218 exemples) : SVM RBF accuracy/F1 micro 0,8349 ; KNN 0,8303 ; régression logistique 0,7110 (notebook source).",
+            en: "Validation (218 examples): RBF SVM accuracy/micro F1 0.8349; KNN 0.8303; logistic regression 0.7110 (source notebook).",
+          },
+          note: {
+            fr: "Aucun Space Hugging Face public pour ce workflow ; notebook Colab fourni. Le notebook source signale 1 056 doublons sans les supprimer.",
+            en: "No public Hugging Face Space for this workflow; Colab notebook provided. The source notebook reports 1,056 duplicate rows without removing them.",
+          },
+          links: [
+            {
+              label: { fr: "Dépôt GitHub — ML_car_telephone", en: "GitHub repository — ML_car_telephone" },
+              url: "https://github.com/Falilou-MFD/ML_car_telephone",
+            },
+            {
+              label: { fr: "Notebook Google Colab", en: "Google Colab notebook" },
+              url: "https://colab.research.google.com/github/Falilou-MFD/portfolio/blob/staging/notebooks/data-lab/phone-condition-classification.ipynb",
             },
           ],
         },

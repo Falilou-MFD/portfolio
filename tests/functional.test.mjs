@@ -115,8 +115,8 @@ test("project pages render accessible screenshot galleries", async () => {
   }
   const dataLabFr = await html("fr/projects/data-lab/index.html");
   const dataLabEn = await html("en/projects/data-lab/index.html");
-  assert.equal((dataLabFr.match(/class="lab-card"/g) || []).length, 6);
-  assert.equal((dataLabEn.match(/class="lab-card"/g) || []).length, 6);
+  assert.equal((dataLabFr.match(/class="lab-card"/g) || []).length, 8);
+  assert.equal((dataLabEn.match(/class="lab-card"/g) || []).length, 8);
   assert.equal((dataLabFr.match(/colab\.research\.google\.com/g) || []).length >= 8, true);
   assert.equal((dataLabEn.match(/colab\.research\.google\.com/g) || []).length >= 8, true);
   assert.match(dataLabFr, /Expérimentations/);

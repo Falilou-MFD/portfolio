@@ -255,7 +255,7 @@ The `staging` branch and `netlify.toml` were created on 2026-12-15 and the owner
 
 1. Final domain and explicit production deployment authorization on Vercel.
 2. Final owner sign-off on FR/EN copy and the anonymized experience.
-3. Owner sign-off on the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement contributions/status wording (ECG year omitted; Chatbot-Gouvernement simulated-demo disclosure; optional homepage/CV featuring pending), the 14-capture Woyofal Xam Xam local demo gallery and its provenance note, and the Data Lab enrichment (six lab cards, eight Colab notebooks, four Hugging Face Space status notes, results/limits and 10-capture gallery; ADR-027).
+3. Owner sign-off on the Pass'Tranquille, TAM, updated Hifz, ECG V2 and Chatbot-Gouvernement contributions/status wording (ECG year omitted; Chatbot-Gouvernement simulated-demo disclosure; optional homepage/CV featuring pending), the 14-capture Woyofal Xam Xam local demo gallery and its provenance note, and the Data Lab enrichment (eight workflow cards, one per workflow, eight Colab notebooks, four Hugging Face Space status notes, results/limits and 10-capture gallery; ADR-027).
 4. Whether a public demo deployment is authorized for any project (none configured yet).
 5. Whether optional projects (`Sante_Front`, `projet_fin`) should be added later.
 

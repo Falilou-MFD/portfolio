@@ -7,7 +7,7 @@
 | Languages | French (canonical) + English equivalent |
 | Rule | No metric, award, dataset or technology is published unless verified or explicitly marked TODO |
 
-> The generated site reads from `content/site.mjs`. This catalog preserves the initial 8-entry content review/source trace and has **not** been rewritten for the later additions (Pass'Tranquille, TAM, updated Hifz scope, galleries, the 2026-12-30 ECG V2 entry moved out of Data Lab, the 2026-12-30 Chatbot-Gouvernement entry, the 2026-12-31 Woyofal Xam Xam local demo gallery, and the 2026-12-31 Data Lab enrichment with six cards, eight Colab notebooks, four existing Hugging Face Space status notes and 10 captures; see ADR-024/025/026/027 and `REPOSITORY_AUDIT.md` §13–16). Where details differ, `content/site.mjs` is what is actually rendered; see `PROJECT_STATUS.md`, `REPOSITORY_AUDIT.md` §12–16 and ADR-021/022/024/025/026/027.
+> The generated site reads from `content/site.mjs`. This catalog preserves the initial 8-entry content review/source trace and has **not** been rewritten for the later additions (Pass'Tranquille, TAM, updated Hifz scope, galleries, the 2026-12-30 ECG V2 entry moved out of Data Lab, the 2026-12-30 Chatbot-Gouvernement entry, the 2026-12-31 Woyofal Xam Xam local demo gallery, and the 2026-12-31 Data Lab enrichment with eight workflow cards (one per workflow), eight Colab notebooks, four existing Hugging Face Space status notes and 10 captures; see ADR-024/025/026/027 and `REPOSITORY_AUDIT.md` §13–16). Where details differ, `content/site.mjs` is what is actually rendered; see `PROJECT_STATUS.md`, `REPOSITORY_AUDIT.md` §12–16 and ADR-021/022/024/025/026/027.
 
 ## How to read this document
 

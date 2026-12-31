@@ -187,11 +187,11 @@ test("Chatbot-Gouvernement entry is non-featured and labels simulated demo captu
   }
 });
 
-test("Data Lab lists six projects with Colab notebooks, verified limits and labelled captures", () => {
+test("Data Lab lists one card per workflow with Colab notebooks, verified limits and labelled captures", () => {
   const dataLab = site.entries.find((entry) => entry.slug === "data-lab");
   assert.ok(dataLab, "Data Lab entry exists");
   assert.equal(dataLab.featured, true);
-  assert.equal(dataLab.labs.length, 6);
+  assert.equal(dataLab.labs.length, 8);
   assert.deepEqual(
     dataLab.labs.map((lab) => lab.key),
     [
@@ -200,9 +200,23 @@ test("Data Lab lists six projects with Colab notebooks, verified limits and labe
       "clustering-wheat-seeds",
       "pca-raisin",
       "students-performance",
-      "ml-car-telephone",
+      "car-price-prediction",
+      "car-condition-classification",
+      "phone-condition-classification",
     ],
   );
+  for (const lab of dataLab.labs) {
+    assert.equal(
+      lab.links.filter((link) => link.url.startsWith("https://github.com/Falilou-MFD/")).length,
+      1,
+      `${lab.key} should have one repository link`,
+    );
+    assert.equal(
+      lab.links.filter((link) => link.url.includes("colab.research.google.com")).length,
+      1,
+      `${lab.key} should have one Colab notebook link`,
+    );
+  }
   const repoUrls = [
     "https://github.com/Falilou-MFD/facebook_live_sellers",
     "https://github.com/Falilou-MFD/ML_diabetes",
@@ -237,7 +251,7 @@ test("Data Lab lists six projects with Colab notebooks, verified limits and labe
     ],
   );
   assert.match(dataLab.labs.find((lab) => lab.key === "facebook-live-sellers").result.fr, /0,7141/);
-  assert.match(dataLab.labs.find((lab) => lab.key === "ml-car-telephone").result.en, /0\.8349/);
+  assert.match(dataLab.labs.find((lab) => lab.key === "phone-condition-classification").result.en, /0\.8349/);
   assert.match(dataLab.fr.limitations.join(" "), /ne constituent pas un dispositif médical/);
   assert.match(dataLab.en.limitations.join(" "), /not a medical device/);
   assert.match(dataLab.fr.limitations.join(" "), /ont renvoyé une erreur à la soumission/);
